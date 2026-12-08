@@ -17,6 +17,9 @@ const blog = defineCollection({
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     // The treatment page this guide supports, e.g. /dental-implants/basal-implants
     treatment: z.string().optional(),
+    // Clinic YouTube videos shown under the article. id = YouTube video ID, title = English caption,
+    // uploaded = the video's YouTube publish date (used in VideoObject structured data).
+    videos: z.array(z.object({ id: z.string(), title: z.string(), uploaded: z.coerce.date() })).default([]),
   }),
 });
 

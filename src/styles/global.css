@@ -236,3 +236,5 @@ nav.main a.btn-primary, nav.main a.btn-primary:hover { color: #fff; }
 .key-facts dd { margin: 0; }
 .related { padding-left: 1.2em; } .related li { margin: 4px 0; }
 .table-scroll { overflow-x: auto; } .table-scroll table { width: 100%; border-collapse: collapse; } .table-scroll th, .table-scroll td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; } .table-scroll td:first-child { white-space: normal; }
+.video-card { margin: 0; }
+.video-card figcaption { margin-top: 8px; }
