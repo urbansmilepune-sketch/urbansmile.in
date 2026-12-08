@@ -1,0 +1,15 @@
+---
+// A short, plain answer near the top of a page. Search engines and AI assistants
+// (Google AI Overviews, ChatGPT, Perplexity, voice search) often quote this paragraph directly,
+// so keep it factual, self-contained and under about 60 words.
+interface Props { text: string; label?: string }
+const { text, label = 'Quick answer' } = Astro.props;
+---
+<section class="section tight">
+  <div class="wrap">
+    <div class="quick-answer">
+      <p class="qa-label">{label}</p>
+      <p>{text}</p>
+    </div>
+  </div>
+</section>

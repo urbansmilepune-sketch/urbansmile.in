@@ -1,14 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
 import Cta from '../../components/Cta.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import { SITE, STATS } from '../../data/site';
 import { PRICES, formatINR } from '../../data/prices';
 import { STORIES } from '../../data/stories';
-import { faqSchema } from '../../lib/schema';
+import { faqSchema, medicalPageSchema } from '../../lib/schema';
 
 // This page replaces both /basal-implants-pune and /dental-implants/basal-implants (the old one redirects here).
+const quick = `Basal implants are long, thin implants that anchor in the dense basal (cortical) bone of the jaw, which does not shrink after teeth are lost. This lets many people with bone loss get fixed teeth within about 72 hours, usually without bone grafting or a sinus lift. At Urban Smile, Wakad, Pune, full mouth treatment with basal implants costs ${formatINR(PRICES.fullMouth)} all-inclusive.`;
 const faqs = [
   { q: 'What are basal implants?', a: 'Basal implants anchor in the dense cortical (basal) bone of the jaw instead of the softer bone that shrinks after teeth are lost. Because that bone does not resorb, they can be used even with severe bone loss.' },
   { q: 'How are they different from conventional implants?', a: 'No bone grafting, no sinus lift and no long healing wait. Fixed teeth can be attached within 72 hours, usually in a single surgery.' },
@@ -24,7 +26,7 @@ const stories = STORIES.filter((s) => s.treatment === 'Basal Implants');
   title={`Basal Implants in Pune | No Bone Graft | ${formatINR(PRICES.basalPerImplant)} | Urban Smile`}
   description={`Basal implants in Pune for patients with bone loss: no bone graft, fixed teeth in 72 hours. ${formatINR(PRICES.basalPerImplant)} per implant, full mouth ${formatINR(PRICES.fullMouth)}. Safe for controlled diabetics and seniors.`}
   crumbs={[{ name: 'Dental Implants', url: '/dental-implants' }, { name: 'Basal Implants', url: '/dental-implants/basal-implants' }]}
-  schema={[faqSchema(faqs)]}
+  schema={[faqSchema(faqs), medicalPageSchema({ url: '/dental-implants/basal-implants', name: 'Basal implants in Pune', description: quick, about: 'Basal implants' })]}
 >
   <section class="hero">
     <div class="wrap">
@@ -35,6 +37,7 @@ const stories = STORIES.filter((s) => s.treatment === 'Basal Implants');
       <div class="btn-row"><a class="btn btn-primary" href="/book">Book Free Consultation</a><a class="btn btn-outline" href={SITE.phoneHref}>Call Now</a></div>
     </div>
   </section>
+  <QuickAnswer text={quick} />
 
   <section class="section">
     <div class="wrap">

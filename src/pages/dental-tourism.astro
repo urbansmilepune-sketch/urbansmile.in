@@ -2,69 +2,117 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import StoryCard from '../components/StoryCard.astro';
 import { SITE, STATS, waLink } from '../data/site';
-import { faqSchema } from '../lib/schema';
+import { PRICES, formatINR } from '../data/prices';
+import { STORIES } from '../data/stories';
+import { approx, FX_UPDATED } from '../data/fx';
+import { faqSchema, medicalPageSchema } from '../lib/schema';
+
+const full = PRICES.fullMouth;
+const fullIntl = `${approx(full, 'USD')}, ${approx(full, 'EUR')}, ${approx(full, 'GBP')} or ${approx(full, 'AUD')}`;
+const single = PRICES.implantOnly;
+const singleIntl = `${approx(single, 'USD')}, ${approx(single, 'EUR')}, ${approx(single, 'GBP')} or ${approx(single, 'AUD')}`;
+
+const quick = `Full mouth dental implants at Urban Smile in Pune, India cost ${formatINR(full)} for both jaws, all-inclusive (roughly ${fullIntl} at ${FX_UPDATED} exchange rates). Fixed temporary teeth are fitted in about 3 days, usually with basal implants and no bone graft. Most international patients fly into Mumbai and travel about 3 to 4 hours by road to Pune.`;
 
 const faqs = [
-  { q: 'How much can I save with dental treatment in India?', a: 'Typically 60 to 70% compared with the US, UK or Australia. For example, full mouth implants that cost US$25,000 to 40,000 in the US cost a fraction of that here, with comparable materials.' },
-  { q: 'How long should I plan to stay in Pune?', a: 'Single tooth implants: 2 to 3 days. Full mouth implants: 5 to 7 days (the treatment itself takes 3 days, plus a check before you fly). Smile makeovers: 7 to 10 days.' },
-  { q: 'Is it safe to have dental treatment in India?', a: 'Yes. We follow international sterilisation standards, use imported materials and treat patients from the US, UK, Australia and the Middle East.' },
-  { q: 'What about follow-up after I return home?', a: 'You get written aftercare instructions and free video consultations for one year. If you need an in-person check, we can coordinate with a dentist near you.' },
-  { q: 'Do you help with travel arrangements?', a: 'Yes: airport pickup, hotel suggestions near the clinic, scheduling around your flights and sightseeing tips.' },
+  { q: 'How much do dental implants cost in India?', a: `At Urban Smile in Pune, a single implant starts at ${formatINR(single)} for the implant alone (roughly ${singleIntl}), with the crown charged separately. Full mouth fixed teeth for both jaws cost ${formatINR(full)} all-inclusive (roughly ${fullIntl}). Prices are charged in Indian rupees; the conversions are approximate.` },
+  { q: 'How many days do I need to stay in India for full mouth implants?', a: 'Plan on about 5 to 7 days for the first trip: consultation and CBCT scan, surgery, fixed temporary teeth on about day 3, and a check before you fly. Permanent teeth are usually fitted after 3 to 6 months of healing, which normally means a second, shorter visit. We confirm your exact timeline from your X-rays or scan before you book flights.' },
+  { q: 'Can I get a treatment plan before I travel?', a: `Yes. Send a recent OPG X-ray or CBCT scan and a few photos of your teeth on WhatsApp (${SITE.phone}) or by email to ${SITE.email}. ${SITE.doctor.name} reviews them and replies with a provisional plan and cost. The final plan is confirmed after examining you in Pune.` },
+  { q: 'I searched for dental implants in Mumbai. Is your clinic in Mumbai?', a: 'No. Urban Smile has one clinic, in Wakad, Pune. Mumbai airport is about 3 to 4 hours away by road on the Mumbai–Pune Expressway, and many of our patients come from Mumbai and Thane for full mouth implants.' },
+  { q: 'I searched for dental implants in Bangalore. How do I get to Pune?', a: 'Urban Smile is in Pune, not Bangalore. Bengaluru and Pune are connected by frequent direct flights of about 1.5 hours, so patients flying into Bengaluru can reach Pune the same day.' },
+  { q: 'Which airport should I fly into?', a: 'Most international patients land at Mumbai (Chhatrapati Shivaji Maharaj International Airport) and travel to Pune by road, about 3 to 4 hours depending on traffic. Pune airport also has flights from Delhi, Bengaluru and other Indian cities, so connecting through them is another option. The clinic is in Wakad, on the western side of Pune.' },
+  { q: 'Is it safe to get dental implants in India?', a: `${SITE.doctor.name} has been practising since ${SITE.doctor.since}, focuses on implant surgery, and every case is planned on a CBCT 3D scan. Ask us which implant system will be used in your case and what the warranty covers, and compare that with any quote you have at home.` },
+  { q: 'What happens if I need help after I go home?', a: 'You can reach the clinic on WhatsApp for questions and video check-ins. Bring your treatment records home so a local dentist can see exactly what was done if you need an in-person check.' },
 ];
+
+const travelStories = STORIES.filter((s) => s.city !== 'Pune').slice(0, 3);
 ---
 <Base
-  title="Dental Tourism in Pune, India | Implants Abroad | Urban Smile"
-  description="Dental tourism in Pune, India: full mouth implants in 3 days and smile makeovers at up to 70% less than the US, UK or Australia. Free online treatment plan."
-  crumbs={[{ name: 'Dental Tourism', url: '/dental-tourism' }]}
-  schema={[faqSchema(faqs)]}
+  title="Dental Implants in India for International Patients | Pune | Urban Smile"
+  description={`Dental implants in India for patients from the USA, UK, Europe, Canada, Australia and South America. Full mouth fixed teeth in about 3 days for ${formatINR(full)} (approx. ${approx(full, 'USD')}). Free plan from your X-rays.`}
+  crumbs={[{ name: 'Dental Implants in India', url: '/dental-tourism' }]}
+  schema={[faqSchema(faqs), medicalPageSchema({ url: '/dental-tourism', name: 'Dental implants in India for international patients', description: quick, about: 'Dental implants' })]}
 >
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">For international patients</p>
-      <h1>World-Class Dental Care in Pune, India</h1>
-      <p class="lead">Patients from 15+ countries come to Urban Smile for implants and smile makeovers, saving up to 70% compared with home. Get a free treatment plan and cost estimate before you book a flight.</p>
-      <ul class="badges"><li>⭐ {STATS.googleRating} rating</li><li>500+ international patients</li><li>Lifetime implant warranty</li></ul>
-      <div class="btn-row"><a class="btn btn-wa" href={waLink('Hi, I am an international patient and would like a treatment plan.')} rel="noopener">WhatsApp Us</a><a class="btn btn-outline" href={`mailto:${SITE.email}?subject=Treatment%20plan%20request`}>Email Your X-rays</a></div>
+      <p class="eyebrow">For patients travelling from abroad</p>
+      <h1>Dental Implants in India for International Patients</h1>
+      <p class="lead">Urban Smile is a dental implant clinic in Pune, about 3 to 4 hours from Mumbai airport. Patients travel to us for full mouth fixed teeth in about 3 days. Send your X-rays first and get a plan and cost before you book a flight.</p>
+      <ul class="badges"><li>Fixed teeth in about 3 days</li><li>Usually no bone graft</li><li>Prices in writing before you travel</li></ul>
+      <div class="btn-row"><a class="btn btn-wa" href={waLink('Hi, I live outside India and would like a dental implant treatment plan.')} rel="noopener">WhatsApp your X-rays</a><a class="btn btn-outline" href={`mailto:${SITE.email}?subject=Treatment%20plan%20request%20(international%20patient)`}>Email us</a></div>
     </div>
   </section>
+  <QuickAnswer text={quick} />
 
   <section class="section">
     <div class="wrap">
-      <h2>Why Urban Smile</h2>
-      <div class="grid grid-4">
-        <div class="card"><h3>{STATS.years} years</h3><p>{SITE.doctor.name}, ICOI member, {STATS.implants} implants.</p></div>
-        <div class="card"><h3>International standards</h3><p>German and Swiss materials, Class B autoclave sterilisation, single-use instruments.</p></div>
-        <div class="card"><h3>One trip</h3><p>Full mouth implants in 3 days. Most treatments finish in a single visit.</p></div>
-        <div class="card"><h3>Personal coordinator</h3><p>English-speaking staff and one person looking after your trip.</p></div>
+      <h2>Implant Prices in Your Currency</h2>
+      <p>We charge in Indian rupees. The other currencies are rough conversions at {FX_UPDATED} rates, to help you compare.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Treatment</th><th>Price (INR)</th><th>USD</th><th>EUR</th><th>GBP</th><th>AUD</th></tr></thead>
+          <tbody>
+            <tr><td>Single implant (implant only, crown extra)</td><td>{formatINR(single)}</td><td>{approx(single, 'USD')}</td><td>{approx(single, 'EUR')}</td><td>{approx(single, 'GBP')}</td><td>{approx(single, 'AUD')}</td></tr>
+            <tr><td>Full mouth fixed teeth, both jaws, all-inclusive</td><td>{formatINR(full)}</td><td>{approx(full, 'USD')}</td><td>{approx(full, 'EUR')}</td><td>{approx(full, 'GBP')}</td><td>{approx(full, 'AUD')}</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p class="small">The full mouth price includes the CBCT scan, implants in both jaws, temporary fixed teeth, permanent ceramic teeth and follow-up visits. Flights and hotel are not included. See <a href="/dental-implants">all implant prices</a>.</p>
     </div>
   </section>
 
   <section class="section soft">
     <div class="wrap">
-      <h2>How It Works</h2>
+      <h2>How a Dental Trip to Pune Works</h2>
       <ol class="steps">
-        <li><h3>Online consultation</h3><p>Send your X-rays or photos. Get a plan and cost estimate.</p></li>
-        <li><h3>Plan your trip</h3><p>We schedule around your flights and suggest hotels.</p></li>
-        <li><h3>Arrive and treat</h3><p>Airport pickup from Pune airport, treatment with daily updates.</p></li>
-        <li><h3>Recover</h3><p>Rest or explore Pune while we monitor healing.</p></li>
-        <li><h3>Follow-up</h3><p>Free video consultations for one year.</p></li>
+        <li><h3>Send your X-rays</h3><p>A recent OPG X-ray or CBCT scan and a few photos, on WhatsApp or email. We reply with a provisional plan and cost.</p></li>
+        <li><h3>Book your dates</h3><p>We fix your surgery date around your flights. Plan about 5 to 7 days in Pune for full mouth implants.</p></li>
+        <li><h3>Scan and surgery</h3><p>Day 1: examination and CBCT scan. Then implant surgery under local anaesthesia.</p></li>
+        <li><h3>Fixed teeth in about 3 days</h3><p>Temporary fixed teeth are attached, and we check your bite before you fly.</p></li>
+        <li><h3>Permanent teeth</h3><p>After 3 to 6 months of healing, a shorter second visit to fit your permanent ceramic teeth.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <h2>Popular Treatments for Visiting Patients</h2>
-      <div class="grid grid-3">
-        <a class="card" href="/dental-implants/full-mouth"><h3>Full Mouth Implants</h3><p>Fixed teeth in 3 days with a lifetime implant warranty.</p></a>
-        <a class="card" href="/smile-makeover"><h3>Smile Makeover</h3><p>Veneers, whitening and cosmetic work with a quick turnaround.</p></a>
-        <a class="card" href="/root-canal"><h3>Root Canal</h3><p>Single-visit, painless treatment.</p></a>
+    <div class="wrap two-col">
+      <div>
+        <h2>Searching for Dental Implants in Mumbai?</h2>
+        <p>Our only clinic is in Pune, not Mumbai. But Mumbai is where most international flights land, and the drive to our clinic in Wakad takes about 3 to 4 hours on the Mumbai–Pune Expressway. Wakad is on the Mumbai side of Pune, so it is one of the quicker parts of the city to reach.</p>
+        <p>Many patients from Mumbai and Thane already come to us for full mouth implants. You can watch some of them below.</p>
+      </div>
+      <div>
+        <h2>Searching for Dental Implants in Bangalore?</h2>
+        <p>We are in Pune, not Bengaluru. If your flight lands in Bengaluru, direct flights to Pune take about 1.5 hours and run through the day. From Pune airport, the clinic is roughly 45 minutes to an hour by taxi.</p>
+        <p>If you prefer to stay in one city, any good implant clinic should give you a written plan from your scan. Compare what is included, which implant system is used and how follow-up works.</p>
       </div>
     </div>
   </section>
 
-  <Faq faqs={faqs} heading="Dental Tourism FAQs" />
-  <Cta heading="Start Planning Your Dental Trip" text="Send your X-rays on WhatsApp or email and get a free treatment plan with exact costs and timeline." />
+  {travelStories.length > 0 && (
+    <section class="section soft">
+      <div class="wrap">
+        <h2>Patients Who Travelled to Pune</h2>
+        <div class="grid grid-3">{travelStories.map((s) => <StoryCard story={s} />)}</div>
+        <p style="margin-top:16px"><a href="/patient-stories">See all {STATS.videos} patient stories →</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Treatments Visiting Patients Choose</h2>
+      <div class="grid grid-3">
+        <a class="card" href="/dental-implants/full-mouth"><h3>Full Mouth Implants</h3><p>All teeth replaced with fixed teeth, {formatINR(full)} all-inclusive.</p></a>
+        <a class="card" href="/dental-implants/basal-implants"><h3>Basal Implants</h3><p>For bone loss, usually without bone grafting.</p></a>
+        <a class="card" href="/dental-implants/3-day-implants"><h3>Teeth in 3 Days</h3><p>How immediate loading works and what to expect.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} heading="Questions from International Patients" />
+  <Cta heading="Get a Treatment Plan Before You Travel" text="Send your X-rays on WhatsApp or email. We reply with a provisional plan, cost and how many days to plan in Pune." />
 </Base>

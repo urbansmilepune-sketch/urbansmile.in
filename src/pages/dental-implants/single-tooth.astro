@@ -1,11 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
 import Cta from '../../components/Cta.astro';
 import { SITE } from '../../data/site';
 import { PRICES, formatINR } from '../../data/prices';
-import { faqSchema } from '../../lib/schema';
+import { faqSchema, medicalPageSchema } from '../../lib/schema';
 
+const quick = `A single tooth implant replaces one missing tooth with a titanium implant, an abutment and a crown, without grinding down the teeth beside it. At Urban Smile, Wakad, Pune, the implant starts at ${formatINR(PRICES.implantOnly)} (crown charged separately). Surgery takes 30 to 45 minutes, and the crown is usually fitted after 3 to 4 months of healing.`;
 const faqs = [
   { q: 'How much does a single tooth implant cost in Pune?', a: `The implant alone starts at ${formatINR(PRICES.implantOnly)}. A complete tooth (implant plus crown) costs ${formatINR(PRICES.implantMetalCrown)} with a metal crown, ${formatINR(PRICES.implantCeramicCrown)} with a ceramic crown or ${formatINR(PRICES.implantZirconiaCrown)} with a zirconia crown.` },
   { q: 'How long does it take?', a: 'The surgery takes 30 to 45 minutes. The crown is usually fitted after 3 to 4 months of healing, and in some cases it can be loaded immediately.' },
@@ -17,7 +19,7 @@ const faqs = [
   title={`Single Tooth Implant in Pune | From ${formatINR(PRICES.implantOnly)} | Urban Smile`}
   description={`Replace one missing tooth with a single dental implant in Pune. Implant from ${formatINR(PRICES.implantOnly)}, complete tooth with ceramic crown ${formatINR(PRICES.implantCeramicCrown)}. No grinding of neighbouring teeth. Free CBCT scan.`}
   crumbs={[{ name: 'Dental Implants', url: '/dental-implants' }, { name: 'Single Tooth Implant', url: '/dental-implants/single-tooth' }]}
-  schema={[faqSchema(faqs)]}
+  schema={[faqSchema(faqs), medicalPageSchema({ url: '/dental-implants/single-tooth', name: 'Single tooth dental implant in Pune', description: quick, about: 'Single tooth dental implant' })]}
 >
   <section class="hero">
     <div class="wrap">
@@ -27,6 +29,7 @@ const faqs = [
       <div class="btn-row"><a class="btn btn-primary" href="/book">Book Free Consultation</a><a class="btn btn-outline" href={SITE.phoneHref}>Call Now</a></div>
     </div>
   </section>
+  <QuickAnswer text={quick} />
 
   <section class="section">
     <div class="wrap">

@@ -110,4 +110,27 @@ export const AREAS: Area[] = [
       { q: 'Do you handle dental emergencies?', a: 'Yes. Call +91 9272 097 210 for an urgent appointment during clinic hours.' },
     ],
   },
+  {
+    slug: 'dentist-in-pimpri-chinchwad',
+    name: 'Pimpri-Chinchwad',
+    title: 'Dentist & Dental Implants in Pimpri-Chinchwad | Urban Smile, Wakad',
+    description: 'Dental implant clinic in Wakad, Pimpri-Chinchwad. Full mouth fixed teeth in 3 days, single implants, root canal and braces by Dr. Manish Dighade. Easy to reach from Chinchwad, Pimpri, Ravet and Thergaon.',
+    h1: 'Dentist and Dental Implants in Pimpri-Chinchwad',
+    intro: 'Wakad is part of Pimpri-Chinchwad, so for most PCMC residents Urban Smile is a short drive away. Patients from Chinchwad, Pimpri, Ravet, Thergaon and Rahatani come to us for implants, root canals and family dentistry.',
+    travel: 'From Chinchwad or Pimpri, head towards Wakad via Thergaon or the Aundh–Ravet BRTS road to Bhumkar Chowk. We are in W Bizz, above Starbucks, with free parking.',
+    minutes: 0,
+    localPoints: [
+      { h: 'Inside PCMC', p: 'Wakad is in Pimpri-Chinchwad, close to Thergaon, Rahatani, Ravet and Punawale.' },
+      { h: 'Implant centre', p: 'Single implants, basal implants and full mouth fixed teeth in about 3 days.' },
+      { h: 'CBCT scan', p: '3D scan for implant planning, free with implant treatment.' },
+      { h: 'Evening hours', p: 'Open until 8 PM, Monday to Saturday.' },
+    ],
+    nearby: ['Chinchwad', 'Pimpri', 'Thergaon', 'Rahatani', 'Ravet', 'Punawale', 'Tathawade', 'Nigdi', 'Akurdi'],
+    faqs: [
+      { q: 'Is Urban Smile in Pimpri-Chinchwad?', a: 'Yes. Wakad is part of Pimpri-Chinchwad. The clinic is at Shop No 105, W Bizz, near Bhumkar Chowk Road, above Starbucks, Wakad, Pune 411033.' },
+      { q: 'What do dental implants cost for PCMC patients?', a: implantCost },
+      { q: 'Can I get fixed teeth in 3 days in Pimpri-Chinchwad?', a: 'Yes. Most full mouth patients get fixed teeth within about 72 hours using basal implants, usually without bone grafting.' },
+      { q: 'How long does it take to reach the clinic from Chinchwad?', a: 'Usually about 15 to 20 minutes by road, depending on traffic.' },
+    ],
+  },
 ];

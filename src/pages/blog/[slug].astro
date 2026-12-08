@@ -1,42 +1,70 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
+import Faq from '../../components/Faq.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE } from '../../data/site';
+import { faqSchema } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
 }
-const { post } = Astro.props;
+const { post, all } = Astro.props;
 const { Content } = await render(post);
 const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const url = `${SITE.url}/blog/${post.id}`;
 const article = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
+  '@id': `${url}#article`,
   headline: post.data.title,
   description: post.data.description,
   datePublished: post.data.date.toISOString(),
   dateModified: (post.data.updated ?? post.data.date).toISOString(),
-  author: { '@type': 'Person', name: post.data.author, url: `${SITE.url}/about` },
+  author: { '@type': 'Person', '@id': `${SITE.url}/about#doctor`, name: post.data.author, url: `${SITE.url}/about` },
   publisher: { '@id': `${SITE.url}/#clinic` },
-  mainEntityOfPage: `${SITE.url}/blog/${post.id}`,
+  mainEntityOfPage: url,
+  inLanguage: 'en-IN',
   image: `${SITE.url}/og.png`,
+  ...(post.data.summary ? { abstract: post.data.summary } : {}),
+  speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.quick-answer'] },
 };
+const related = all.filter((p) => p.id !== post.id).slice(0, 6);
+const treatmentNames: Record<string, string> = {
+  '/dental-implants': 'Dental implants in Pune',
+  '/dental-implants/full-mouth': 'Full mouth dental implants',
+  '/dental-implants/basal-implants': 'Basal implants',
+  '/dental-implants/3-day-implants': 'Teeth in 3 days',
+  '/dental-implants/single-tooth': 'Single tooth implant',
+};
+const treatment = post.data.treatment ?? '/dental-implants';
 ---
 <Base
   title={`${post.data.title} | Urban Smile`}
   description={post.data.description}
   crumbs={[{ name: 'Blog', url: '/blog' }, { name: post.data.title, url: `/blog/${post.id}` }]}
-  schema={[article]}
+  schema={[article, ...(post.data.faqs.length ? [faqSchema(post.data.faqs)] : [])]}
   ogType="article"
 >
   <article class="section">
     <div class="wrap prose">
       <h1>{post.data.title}</h1>
-      <p class="small">By <a href="/about">{post.data.author}</a> · {fmt(post.data.date)}{post.data.updated && ` · Updated ${fmt(post.data.updated)}`}</p>
+      <p class="small">By <a href="/about">{post.data.author}</a>, {SITE.doctor.qualifications} · {fmt(post.data.date)}{post.data.updated && ` · Updated ${fmt(post.data.updated)}`}</p>
+      {post.data.summary && <div class="quick-answer"><p class="qa-label">Short answer</p><p>{post.data.summary}</p></div>}
       <Content />
+      <p class="small" style="margin-top:2em">This article is general information from {SITE.name}, not a diagnosis. Every mouth is different, so the right treatment and cost are decided after an examination and CBCT scan.</p>
     </div>
   </article>
+  {post.data.faqs.length > 0 && <Faq faqs={post.data.faqs} />}
+  <section class="section">
+    <div class="wrap">
+      <h2>Related</h2>
+      <ul class="related">
+        <li><a href={treatment}>{treatmentNames[treatment] ?? 'Dental implants in Pune'}</a></li>
+        {related.map((p) => <li><a href={`/blog/${p.id}`}>{p.data.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
   <Cta />
 </Base>
