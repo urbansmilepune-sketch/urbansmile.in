@@ -6,12 +6,14 @@ const { heading = 'Book Your Free Consultation', text = `Meet ${SITE.doctor.name
 <section class="section">
   <div class="wrap">
     <div class="cta-band">
-      <h2>{heading}</h2>
-      <p>{text}</p>
+      <div>
+        <h2>{heading}</h2>
+        <p>{text}</p>
+      </div>
       <div class="btn-row">
-        <a class="btn btn-wa" href={waLink()} rel="noopener">WhatsApp Us</a>
+        <a class="btn btn-white" href="/book">Book Online</a>
+        <a class="btn btn-wa" href={waLink()} rel="noopener">WhatsApp</a>
         <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phone}</a>
-        <a class="btn btn-primary" style="background:#fff;color:var(--brand)" href="/book">Book Online</a>
       </div>
     </div>
   </div>
