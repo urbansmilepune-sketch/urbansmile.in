@@ -225,3 +225,14 @@ footer.site li { margin-bottom: 6px; }
 
 nav.main a.btn-primary, nav.main a.btn-primary:hover { color: #fff; }
 @media (max-width: 600px) { .topbar .hours { display: none; } }
+
+/* Quick answer box: a short, quotable summary near the top of treatment pages */
+.section.tight { padding-top: 8px; padding-bottom: 8px; }
+.quick-answer { border-left: 4px solid var(--brand); background: var(--brand-light); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; max-width: 820px; }
+.quick-answer .qa-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand); margin: 0 0 6px; }
+.quick-answer p:last-child { margin: 0; font-size: 1.05rem; }
+.key-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 1em 0; }
+.key-facts dt { font-weight: 600; }
+.key-facts dd { margin: 0; }
+.related { padding-left: 1.2em; } .related li { margin: 4px 0; }
+.table-scroll { overflow-x: auto; } .table-scroll table { width: 100%; border-collapse: collapse; } .table-scroll th, .table-scroll td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; } .table-scroll td:first-child { white-space: normal; }

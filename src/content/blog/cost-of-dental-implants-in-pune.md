@@ -3,6 +3,17 @@ title: 'Cost of Dental Implants in Pune (2026 Price Guide)'
 description: 'How much dental implants cost in Pune in 2026: single implants, basal implants, single jaw and full mouth fixed teeth, what is included and how to compare quotes.'
 date: 2026-03-20
 updated: 2026-11-08
+summary: 'At Urban Smile in Wakad, Pune, a single dental implant starts at ₹15,000 for the implant alone, with the crown charged separately. Full mouth fixed teeth for both jaws cost ₹2,75,000 all-inclusive, including the CBCT scan, implants, temporary and permanent teeth and follow-ups. Your exact cost is confirmed after an examination and scan.'
+treatment: '/dental-implants'
+faqs:
+  - q: 'What is the cost of one dental implant in Pune?'
+    a: 'At Urban Smile, Wakad, a single implant starts at ₹15,000 for the implant alone. The crown on top is charged separately, so always compare the price of the complete tooth between clinics.'
+  - q: 'How much do full mouth dental implants cost in Pune?'
+    a: 'Our full mouth package is ₹2,75,000 for both jaws, all-inclusive: CBCT scan, implants, temporary fixed teeth on day 3, permanent ceramic teeth and follow-up visits.'
+  - q: 'Is EMI available for dental implants?'
+    a: 'Yes. EMI options are available at Urban Smile. Ask at your consultation for the current plans.'
+  - q: 'Why do implant prices vary so much between clinics?'
+    a: 'The implant brand, the crown material, whether a bone graft is needed, what is included (scan, temporary teeth, follow-ups) and the surgeon’s experience all change the price. Ask every clinic for the complete, all-inclusive figure.'
 ---
 
 If you are missing one tooth or all of them, the first question is usually the same: how much will implants cost? This guide gives the actual prices we charge at Urban Smile in Wakad, explains why quotes vary so much between clinics, and shows what to check before you pay.

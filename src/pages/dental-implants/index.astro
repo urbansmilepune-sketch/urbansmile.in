@@ -1,12 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
 import Cta from '../../components/Cta.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import { SITE, STATS } from '../../data/site';
 import { PRICES, formatINR } from '../../data/prices';
-import { faqSchema } from '../../lib/schema';
+import { faqSchema, medicalPageSchema } from '../../lib/schema';
+import { getCollection } from 'astro:content';
+const guides = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => a.data.title.localeCompare(b.data.title));
 
+const quick = `Dental implants in Pune at Urban Smile, Wakad start at ${formatINR(PRICES.implantOnly)} for a single implant (implant only, crown charged separately). Full mouth fixed teeth for both jaws cost ${formatINR(PRICES.fullMouth)} all-inclusive and are usually fitted within 3 days using basal implants, often without a bone graft. Every case is planned on a CBCT 3D scan by Dr. Manish Dighade.`;
 const faqs = [
   { q: 'What is the cost of dental implants in Pune?', a: `A single implant starts at ${formatINR(PRICES.implantOnly)} (implant only) or ${formatINR(PRICES.implantCeramicCrown)} with a ceramic crown. A basal implant is ${formatINR(PRICES.basalPerImplant)} per implant. Full mouth fixed teeth for both jaws cost ${formatINR(PRICES.fullMouth)}, all-inclusive.` },
   { q: 'Why is a basal implant priced differently from a single implant?', a: `The ${formatINR(PRICES.implantOnly)} price is for a conventional implant fixture alone, with the crown charged separately. A basal implant is a different, longer implant that anchors in dense cortical bone so it can carry teeth immediately without bone grafting, and it is priced per implant.` },
@@ -19,7 +23,7 @@ const faqs = [
   title={`Dental Implants in Pune | Starting ${formatINR(PRICES.implantOnly)} | Urban Smile`}
   description={`Compare dental implant options and prices in Pune: single implant from ${formatINR(PRICES.implantOnly)}, basal implant ${formatINR(PRICES.basalPerImplant)}, full mouth ${formatINR(PRICES.fullMouth)}. ${STATS.implants} implants, ${STATS.successRate} success, free CBCT scan.`}
   crumbs={[{ name: 'Dental Implants', url: '/dental-implants' }]}
-  schema={[faqSchema(faqs)]}
+  schema={[faqSchema(faqs), medicalPageSchema({ url: '/dental-implants', name: 'Dental Implants in Pune', description: quick, about: 'Dental Implants' })]}
 >
   <section class="hero">
     <div class="wrap">
@@ -30,6 +34,7 @@ const faqs = [
       <div class="btn-row"><a class="btn btn-primary" href="/book">Book Free Consultation</a><a class="btn btn-outline" href={SITE.phoneHref}>Call Now</a></div>
     </div>
   </section>
+  <QuickAnswer text={quick} />
 
   <section class="section">
     <div class="wrap">
@@ -58,6 +63,16 @@ const faqs = [
   </section>
 
   <Faq faqs={faqs} heading="Dental Implant FAQs" />
-  <section class="section"><div class="wrap"><p>Read more: <a href="/blog/cost-of-dental-implants-in-pune">Cost of dental implants in Pune</a> · <a href="/blog/dental-implants-vs-dentures">Implants vs dentures</a> · <a href="/patient-stories">Patient stories</a></p></div></section>
+  <section class="section">
+    <div class="wrap">
+      <h2>Dental Implant Guides</h2>
+      <p>Plain answers from {SITE.doctor.name} to the questions patients ask most.</p>
+      <ul class="related">
+        {guides.map((g) => <li><a href={`/blog/${g.id}`}>{g.data.title}</a></li>)}
+        <li><a href="/patient-stories">Patient stories with videos</a></li>
+        <li><a href="/dental-tourism">Dental implants in India for international patients</a></li>
+      </ul>
+    </div>
+  </section>
   <Cta />
 </Base>

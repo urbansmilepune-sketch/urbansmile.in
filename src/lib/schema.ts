@@ -1,4 +1,5 @@
 import { SITE, STATS } from '../data/site';
+import { PRICES } from '../data/prices';
 
 // schema.org markup for the clinic. Google uses this for the map pack and knowledge panel.
 export function dentistSchema() {
@@ -10,8 +11,8 @@ export function dentistSchema() {
     url: SITE.url,
     telephone: '+919272097210',
     email: SITE.email,
-    image: `${SITE.url}/og.png`,
-    logo: `${SITE.url}/favicon.svg`,
+    image: [`${SITE.url}/og.png`, `${SITE.url}/images/dr-manish-dighade.webp`],
+    logo: `${SITE.url}/images/logo-mark.png`,
     priceRange: '₹₹',
     description: `${SITE.tagline}. Full mouth dental implants in 3 days, basal implants, root canal, braces and smile makeovers in Wakad, Pune, by ${SITE.doctor.name}.`,
     address: {
@@ -39,6 +40,18 @@ export function dentistSchema() {
     founder: { '@id': `${SITE.url}/about#doctor` },
     employee: { '@id': `${SITE.url}/about#doctor` },
     medicalSpecialty: 'Dentistry',
+    isAcceptingNewPatients: true,
+    currenciesAccepted: 'INR',
+    knowsAbout: ['Dental implants', 'Full mouth dental implants', 'Basal implants', 'Immediate loading implants', 'Root canal treatment', 'Orthodontics'],
+    makesOffer: [
+      { name: 'Single dental implant (implant only)', price: PRICES.implantOnly },
+      { name: 'Full mouth fixed teeth on implants (both jaws)', price: PRICES.fullMouth },
+    ].map((o) => ({
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      price: o.price,
+      itemOffered: { '@type': 'Service', name: o.name },
+    })),
     availableService: [
       'Full mouth dental implants',
       'Basal implants',
@@ -63,8 +76,49 @@ export function doctorSchema() {
     memberOf: { '@type': 'Organization', name: 'International Congress of Oral Implantologists (ICOI)' },
     worksFor: { '@id': `${SITE.url}/#clinic` },
     url: `${SITE.url}/about`,
+    image: `${SITE.url}/images/dr-manish-dighade.webp`,
+    description: `${SITE.doctor.name} (${SITE.doctor.qualifications}) is the founder of ${SITE.name} in Wakad, Pune, practising since ${SITE.doctor.since} and focused on dental implant surgery, including full mouth and basal implants.`,
+    knowsAbout: ['Dental implants', 'Full mouth rehabilitation', 'Basal implants', 'Immediate loading', 'Oral surgery'],
+    sameAs: [SITE.social.youtube, SITE.social.instagram],
   };
 }
+
+// The site itself. Tells search and AI engines that the clinic publishes this site.
+export function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.name,
+    inLanguage: 'en-IN',
+    publisher: { '@id': `${SITE.url}/#clinic` },
+  };
+}
+
+// For treatment pages: marks the page as medical information from the doctor and clinic.
+// Search and AI engines use this to judge who stands behind the advice (E-E-A-T).
+export function medicalPageSchema(p: { url: string; name: string; description: string; about: string; updated?: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    '@id': `${SITE.url}${p.url}#webpage`,
+    url: `${SITE.url}${p.url}`,
+    name: p.name,
+    description: p.description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    about: { '@type': 'MedicalProcedure', name: p.about },
+    audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
+    author: { '@id': `${SITE.url}/about#doctor` },
+    dateModified: p.updated ?? PAGES_UPDATED,
+    publisher: { '@id': `${SITE.url}/#clinic` },
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.quick-answer'] },
+  };
+}
+
+// Date the treatment pages were last updated. Change it when their content changes.
+export const PAGES_UPDATED = '2026-12-08';
 
 export function faqSchema(faqs: { q: string; a: string }[]) {
   return {

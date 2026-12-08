@@ -1,13 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
 import Cta from '../../components/Cta.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import { SITE, STATS } from '../../data/site';
 import { PRICES, formatINR } from '../../data/prices';
 import { STORIES } from '../../data/stories';
-import { faqSchema } from '../../lib/schema';
+import { faqSchema, medicalPageSchema } from '../../lib/schema';
 
+const quick = `Full mouth dental implants at Urban Smile, Wakad, Pune cost ${formatINR(PRICES.fullMouth)} for both jaws, all-inclusive: CBCT scan, implants, temporary fixed teeth, permanent ceramic teeth and follow-up visits. Most patients get fixed teeth within 3 days, usually without a bone graft, because the implants anchor in the dense basal bone of the jaw.`;
 const faqs = [
   { q: 'What does the full mouth implant package include?', a: `For ${formatINR(PRICES.fullMouth)} you get the CBCT 3D scan, implants in both jaws, temporary fixed teeth, permanent ceramic teeth, all follow-up visits and a lifetime warranty on the implants.` },
   { q: 'Will I need a bone graft?', a: 'In most cases no. We use basal and cortical implants that anchor in dense bone, which avoids grafting even when there is significant bone loss.' },
@@ -21,7 +23,7 @@ const stories = STORIES.filter((s) => s.treatment !== 'Upper Arch Implants').sli
   title={`Full Mouth Dental Implants Pune | ${formatINR(PRICES.fullMouth)} All-Inclusive`}
   description={`Full mouth dental implants in Pune for ${formatINR(PRICES.fullMouth)} all-inclusive. Fixed teeth for both jaws in 3 days, usually without bone graft. CBCT scan, ceramic teeth and lifetime implant warranty included.`}
   crumbs={[{ name: 'Dental Implants', url: '/dental-implants' }, { name: 'Full Mouth Implants', url: '/dental-implants/full-mouth' }]}
-  schema={[faqSchema(faqs)]}
+  schema={[faqSchema(faqs), medicalPageSchema({ url: '/dental-implants/full-mouth', name: 'Full mouth dental implants in Pune', description: quick, about: 'Full mouth dental implants' })]}
 >
   <section class="hero">
     <div class="wrap">
@@ -32,6 +34,7 @@ const stories = STORIES.filter((s) => s.treatment !== 'Upper Arch Implants').sli
       <div class="btn-row"><a class="btn btn-primary" href="/book">Book Free Consultation</a><a class="btn btn-outline" href={SITE.phoneHref}>Call Now</a></div>
     </div>
   </section>
+  <QuickAnswer text={quick} />
 
   <section class="section">
     <div class="wrap two-col">

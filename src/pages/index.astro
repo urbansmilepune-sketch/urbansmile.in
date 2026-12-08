@@ -5,7 +5,7 @@ import YouTube from '../components/YouTube.astro';
 import { SITE, STATS, waLink } from '../data/site';
 import { PRICES, formatINR } from '../data/prices';
 import { STORIES } from '../data/stories';
-import { faqSchema, doctorSchema } from '../lib/schema';
+import { faqSchema } from '../lib/schema';
 import StoryCard from '../components/StoryCard.astro';
 
 const faqs = [
@@ -31,7 +31,7 @@ const others = [
   { href: '/root-canal', title: 'Root Canal', text: `Painless, mostly single-visit. From ${formatINR(PRICES.rootCanal)}.` },
   { href: '/orthodontics', title: 'Braces & Aligners', text: `Metal from ${formatINR(PRICES.metalBraces)}, ceramic from ${formatINR(PRICES.ceramicBraces)}, clear aligners.` },
   { href: '/smile-makeover', title: 'Smile Makeover', text: 'Veneers, whitening, bonding and digital smile design.' },
-  { href: '/dental-tourism', title: 'Dental Tourism', text: 'Treatment plans and travel help for patients from abroad.' },
+  { href: '/dental-tourism', title: 'International Patients', text: 'Dental implants in India: plan and cost from your X-rays before you travel.' },
 ];
 
 const days = [
@@ -44,7 +44,7 @@ const days = [
 <Base
   title="Dental Implants in Pune | Fixed Teeth in 3 Days | Urban Smile"
   description={`Full mouth dental implants in 3 days, basal implants without bone graft and single implants from ${formatINR(PRICES.implantOnly)} in Wakad, Pune. ${STATS.implants} implants by Dr. Manish Dighade. Free CBCT scan.`}
-  schema={[faqSchema(faqs), doctorSchema()]}
+  schema={[faqSchema(faqs)]}
 >
   <section class="h-hero">
     <div class="wrap h-grid">

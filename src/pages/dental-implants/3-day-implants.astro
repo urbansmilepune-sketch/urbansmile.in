@@ -1,14 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
 import Cta from '../../components/Cta.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import { SITE, STATS } from '../../data/site';
 import { PRICES, formatINR } from '../../data/prices';
 import { STORIES } from '../../data/stories';
-import { faqSchema } from '../../lib/schema';
+import { faqSchema, medicalPageSchema } from '../../lib/schema';
 
 // This page replaces both /teeth-in-3-days and /dental-implants/3-day-implants (the old one redirects here).
+const quick = `Teeth in 3 days means you get fixed, non-removable teeth within about 72 hours of implant surgery. It is possible because basal and cortical implants are stable enough to carry teeth straight away. Temporary fixed teeth go in on day 3 and are replaced with permanent ceramic teeth after 3 to 6 months. Full mouth costs ${formatINR(PRICES.fullMouth)} at Urban Smile, Wakad, Pune.`;
 const faqs = [
   { q: 'What does "teeth in 3 days" mean?', a: 'You get fixed teeth within 72 hours of your first visit, with no removable dentures in between.' },
   { q: 'How is it possible so fast?', a: 'We use basal and cortical implants that anchor in dense bone. They are stable enough to carry teeth immediately, so there is no months-long wait for healing.' },
@@ -25,7 +27,7 @@ const stories = STORIES.slice(0, 6);
   title="Teeth in 3 Days in Pune | 3-Day Dental Implants | Urban Smile"
   description={`Get fixed teeth in 3 days in Pune with 3-day dental implants: no bone graft, no dentures in between. Single jaw from ${formatINR(PRICES.singleJaw)}, full mouth ${formatINR(PRICES.fullMouth)}. Free consultation and CBCT scan.`}
   crumbs={[{ name: 'Dental Implants', url: '/dental-implants' }, { name: '3-Day Implants', url: '/dental-implants/3-day-implants' }]}
-  schema={[faqSchema(faqs)]}
+  schema={[faqSchema(faqs), medicalPageSchema({ url: '/dental-implants/3-day-implants', name: 'Immediate loading dental implants (teeth in 3 days) in Pune', description: quick, about: 'Immediate loading dental implants (teeth in 3 days)' })]}
 >
   <section class="hero">
     <div class="wrap">
@@ -36,6 +38,7 @@ const stories = STORIES.slice(0, 6);
       <div class="btn-row"><a class="btn btn-primary" href="/book">Book Free Consultation</a><a class="btn btn-outline" href={SITE.phoneHref}>Call Now</a></div>
     </div>
   </section>
+  <QuickAnswer text={quick} />
 
   <section class="section">
     <div class="wrap">

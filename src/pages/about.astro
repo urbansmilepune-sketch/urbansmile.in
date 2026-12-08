@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import { SITE, STATS } from '../data/site';
 import { cld } from '../lib/cloudinary';
-import { doctorSchema } from '../lib/schema';
 const photo = cld('urbansmile/dr-manish-dighade', { w: 640, h: 720 });
 const timeline = [
   { year: '2013', text: 'Dr. Dighade begins practising dentistry.' },
@@ -18,7 +17,6 @@ const timeline = [
   title="About Dr. Manish Dighade | Implant Specialist, Wakad Pune | Urban Smile"
   description={`Meet Dr. Manish Dighade, BDS (MUHS), ICOI member and founder of Urban Smile Dental Clinic, Wakad. ${STATS.years} years of experience and ${STATS.implants} dental implants.`}
   crumbs={[{ name: 'About', url: '/about' }]}
-  schema={[doctorSchema()]}
 >
   <section class="hero">
     <div class="wrap">
