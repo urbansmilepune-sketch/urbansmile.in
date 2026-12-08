@@ -1,0 +1,65 @@
+# Blog plan: dental implants in Pune
+
+Used by the daily blog task. Each run takes the next unchecked topics from the queue, writes them
+as `src/content/blog/<slug>.md`, ticks them here, and opens one pull request for ASHISH to approve.
+Nothing is merged without ASHISH's go-ahead.
+
+## Rules for every post
+
+- Follow the existing posts: frontmatter `title`, `description`, `date`, `summary` (40–70 word direct
+  answer), `treatment`, `faqs` (3–5), and `videos` (1–2 clinic YouTube videos that fit the topic).
+- Plain, warm English for Pune patients. No hype, no "In today's fast-paced world" openings.
+- Never invent facts: no ratings, implant counts, success percentages, warranties, implant brands,
+  patient names or stories, or equipment beyond what is confirmed (in-house lab, CBCT,
+  photogrammetry, intraoral scanner, 3D printer).
+- Prices only from `src/data/prices.ts`, and preferably link to the price pages instead of
+  repeating them. Never say a price went up.
+- One branch only: Wakad, Pune. Other cities are travel info, never a branch.
+- Each post must answer a question no existing post answers. Check `src/content/blog/` first;
+  if a queued topic now overlaps, skip it and note why.
+- Link to 2–4 related posts and the matching treatment page, and end with a link to `/book`.
+- Run `npm run build` and `npm run check` before opening the pull request.
+
+## Queue
+
+- [ ] dental-implant-healing-time-osseointegration — How long implants take to heal and why (conventional)
+- [ ] sinus-lift-explained — What a sinus lift is, when it is needed, recovery
+- [ ] bone-loss-after-tooth-extraction-socket-preservation — Keeping bone after extraction
+- [ ] dental-implants-for-teeth-grinding-bruxism — Grinding, night guards and implants
+- [ ] mri-airport-scanners-and-dental-implants — Do implants affect MRI, CT, airport security
+- [ ] titanium-vs-zirconia-implants — Metal-free implants: what they are, pros and cons
+- [ ] mini-dental-implants — When mini implants are used and their limits
+- [ ] implant-supported-overdenture-lower-jaw — Two-implant lower denture option
+- [ ] dental-implants-after-accident-young-adults — Losing teeth in an accident in your 20s
+- [ ] how-to-choose-implant-dentist-pune — What to check when choosing a clinic (no competitor names)
+- [ ] dental-implant-anaesthesia-what-you-feel — Local anaesthesia, what you feel, anxiety tips
+- [ ] smoking-after-dental-implants-conventional — How long to avoid smoking, why
+- [ ] alcohol-and-dental-implants — Alcohol before and after surgery
+- [ ] dental-implants-and-gum-disease-before-treatment — Treating gums before implants
+- [ ] implant-abutment-explained — What an abutment is and the types
+- [ ] gaps-under-fixed-teeth-food-trapping — Why food gets under implant bridges and fixes
+- [ ] dental-implant-maintenance-check-up-schedule — What happens at implant check-ups
+- [ ] replacing-old-bridge-with-implants — When an old bridge fails
+- [ ] dental-implants-for-thyroid-patients — Thyroid conditions and implants
+- [ ] dental-implants-kidney-liver-conditions — Planning with chronic illness (general, refer to physician)
+- [ ] implant-after-wisdom-tooth-or-molar-extraction — Timing for back tooth implants
+- [ ] what-to-do-night-before-implant-surgery — Practical checklist
+- [ ] dental-implant-surgery-day-what-happens — The day itself, hour by hour (conventional)
+- [ ] speaking-with-new-implant-teeth — Speech changes and adjustment
+- [ ] temporary-teeth-during-implant-treatment — Options for temporaries
+- [ ] implant-vs-partial-denture-for-few-missing-teeth — Comparison
+- [ ] dental-implants-for-cancer-survivors-radiation — Head and neck radiation and implants (general)
+- [ ] child-or-teenager-missing-tooth — When implants can be placed, what to do meanwhile
+- [ ] congenitally-missing-teeth-implants — Teeth that never grew
+- [ ] dental-implant-insurance-and-reimbursement-india — How insurance usually treats implants (general, no promises)
+- [ ] emi-for-dental-implants — Paying in instalments (check current EMI facts with clinic first)
+- [ ] dental-implant-myths — Common myths, answered plainly
+- [ ] marathi-patients-faq-implants — Top questions asked at the clinic (needs ASHISH's input)
+
+## Done
+
+- 2026-12-08: missing-front-tooth-implant, immediate-vs-delayed-implant-after-extraction,
+  implant-crown-zirconia-vs-ceramic-vs-metal, implant-bridge-for-several-missing-teeth,
+  what-happens-if-missing-tooth-not-replaced, dental-implant-or-root-canal,
+  first-dental-implant-consultation, missing-back-teeth-molar-implants,
+  dental-implants-osteoporosis-bone-medicines, peri-implantitis-signs-of-implant-problems
