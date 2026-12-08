@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
-import StoryCard from '../components/StoryCard.astro';
 import YouTube from '../components/YouTube.astro';
 import { SITE, STATS, waLink } from '../data/site';
 import { PRICES, formatINR } from '../data/prices';
 import { STORIES } from '../data/stories';
 import { faqSchema, doctorSchema } from '../lib/schema';
+import { cld, ytThumb } from '../lib/cloudinary';
 
 const faqs = [
   { q: 'How much does a dental implant cost in Pune at Urban Smile?', a: `A single implant starts at ${formatINR(PRICES.implantOnly)} for the implant only, or ${formatINR(PRICES.implantCeramicCrown)} with a ceramic crown. Full mouth fixed teeth for both jaws cost ${formatINR(PRICES.fullMouth)}, all-inclusive. A CBCT 3D scan is free with implant treatment.` },
@@ -19,121 +18,500 @@ const faqs = [
 ];
 
 const featured = STORIES.slice(0, 6);
+const lead = STORIES[0];
+const photo = cld('urbansmile/dr-manish-dighade', { w: 720, h: 860 });
+
+// Thread lines for the implant illustration in the hero (fixture tapers from x 168–232 at y 262 to 178–222 at y 450).
+const threads = Array.from({ length: 10 }, (_, i) => {
+  const y = 278 + i * 18;
+  const inset = ((y - 262) / 188) * 10;
+  return { x1: 168 + inset, y1: y, x2: 232 - inset, y2: y + 9 };
+});
+
+const treatments = [
+  { n: '01', href: '/dental-implants/full-mouth', title: 'Full Mouth Dental Implants', text: 'Fixed teeth for both jaws in 3 days. CBCT scan, implants, temporary and final ceramic teeth and follow-ups included.', price: formatINR(PRICES.fullMouth), unit: 'all-inclusive', featured: true },
+  { n: '02', href: '/dental-implants/basal-implants', title: 'Basal Implants', text: 'For bone loss, diabetics and patients turned away elsewhere. No bone graft, teeth fixed within 72 hours.', price: formatINR(PRICES.basalPerImplant), unit: 'per implant' },
+  { n: '03', href: '/dental-implants/3-day-implants', title: '3-Day Implants', text: 'Consultation and scan on day 1, surgery on day 2, fixed teeth on day 3. Ideal if you are travelling from outside Pune.', price: formatINR(PRICES.singleJaw), unit: 'per jaw, from' },
+  { n: '04', href: '/dental-implants/single-tooth', title: 'Single Tooth Implant', text: 'Replace one missing tooth without grinding the teeth next to it, as a bridge would.', price: formatINR(PRICES.implantOnly), unit: `from, implant only · ${formatINR(PRICES.implantCeramicCrown)} with ceramic crown`, wide: true },
+];
+
+const others = [
+  { href: '/root-canal', title: 'Root Canal', text: `Painless, mostly single-visit. From ${formatINR(PRICES.rootCanal)}.` },
+  { href: '/orthodontics', title: 'Braces & Aligners', text: `Metal from ${formatINR(PRICES.metalBraces)}, ceramic from ${formatINR(PRICES.ceramicBraces)}, clear aligners.` },
+  { href: '/smile-makeover', title: 'Smile Makeover', text: 'Veneers, whitening, bonding and digital smile design.' },
+  { href: '/dental-tourism', title: 'Dental Tourism', text: 'Treatment plans and travel help for patients from abroad.' },
+];
+
+const days = [
+  { d: 'Day 1', t: 'Consultation & free CBCT 3D scan', p: `${SITE.doctor.name} examines you and maps your bone on a 3D scan, so every implant is planned digitally before surgery.` },
+  { d: 'Day 2', t: 'Implant surgery', p: 'Done under local anaesthesia. Basal and cortical implants anchor in dense bone, so most patients need no bone graft.' },
+  { d: 'Day 3', t: 'Fixed teeth', p: 'Your fixed teeth are attached within 72 hours. Most patients feel only mild discomfort for 2 to 3 days.' },
+];
+
+const marquee = ['Free CBCT 3D scan', 'Lifetime implant warranty', 'EMI available', 'No bone graft with basal implants', 'ICOI member surgeon', `${STATS.implants} implants placed`, 'Patients from across Maharashtra'];
 ---
 <Base
   title="Dental Implants in Pune | Fixed Teeth in 3 Days | Urban Smile"
   description={`Full mouth dental implants in 3 days, basal implants without bone graft and single implants from ${formatINR(PRICES.implantOnly)} in Wakad, Pune. ${STATS.implants} implants by Dr. Manish Dighade. Free CBCT scan.`}
   schema={[faqSchema(faqs), doctorSchema()]}
 >
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">{SITE.tagline}</p>
-      <h1>Fixed Teeth in 3 Days with Dental Implants in Pune</h1>
-      <p class="lead">Lost teeth, loose dentures or told you don't have enough bone? {SITE.doctor.name} has placed {STATS.implants} implants in {STATS.years} years and gives most full mouth patients fixed teeth within 72 hours, without bone grafting.</p>
-      <ul class="badges">
-        <li>⭐ {STATS.googleRating} Google rating ({STATS.googleReviews} reviews)</li>
-        <li>{STATS.implants} implants</li>
-        <li>Free CBCT scan</li>
-        <li>EMI available</li>
-        <li>Lifetime implant warranty</li>
-      </ul>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="/book">Book Free Consultation</a>
-        <a class="btn btn-wa" href={waLink()} rel="noopener">WhatsApp Us</a>
-        <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phone}</a>
+  <!-- HERO -->
+  <section class="h-hero">
+    <div class="glow g1" aria-hidden="true"></div>
+    <div class="glow g2" aria-hidden="true"></div>
+    <div class="wrap h-grid">
+      <div class="h-copy">
+        <p class="h-eyebrow"><span class="dot"></span>{SITE.tagline} · Wakad</p>
+        <h1>Fixed Teeth in <em>3 Days</em> with Dental Implants in Pune</h1>
+        <p class="h-lead">Lost teeth, loose dentures or told you don't have enough bone? {SITE.doctor.name} has placed {STATS.implants} implants in {STATS.years} years and gives most full mouth patients fixed teeth within 72 hours, without bone grafting.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="/book">Book Free Consultation <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href={waLink()} rel="noopener">WhatsApp Us</a>
+        </div>
+        <div class="h-proof">
+          <div class="rating">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span><strong>{STATS.googleRating}</strong> Google rating · {STATS.googleReviews} reviews</span>
+          </div>
+          <a class="h-call" href={SITE.phoneHref}>or call <strong>{SITE.phone}</strong></a>
+        </div>
+      </div>
+
+      <div class="h-visual" aria-hidden="true">
+        <div class="orbit o1"></div>
+        <div class="orbit o2"></div>
+        <svg class="implant" viewBox="0 0 400 520" fill="none">
+          <defs>
+            <linearGradient id="crown" x1="120" y1="56" x2="280" y2="228" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFFFFF" /><stop offset=".55" stop-color="#F3EEE6" /><stop offset="1" stop-color="#D9D2C6" />
+            </linearGradient>
+            <linearGradient id="ti" x1="168" y1="0" x2="232" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8E7449" /><stop offset=".35" stop-color="#EAD9BB" /><stop offset=".6" stop-color="#C9A36A" /><stop offset="1" stop-color="#6E5733" />
+            </linearGradient>
+            <radialGradient id="bone" cx="200" cy="330" r="180" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#A8DDD3" stop-opacity=".22" /><stop offset="1" stop-color="#A8DDD3" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="200" cy="340" rx="190" ry="170" fill="url(#bone)" />
+          <path d="M70 258 C120 240 160 250 200 246 C240 250 280 240 330 258" stroke="#A8DDD3" stroke-opacity=".45" stroke-dasharray="2 6" />
+          <path d="M168 262 L232 262 L222 450 Q200 486 178 450 Z" fill="url(#ti)" />
+          {threads.map((t) => <path d={`M${t.x1} ${t.y1} L${t.x2} ${t.y2}`} stroke="#5B4627" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" />)}
+          <path d="M174 226 L226 226 L221 264 L179 264 Z" fill="url(#ti)" />
+          <path class="crown" d="M118 120 C112 80 135 52 165 56 C180 58 190 66 200 66 C210 66 220 58 235 56 C265 52 288 80 282 120 C278 150 270 180 262 205 C256 222 236 230 200 230 C164 230 144 222 138 205 C130 180 122 150 118 120 Z" fill="url(#crown)" />
+          <path d="M146 92 C152 76 166 72 178 76" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9" />
+        </svg>
+
+        <div class="float f-days">
+          <p class="f-label">Your 3-day plan</p>
+          <ol>
+            <li><b>1</b><span>Scan &amp; plan</span></li>
+            <li><b>2</b><span>Implants</span></li>
+            <li class="on"><b>3</b><span>Fixed teeth</span></li>
+          </ol>
+        </div>
+        <div class="float f-price">
+          <p class="f-label">Implants from</p>
+          <p class="f-big">{formatINR(PRICES.implantOnly)}</p>
+          <p class="f-sub">Full mouth {formatINR(PRICES.fullMouth)}</p>
+        </div>
+        <div class="float f-scan">
+          <span class="pulse"></span> Free CBCT 3D scan
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-label="Why patients choose Urban Smile">
+      <div class="track">
+        {[...marquee, ...marquee].map((m, i) => <span aria-hidden={i >= marquee.length ? 'true' : undefined}>{m}<i>✦</i></span>)}
       </div>
     </div>
   </section>
 
+  <!-- NUMBERS -->
+  <section class="h-stats">
+    <div class="wrap">
+      <dl class="numbers">
+        <div class="reveal"><dt>Years of experience</dt><dd>{STATS.years}</dd></div>
+        <div class="reveal" style="--d:.08s"><dt>Implants placed</dt><dd>{STATS.implants}</dd></div>
+        <div class="reveal" style="--d:.16s"><dt>Happy patients</dt><dd>{STATS.patients}</dd></div>
+        <div class="reveal" style="--d:.24s"><dt>Google rating</dt><dd>{STATS.googleRating}<small>★</small></dd></div>
+        <div class="reveal" style="--d:.32s"><dt>Patient videos</dt><dd>{STATS.videos}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- IMPLANT TREATMENTS -->
   <section class="section">
     <div class="wrap">
-      <div class="stats">
-        <div><strong>{STATS.years}</strong><span>Years of experience</span></div>
-        <div><strong>{STATS.implants}</strong><span>Implants placed</span></div>
-        <div><strong>{STATS.patients}</strong><span>Happy patients</span></div>
-        <div><strong>{STATS.googleRating}★</strong><span>Google rating</span></div>
-        <div><strong>{STATS.videos}</strong><span>Patient videos</span></div>
+      <div class="s-head reveal">
+        <div>
+          <p class="kicker">Dental implant treatments</p>
+          <h2>One clinic for every <em>implant</em> case</h2>
+        </div>
+        <p class="section-intro">Every implant plan starts with a free CBCT 3D scan so we know exactly how much bone you have and which implant suits you.</p>
+      </div>
+      <div class="bento">
+        {treatments.map((t, i) => (
+          <a class:list={['tcard', 'reveal', { featured: t.featured, wide: t.wide }]} style={`--d:${i * 0.08}s`} href={t.href}>
+            <div class="t-top">
+              <span class="t-n">{t.n}</span>
+              {t.featured && <span class="tag">Most popular</span>}
+            </div>
+            {t.featured && <span class="t-mark" aria-hidden="true">72<small>hrs</small></span>}
+            <h3>{t.title}</h3>
+            <p class="t-text">{t.text}</p>
+            <div class="t-foot">
+              <div><span class="t-unit">{t.unit}</span><span class="t-price">{t.price}</span></div>
+              <span class="t-go" aria-hidden="true">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p class="more reveal"><a href="/dental-implants">Compare all implant options and prices <span>→</span></a></p>
+
+      <div class="others reveal">
+        <p class="kicker">Other dental treatments</p>
+        <div class="o-grid">
+          {others.map((o) => (
+            <a href={o.href}><h3>{o.title}</h3><p>{o.text}</p><span aria-hidden="true">↗</span></a>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section soft">
+  <!-- 3 DAY JOURNEY -->
+  <section class="section journey">
     <div class="wrap">
-      <h2>Dental Implant Treatments</h2>
-      <p class="section-intro">Every implant plan starts with a free CBCT 3D scan so we know exactly how much bone you have and which implant suits you.</p>
-      <div class="grid grid-2">
-        <a class="card" href="/dental-implants/full-mouth">
-          <span class="tag">Most popular</span>
-          <h3>Full Mouth Dental Implants</h3>
-          <p>Fixed teeth for both jaws in 3 days. CBCT scan, implants, temporary and final ceramic teeth and follow-ups included.</p>
-          <p class="price">{formatINR(PRICES.fullMouth)} all-inclusive</p>
-        </a>
-        <a class="card" href="/dental-implants/basal-implants">
-          <h3>Basal Implants</h3>
-          <p>For bone loss, diabetics and patients turned away elsewhere. No bone graft, teeth fixed within 72 hours.</p>
-          <p class="price">{formatINR(PRICES.basalPerImplant)} per implant</p>
-        </a>
-        <a class="card" href="/dental-implants/3-day-implants">
-          <h3>3-Day Implants (Teeth in 3 Days)</h3>
-          <p>Consultation and scan on day 1, surgery on day 2, fixed teeth on day 3. Ideal if you are travelling from outside Pune.</p>
-          <p class="price">From {formatINR(PRICES.singleJaw)} per jaw</p>
-        </a>
-        <a class="card" href="/dental-implants/single-tooth">
-          <h3>Single Tooth Implant</h3>
-          <p>Replace one missing tooth without grinding the teeth next to it, as a bridge would.</p>
-          <p class="price">From {formatINR(PRICES.implantOnly)} (implant only), {formatINR(PRICES.implantCeramicCrown)} with ceramic crown</p>
-        </a>
+      <div class="s-head reveal">
+        <div>
+          <p class="kicker">How teeth in 3 days works</p>
+          <h2>From first scan to fixed teeth <em>in 72 hours</em></h2>
+        </div>
+        <p class="section-intro">Most full mouth cases are done in one 3-day stay, which suits patients travelling from outside Pune. Suitability is confirmed after your examination and scan.</p>
       </div>
-      <p style="margin-top:20px"><a href="/dental-implants">Compare all implant options and prices →</a></p>
+      <ol class="days">
+        {days.map((d, i) => (
+          <li class="reveal" style={`--d:${i * 0.12}s`}>
+            <span class="d-n">{d.d}</span>
+            <h3>{d.t}</h3>
+            <p>{d.p}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
+  <!-- PATIENT STORIES -->
+  <section class="section stories">
+    <div class="wrap">
+      <div class="s-head reveal">
+        <div>
+          <p class="kicker light">Real patients</p>
+          <h2>Real people. <em>Fixed teeth in 3 days.</em></h2>
+        </div>
+        <p class="section-intro">Watch patients from Pune, Mumbai, Thane, Latur and Wardha talk about their treatment. We have {STATS.videos} patient videos on <a href={SITE.social.youtube} rel="noopener">our YouTube channel</a>.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="f-video"><YouTube id={lead.video!} title={lead.headline} /></div>
+        <div class="f-copy">
+          <span class="tag">{lead.treatment}</span>
+          <h3>{lead.headline}</h3>
+          <p>{lead.problem}</p>
+          {lead.quote && <blockquote>“{lead.quote}”<cite>{lead.name}, {lead.age}, {lead.city}</cite></blockquote>}
+          <a class="btn btn-ghost btn-sm" href={`/patient-stories/${lead.slug}`}>Read the full case <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="rail" role="list">
+        {featured.slice(1).map((s, i) => (
+          <a class="scard reveal" role="listitem" style={`--d:${i * 0.06}s`} href={`/patient-stories/${s.slug}`}>
+            <div class="s-img">
+              {s.video && <img src={ytThumb(s.video)} alt={`${s.name} dental implant result`} loading="lazy" width="480" height="360" />}
+              <span class="s-days">Fixed teeth in {s.days} days</span>
+            </div>
+            <span class="s-tag">{s.treatment}</span>
+            <h3>{s.name}, {s.age}</h3>
+            <p>{s.city}</p>
+          </a>
+        ))}
+      </div>
+      <div class="rail-foot reveal">
+        <a class="btn btn-gold" href="/patient-stories">See all {STORIES.length} patient cases <span class="arrow">→</span></a>
+        <a class="yt-link" href={SITE.social.youtube} rel="noopener">{STATS.videos} videos on YouTube ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTOR -->
   <section class="section">
-    <div class="wrap">
-      <h2>Other Dental Treatments</h2>
-      <div class="grid grid-4">
-        <a class="card" href="/root-canal"><h3>Root Canal</h3><p>Painless, mostly single-visit RCT. From {formatINR(PRICES.rootCanal)}.</p></a>
-        <a class="card" href="/orthodontics"><h3>Braces &amp; Aligners</h3><p>Metal from {formatINR(PRICES.metalBraces)}, ceramic from {formatINR(PRICES.ceramicBraces)}, clear aligners.</p></a>
-        <a class="card" href="/smile-makeover"><h3>Smile Makeover</h3><p>Veneers, whitening, bonding and digital smile design.</p></a>
-        <a class="card" href="/dental-tourism"><h3>Dental Tourism</h3><p>Treatment plans and travel help for patients from abroad.</p></a>
+    <div class="wrap doc">
+      <div class="doc-art reveal">
+        {photo ? (
+          <img src={photo} alt={`${SITE.doctor.name}, implant surgeon at Urban Smile, Wakad`} width="720" height="860" loading="lazy" />
+        ) : (
+          <div class="monogram">
+            <span class="mono">MD</span>
+            <span class="mono-name">{SITE.doctor.name}</span>
+            <span class="mono-q">{SITE.doctor.qualifications}</span>
+          </div>
+        )}
+        <div class="doc-badge"><strong>{STATS.implants}</strong><span>implants placed since 2016</span></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="wrap">
-      <h2>Real Patients, Fixed Teeth in 3 Days</h2>
-      <p class="section-intro">Watch patients from Pune, Mumbai, Thane, Latur and Wardha talk about their treatment. We have {STATS.videos} patient videos on <a href={SITE.social.youtube} rel="noopener">our YouTube channel</a>.</p>
-      <div style="max-width:760px;margin-bottom:28px"><YouTube id={STORIES[0].video!} title={STORIES[0].headline} /></div>
-      <div class="grid grid-3">
-        {featured.map((s) => <StoryCard story={s} />)}
-      </div>
-      <p style="margin-top:20px"><a class="btn btn-outline" href="/patient-stories">See all {STORIES.length} patient cases</a></p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap two-col">
-      <div>
+      <div class="doc-copy reveal" style="--d:.1s">
+        <p class="kicker">Your implant surgeon</p>
         <h2>Meet {SITE.doctor.name}</h2>
-        <p>{SITE.doctor.qualifications}. Dr. Dighade has practised since {SITE.doctor.since} and has focused on implants since 2016. He founded Urban Smile in 2018 and now handles complex cases that other clinics often refuse: full mouth rehabilitation, basal implants for severe bone loss and fixed teeth in 3 days.</p>
+        <p class="doc-lead">{SITE.doctor.qualifications}. Dr. Dighade has practised since {SITE.doctor.since} and has focused on implants since 2016. He founded Urban Smile in 2018 and now handles complex cases that other clinics often refuse: full mouth rehabilitation, basal implants for severe bone loss and fixed teeth in 3 days.</p>
         <ul class="ticks">
           <li>{STATS.implants} implants placed</li>
           <li>Member, International Congress of Oral Implantologists (ICOI)</li>
           <li>CBCT-based digital planning for every implant case</li>
         </ul>
-        <a href="/about">More about Dr. Dighade →</a>
-      </div>
-      <div class="card">
-        <h3>Visit Us in Wakad</h3>
-        <p>{SITE.address.full}</p>
-        <p><strong>Hours:</strong> {SITE.hours.label}<br /><strong>Parking:</strong> Free<br /><strong>Phone:</strong> <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+        <a class="btn btn-outline" href="/about">More about Dr. Dighade <span class="arrow">→</span></a>
+
+        <div class="visit">
+          <div><p class="v-k">Visit us in Wakad</p><p>{SITE.address.full}</p></div>
+          <div><p class="v-k">Hours</p><p>{SITE.hours.label}<br />Free parking</p></div>
+          <div><p class="v-k">Call</p><p><a href={SITE.phoneHref}>{SITE.phone}</a><br /><a href={SITE.mapsUrl} rel="noopener">Get directions ↗</a></p></div>
+        </div>
         <p class="small">Patients come from Wakad, Hinjewadi, Baner, Pimple Saudagar, Pimple Nilakh, Aundh, Balewadi, Kothrud and across Pimpri-Chinchwad.</p>
-        <a class="btn btn-outline btn-sm" href={SITE.mapsUrl} rel="noopener">Get directions</a>
       </div>
     </div>
   </section>
 
-  <Faq faqs={faqs} />
-  <Cta />
+  <!-- FAQ -->
+  <section class="section soft">
+    <div class="wrap faq-grid">
+      <div class="faq-side reveal">
+        <p class="kicker">Questions</p>
+        <h2>Frequently asked <em>questions</em></h2>
+        <p class="section-intro">Can't find your answer? Message us on WhatsApp and the clinic team will reply.</p>
+        <a class="btn btn-wa btn-sm" href={waLink()} rel="noopener">Ask on WhatsApp</a>
+      </div>
+      <div class="faq reveal" style="--d:.1s">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <div class="answer"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta heading="Book your free consultation" />
 </Base>
+
+<style>
+  /* ---------- Hero ---------- */
+  .h-hero { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding: 88px 0 0; isolation: isolate; }
+  .h-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 30%, transparent 75%); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(80px); z-index: -1; }
+  .g1 { width: 560px; height: 560px; right: -120px; top: -160px; background: rgba(14, 107, 104, 0.75); }
+  .g2 { width: 420px; height: 420px; left: -160px; bottom: -120px; background: rgba(201, 163, 106, 0.28); }
+  .h-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 48px; align-items: center; padding-bottom: 88px; }
+  .h-eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: rgba(255,255,255,.04); font-size: 0.8rem; letter-spacing: 0.06em; color: rgba(255,255,255,.82); margin-bottom: 28px; }
+  .h-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(201,163,106,.2); }
+  .h-hero h1 { color: #fff; font-size: clamp(2.5rem, 5.6vw, 4.6rem); font-weight: 380; line-height: 1.02; letter-spacing: -0.028em; margin-bottom: 26px; }
+  .h-hero h1 em { color: var(--gold-soft); font-weight: 340; }
+  .h-lead { font-size: 1.14rem; color: rgba(255,255,255,.72); max-width: 560px; margin-bottom: 34px; }
+  .h-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); font-size: 0.92rem; color: rgba(255,255,255,.72); }
+  .h-proof .rating { display: flex; align-items: center; gap: 10px; }
+  .h-proof .stars { color: var(--gold); letter-spacing: 2px; }
+  .h-proof strong { color: #fff; }
+  .h-call { color: rgba(255,255,255,.72); text-decoration: none; }
+  .h-call:hover { color: var(--gold-soft); }
+
+  .h-visual { position: relative; height: 560px; display: grid; place-items: center; }
+  .orbit { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); }
+  .o1 { width: 470px; height: 470px; }
+  .o2 { width: 340px; height: 340px; border-style: dashed; border-color: rgba(201,163,106,.3); animation: spin 60s linear infinite; }
+  .o1::after { content: ''; position: absolute; top: 50%; left: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 16px var(--mint); }
+  .implant { position: relative; width: 300px; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); animation: float 7s ease-in-out infinite; }
+  .float { position: absolute; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 18px; padding: 16px 18px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+  .f-label { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,.6); margin: 0 0 10px; }
+  .f-days { top: 30px; left: -56px; animation: float 8s ease-in-out infinite reverse; }
+  .f-days ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; }
+  .f-days li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.74rem; color: rgba(255,255,255,.75); }
+  .f-days b { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); font-family: var(--serif); font-weight: 500; }
+  .f-days li.on b { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .f-price { right: -4px; bottom: 80px; animation: float 9s ease-in-out infinite; }
+  .f-big { font-family: var(--serif); font-size: 2.1rem; line-height: 1; margin: 0 0 6px; color: #fff; }
+  .f-sub { font-size: 0.8rem; color: var(--gold-soft); margin: 0; }
+  .f-scan { left: 20px; bottom: 40px; display: flex; align-items: center; gap: 10px; font-size: 0.86rem; font-weight: 500; padding: 12px 16px; border-radius: 999px; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(168,221,211,.7); animation: pulse 2.2s infinite; }
+
+  .marquee { border-top: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.18); overflow: hidden; padding: 18px 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+  .track span { white-space: nowrap; font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: rgba(255,255,255,.78); padding: 0 6px; }
+  .track i { font-style: normal; color: var(--gold); margin-left: 18px; font-size: 0.8rem; vertical-align: middle; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(168,221,211,0); } 100% { box-shadow: 0 0 0 0 rgba(168,221,211,0); } }
+
+  /* ---------- Numbers ---------- */
+  .h-stats { background: var(--ivory); border-bottom: 1px solid var(--border); }
+  .numbers { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; }
+  .numbers > div { padding: 44px 20px; display: flex; flex-direction: column-reverse; gap: 6px; border-left: 1px solid var(--border); }
+  .numbers > div:first-child { border-left: 0; padding-left: 0; }
+  .numbers dd { margin: 0; font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 350; line-height: 1; color: var(--ink); letter-spacing: -0.03em; }
+  .numbers dd small { font-size: 0.5em; color: var(--gold); margin-left: 4px; vertical-align: super; }
+  .numbers dt { font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---------- Section heads ---------- */
+  .s-head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: end; margin-bottom: 48px; }
+  .s-head h2 { margin: 0; }
+  .s-head .section-intro { margin: 0; }
+
+  /* ---------- Treatments bento ---------- */
+  .bento { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-auto-rows: minmax(250px, auto); gap: 18px; }
+  .tcard { position: relative; display: flex; flex-direction: column; padding: 30px; border-radius: 24px; background: #fff; border: 1px solid var(--border); text-decoration: none; color: var(--text); overflow: hidden; transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .3s; }
+  .tcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--gold-soft); color: var(--text); }
+  .tcard.featured { grid-row: span 2; background: radial-gradient(420px 300px at 100% 0%, rgba(201,163,106,.35), transparent 60%), radial-gradient(400px 300px at 0% 100%, rgba(14,107,104,.65), transparent 65%), var(--ink); color: #fff; border-color: transparent; }
+  .tcard.featured:hover { color: #fff; }
+  .tcard.featured h3 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .tcard.wide { grid-column: span 2; }
+  .t-mark { position: absolute; right: 24px; top: 90px; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 9rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(234,217,187,.28); letter-spacing: -0.04em; pointer-events: none; }
+  .t-mark small { font-size: 0.28em; -webkit-text-stroke: 0; color: rgba(234,217,187,.45); letter-spacing: 0.02em; margin-left: 6px; }
+  .t-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; padding-bottom: 28px; }
+  .t-n { font-family: var(--serif); font-size: 0.95rem; color: var(--gold); font-style: italic; }
+  .t-top .tag { margin: 0; }
+  .tcard h3 { font-size: 1.5rem; margin-bottom: 10px; }
+  .t-text { color: var(--muted); font-size: 0.97rem; margin-bottom: 26px; max-width: 460px; }
+  .featured .t-text { color: rgba(255,255,255,.72); font-size: 1.05rem; }
+  .t-foot { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .featured .t-foot { border-color: rgba(255,255,255,.14); }
+  .t-unit { display: block; font-size: 0.76rem; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 4px; }
+  .featured .t-unit { color: rgba(255,255,255,.6); }
+  .t-price { font-family: var(--serif); font-size: 1.7rem; color: var(--ink); line-height: 1; }
+  .featured .t-price { color: var(--gold-soft); font-size: clamp(2.4rem, 4vw, 3.2rem); }
+  .t-go { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); font-size: 1.1rem; transition: background .3s, color .3s, transform .4s var(--ease); }
+  .featured .t-go { border-color: rgba(255,255,255,.25); }
+  .tcard:hover .t-go { background: var(--gold); border-color: var(--gold); color: var(--ink); transform: rotate(-45deg); }
+  .more { margin: 28px 0 0; }
+  .more a { font-weight: 600; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--gold); padding-bottom: 3px; }
+  .more a span { display: inline-block; transition: transform .3s var(--ease); }
+  .more a:hover span { transform: translateX(4px); }
+
+  .others { margin-top: 80px; }
+  .o-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .o-grid a { position: relative; padding: 26px 40px 26px 0; text-decoration: none; color: var(--text); border-bottom: 1px solid var(--border); transition: padding .4s var(--ease); }
+  .o-grid a + a { padding-left: 24px; border-left: 1px solid var(--border); }
+  .o-grid a:hover { color: var(--text); }
+  .o-grid a:hover h3 { color: var(--brand); }
+  .o-grid h3 { font-size: 1.25rem; margin-bottom: 6px; transition: color .3s; }
+  .o-grid p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+  .o-grid span { position: absolute; top: 26px; right: 14px; color: var(--gold); transition: transform .3s var(--ease); }
+  .o-grid a:hover span { transform: translate(3px, -3px); }
+
+  /* ---------- Journey ---------- */
+  .journey { background: var(--ivory); }
+  .days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+  .days::before { content: ''; position: absolute; top: 64px; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, var(--gold), var(--brand)); }
+  .days li { position: relative; padding: 0 36px 0 0; }
+  .days li::before { content: ''; position: absolute; top: 58px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--ivory); border: 2px solid var(--gold); }
+  .days li:last-child::before { background: var(--gold); box-shadow: 0 0 0 6px rgba(201,163,106,.22); }
+  .d-n { display: block; font-family: var(--serif); font-style: italic; font-size: 2.6rem; color: var(--ink); line-height: 1; margin-bottom: 64px; }
+  .days h3 { font-size: 1.35rem; }
+  .days p { color: var(--muted); margin: 0; }
+
+  /* ---------- Stories ---------- */
+  .stories { background: var(--ink); color: rgba(255,255,255,.75); position: relative; overflow: hidden; }
+  .stories::before { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%; right: -300px; top: -300px; background: radial-gradient(circle, rgba(14,107,104,.55), transparent 65%); }
+  .stories .wrap { position: relative; }
+  .stories h2, .stories h3 { color: #fff; }
+  .stories h2 em { color: var(--gold-soft); }
+  .stories .section-intro { color: rgba(255,255,255,.65); }
+  .stories .section-intro a { color: var(--gold-soft); }
+  .kicker.light { color: var(--gold); }
+  .feature { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; margin-bottom: 56px; }
+  .f-video :global(.yt) { border-radius: 24px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.8); }
+  .f-copy h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .f-copy blockquote { margin: 24px 0 28px; padding-left: 20px; border-left: 2px solid var(--gold); font-family: var(--serif); font-style: italic; font-size: 1.18rem; color: #fff; line-height: 1.45; }
+  .f-copy cite { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: 0.82rem; color: rgba(255,255,255,.55); letter-spacing: 0.04em; }
+  .rail { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 5); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .scard { scroll-snap-align: start; text-decoration: none; color: rgba(255,255,255,.6); }
+  .scard:hover { color: rgba(255,255,255,.6); }
+  .s-img { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; margin-bottom: 14px; background: radial-gradient(circle at 30% 20%, rgba(168,221,211,.25), transparent 60%), linear-gradient(160deg, var(--ink-3), #0a1f20); }
+  .s-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.34); transition: transform .8s var(--ease); } /* YouTube hqdefault thumbs carry black bars; the scale crops them off */
+  .scard:hover .s-img img { transform: scale(1.42); }
+  .s-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(5,20,21,.8)); }
+  .s-days { position: absolute; z-index: 1; left: 12px; bottom: 12px; font-size: 0.74rem; font-weight: 600; color: var(--ink); background: var(--gold-soft); padding: 5px 10px; border-radius: 999px; }
+  .s-tag { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .scard h3 { font-size: 1.15rem; margin: 4px 0 2px; }
+  .scard p { margin: 0; font-size: 0.9rem; }
+  .rail-foot { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 40px; }
+  .yt-link { color: rgba(255,255,255,.75); text-decoration: none; font-weight: 500; }
+  .yt-link:hover { color: var(--gold-soft); }
+
+  /* ---------- Doctor ---------- */
+  .doc { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items: center; }
+  .doc-art { position: relative; }
+  .doc-art img, .monogram { width: 100%; aspect-ratio: 5 / 6; border-radius: 28px; object-fit: cover; }
+  .monogram { display: flex; flex-direction: column; justify-content: flex-end; padding: 36px; color: #fff; background: radial-gradient(400px 320px at 80% 10%, rgba(201,163,106,.4), transparent 60%), radial-gradient(400px 400px at 0% 100%, rgba(14,107,104,.7), transparent 60%), var(--ink); position: relative; overflow: hidden; }
+  .monogram::before { content: ''; position: absolute; width: 380px; height: 380px; right: -90px; top: -60px; border-radius: 50%; border: 1px solid rgba(234,217,187,.25); box-shadow: 0 0 0 40px rgba(234,217,187,.04), 0 0 0 80px rgba(234,217,187,.03); }
+  .mono { font-family: var(--serif); font-style: italic; font-size: 7rem; line-height: .9; color: var(--gold-soft); font-weight: 300; margin-bottom: auto; position: relative; }
+  .mono-name { font-family: var(--serif); font-size: 1.7rem; }
+  .mono-q { font-size: 0.85rem; color: rgba(255,255,255,.65); letter-spacing: 0.03em; }
+  .doc-badge { position: absolute; right: -28px; bottom: 48px; background: #fff; border-radius: 18px; padding: 18px 22px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; border: 1px solid var(--border); }
+  .doc-badge strong { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--ink); line-height: 1; }
+  .doc-badge span { font-size: 0.8rem; color: var(--muted); }
+  .doc-lead { font-size: 1.08rem; color: var(--muted); }
+  .visit { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 24px; margin: 40px 0 18px; padding-top: 28px; border-top: 1px solid var(--border); font-size: 0.92rem; }
+  .visit p { margin: 0; }
+  .v-k { font-size: 0.72rem !important; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold) !important; font-weight: 600; margin-bottom: 8px !important; }
+
+  /* ---------- FAQ ---------- */
+  .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: start; }
+  .faq-side { position: sticky; top: 110px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .rail { grid-auto-columns: 34%; }
+    .tcard.featured h3 { font-size: 1.8rem; }
+  }
+  @media (max-width: 900px) {
+    .h-hero { padding-top: 48px; }
+    .h-grid { grid-template-columns: 1fr; gap: 8px; padding-bottom: 48px; }
+    .h-visual { height: 400px; margin: 0 -20px; }
+    .o1 { width: 340px; height: 340px; }
+    .o2 { width: 250px; height: 250px; }
+    .implant { width: 200px; }
+    .f-days { top: 10px; left: 14px; padding: 12px 14px; }
+    .f-days ol { gap: 10px; }
+    .f-price { right: 14px; bottom: 50px; padding: 12px 14px; }
+    .f-big { font-size: 1.6rem; }
+    .f-scan { display: none; }
+    .numbers { grid-template-columns: repeat(2, 1fr); }
+    .numbers > div { padding: 26px 0; border-left: 0; border-top: 1px solid var(--border); }
+    .numbers > div:nth-child(-n+2) { border-top: 0; }
+    .numbers > div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--border); }
+    .numbers > div:last-child { grid-column: span 2; padding-left: 0; border-left: 0; }
+    .s-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+    .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .tcard.featured, .tcard.wide { grid-row: auto; grid-column: auto; }
+    .tcard.featured { min-height: 460px; }
+    .t-mark { font-size: 6rem; top: 70px; }
+    .tcard { padding: 24px; }
+    .t-top { padding-bottom: 18px; }
+    .others { margin-top: 56px; }
+    .o-grid { grid-template-columns: 1fr 1fr; }
+    .o-grid a, .o-grid a + a { padding: 20px 28px 20px 0; border-left: 0; }
+    .o-grid a:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--border); }
+    .days { grid-template-columns: 1fr; gap: 36px; padding-left: 32px; }
+    .days::before { top: 6px; bottom: 6px; left: 6px; right: auto; width: 1px; height: auto; background: linear-gradient(180deg, var(--gold), var(--brand)); }
+    .days li { padding: 0; }
+    .days li::before { top: 8px; left: -32px; }
+    .d-n { font-size: 2rem; margin-bottom: 10px; }
+    .feature { grid-template-columns: 1fr; gap: 28px; margin-bottom: 40px; }
+    .rail { grid-auto-columns: 62%; margin: 0 -20px; padding: 0 20px 8px; scroll-padding: 0 20px; }
+    .doc { grid-template-columns: 1fr; gap: 40px; }
+    .doc-art { max-width: 420px; }
+    .doc-badge { right: -8px; bottom: 24px; }
+    .visit { grid-template-columns: 1fr; gap: 16px; }
+    .faq-grid { grid-template-columns: 1fr; gap: 28px; }
+    .faq-side { position: static; }
+  }
+</style>

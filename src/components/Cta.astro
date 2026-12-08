@@ -3,7 +3,7 @@ import { SITE, waLink } from '../data/site';
 interface Props { heading?: string; text?: string }
 const { heading = 'Book Your Free Consultation', text = `Meet ${SITE.doctor.name} in Wakad for a check-up and a clear treatment plan with exact costs.` } = Astro.props;
 ---
-<section class="section">
+<section class="section reveal">
   <div class="wrap">
     <div class="cta-band">
       <h2>{heading}</h2>
@@ -11,7 +11,7 @@ const { heading = 'Book Your Free Consultation', text = `Meet ${SITE.doctor.name
       <div class="btn-row">
         <a class="btn btn-wa" href={waLink()} rel="noopener">WhatsApp Us</a>
         <a class="btn btn-outline" href={SITE.phoneHref}>Call {SITE.phone}</a>
-        <a class="btn btn-primary" style="background:#fff;color:var(--brand)" href="/book">Book Online</a>
+        <a class="btn btn-gold" href="/book">Book Online <span class="arrow">→</span></a>
       </div>
     </div>
   </div>
