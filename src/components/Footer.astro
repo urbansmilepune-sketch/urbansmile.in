@@ -4,16 +4,9 @@ const year = new Date().getFullYear();
 ---
 <footer class="site">
   <div class="wrap">
-    <div class="foot-lead">
-      <p class="big">A confident smile, <em>fixed in days</em>, not months.</p>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="/book">Book free consultation <span class="arrow">→</span></a>
-        <a class="btn btn-ghost" href={waLink()} rel="noopener">WhatsApp</a>
-      </div>
-    </div>
     <div class="foot-grid">
       <div>
-        <h3>{SITE.name}</h3>
+        <div class="foot-brand"><img src="/images/logo-mark.png" alt="" width="32" height="34" loading="lazy" /><span>{SITE.name}</span></div>
         <p>{SITE.tagline}. {STATS.years} years of implant experience, {STATS.implants} implants placed, rated {STATS.googleRating} on Google ({STATS.googleReviews} reviews).</p>
         <p>
           {SITE.address.full}<br />
@@ -66,6 +59,6 @@ const year = new Date().getFullYear();
         </ul>
       </div>
     </div>
-    <div class="copyright"><span>© {year} {SITE.name}. All rights reserved.</span><span>{SITE.doctor.name} · {SITE.doctor.qualifications}</span></div>
+    <div class="copyright">© {year} {SITE.name}. All rights reserved.</div>
   </div>
 </footer>
