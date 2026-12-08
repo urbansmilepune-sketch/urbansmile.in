@@ -8,6 +8,15 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'directory' },
+  // Vercel passes the real host in x-forwarded-* headers. Astro only trusts them for these domains;
+  // without this list the booking API sees an http:// URL and rejects the form POST as cross-site (403).
+  security: {
+    allowedDomains: [
+      { hostname: 'urbansmile.in', protocol: 'https' },
+      { hostname: 'www.urbansmile.in', protocol: 'https' },
+      { hostname: '**.vercel.app', protocol: 'https' },
+    ],
+  },
   adapter: vercel({ webAnalytics: { enabled: false } }),
   integrations: [
     sitemap({
