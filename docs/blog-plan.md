@@ -22,9 +22,9 @@ Nothing is merged without ASHISH's go-ahead.
 
 ## Queue
 
-- [ ] dental-implant-healing-time-osseointegration — How long implants take to heal and why (conventional)
-- [ ] sinus-lift-explained — What a sinus lift is, when it is needed, recovery
-- [ ] bone-loss-after-tooth-extraction-socket-preservation — Keeping bone after extraction
+- [x] dental-implant-healing-time-osseointegration — How long implants take to heal and why (conventional)
+- [x] sinus-lift-explained — What a sinus lift is, when it is needed, recovery
+- [x] bone-loss-after-tooth-extraction-socket-preservation — Keeping bone after extraction
 - [ ] dental-implants-for-teeth-grinding-bruxism — Grinding, night guards and implants
 - [ ] mri-airport-scanners-and-dental-implants — Do implants affect MRI, CT, airport security
 - [ ] titanium-vs-zirconia-implants — Metal-free implants: what they are, pros and cons
@@ -63,3 +63,5 @@ Nothing is merged without ASHISH's go-ahead.
   what-happens-if-missing-tooth-not-replaced, dental-implant-or-root-canal,
   first-dental-implant-consultation, missing-back-teeth-molar-implants,
   dental-implants-osteoporosis-bone-medicines, peri-implantitis-signs-of-implant-problems
+- 2026-12-09: dental-implant-healing-time-osseointegration, sinus-lift-explained,
+  bone-loss-after-tooth-extraction-socket-preservation
