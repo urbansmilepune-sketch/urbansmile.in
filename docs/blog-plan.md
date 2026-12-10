@@ -25,9 +25,9 @@ Nothing is merged without ASHISH's go-ahead.
 - [x] dental-implant-healing-time-osseointegration — How long implants take to heal and why (conventional)
 - [x] sinus-lift-explained — What a sinus lift is, when it is needed, recovery
 - [x] bone-loss-after-tooth-extraction-socket-preservation — Keeping bone after extraction
-- [ ] dental-implants-for-teeth-grinding-bruxism — Grinding, night guards and implants
-- [ ] mri-airport-scanners-and-dental-implants — Do implants affect MRI, CT, airport security
-- [ ] titanium-vs-zirconia-implants — Metal-free implants: what they are, pros and cons
+- [x] dental-implants-for-teeth-grinding-bruxism — Grinding, night guards and implants
+- [x] mri-airport-scanners-and-dental-implants — Do implants affect MRI, CT, airport security
+- [x] titanium-vs-zirconia-implants — Metal-free implants: what they are, pros and cons
 - [ ] mini-dental-implants — When mini implants are used and their limits
 - [ ] implant-supported-overdenture-lower-jaw — Two-implant lower denture option
 - [ ] dental-implants-after-accident-young-adults — Losing teeth in an accident in your 20s
@@ -65,3 +65,5 @@ Nothing is merged without ASHISH's go-ahead.
   dental-implants-osteoporosis-bone-medicines, peri-implantitis-signs-of-implant-problems
 - 2026-12-09: dental-implant-healing-time-osseointegration, sinus-lift-explained,
   bone-loss-after-tooth-extraction-socket-preservation
+- 2026-12-10: dental-implants-for-teeth-grinding-bruxism, mri-airport-scanners-and-dental-implants,
+  titanium-vs-zirconia-implants
