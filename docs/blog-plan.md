@@ -28,10 +28,10 @@ Nothing is merged without ASHISH's go-ahead.
 - [x] dental-implants-for-teeth-grinding-bruxism — Grinding, night guards and implants
 - [x] mri-airport-scanners-and-dental-implants — Do implants affect MRI, CT, airport security
 - [x] titanium-vs-zirconia-implants — Metal-free implants: what they are, pros and cons
-- [ ] mini-dental-implants — When mini implants are used and their limits
-- [ ] implant-supported-overdenture-lower-jaw — Two-implant lower denture option
-- [ ] dental-implants-after-accident-young-adults — Losing teeth in an accident in your 20s
-- [ ] how-to-choose-implant-dentist-pune — What to check when choosing a clinic (no competitor names)
+- [x] mini-dental-implants — When mini implants are used and their limits
+- [~] implant-supported-overdenture-lower-jaw — skipped: already covered by basal-implants-vs-implant-supported-dentures
+- [x] dental-implants-after-accident-young-adults — Losing teeth in an accident in your 20s
+- [x] how-to-choose-implant-dentist-pune — What to check when choosing a clinic (no competitor names)
 - [ ] dental-implant-anaesthesia-what-you-feel — Local anaesthesia, what you feel, anxiety tips
 - [ ] smoking-after-dental-implants-conventional — How long to avoid smoking, why
 - [ ] alcohol-and-dental-implants — Alcohol before and after surgery
@@ -67,3 +67,5 @@ Nothing is merged without ASHISH's go-ahead.
   bone-loss-after-tooth-extraction-socket-preservation
 - 2026-12-10: dental-implants-for-teeth-grinding-bruxism, mri-airport-scanners-and-dental-implants,
   titanium-vs-zirconia-implants
+- 2026-12-11: mini-dental-implants, dental-implants-after-accident-young-adults,
+  how-to-choose-implant-dentist-pune
