@@ -32,14 +32,14 @@ Nothing is merged without ASHISH's go-ahead.
 - [~] implant-supported-overdenture-lower-jaw — skipped: already covered by basal-implants-vs-implant-supported-dentures
 - [x] dental-implants-after-accident-young-adults — Losing teeth in an accident in your 20s
 - [x] how-to-choose-implant-dentist-pune — What to check when choosing a clinic (no competitor names)
-- [ ] dental-implant-anaesthesia-what-you-feel — Local anaesthesia, what you feel, anxiety tips
-- [ ] smoking-after-dental-implants-conventional — How long to avoid smoking, why
-- [ ] alcohol-and-dental-implants — Alcohol before and after surgery
+- [~] dental-implant-anaesthesia-what-you-feel — skipped: covered by do-basal-implants-hurt
+- [~] smoking-after-dental-implants-conventional — skipped: covered by basal-implants-for-smokers
+- [x] alcohol-and-dental-implants — Alcohol before and after surgery
 - [ ] dental-implants-and-gum-disease-before-treatment — Treating gums before implants
-- [ ] implant-abutment-explained — What an abutment is and the types
+- [x] implant-abutment-explained — What an abutment is and the types
 - [ ] gaps-under-fixed-teeth-food-trapping — Why food gets under implant bridges and fixes
 - [ ] dental-implant-maintenance-check-up-schedule — What happens at implant check-ups
-- [ ] replacing-old-bridge-with-implants — When an old bridge fails
+- [x] replacing-old-bridge-with-implants — When an old bridge fails
 - [ ] dental-implants-for-thyroid-patients — Thyroid conditions and implants
 - [ ] dental-implants-kidney-liver-conditions — Planning with chronic illness (general, refer to physician)
 - [ ] implant-after-wisdom-tooth-or-molar-extraction — Timing for back tooth implants
@@ -69,3 +69,5 @@ Nothing is merged without ASHISH's go-ahead.
   titanium-vs-zirconia-implants
 - 2026-12-11: mini-dental-implants, dental-implants-after-accident-young-adults,
   how-to-choose-implant-dentist-pune
+- 2026-12-12: alcohol-and-dental-implants, implant-abutment-explained,
+  replacing-old-bridge-with-implants
