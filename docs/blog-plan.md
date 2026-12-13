@@ -35,19 +35,19 @@ Nothing is merged without ASHISH's go-ahead.
 - [~] dental-implant-anaesthesia-what-you-feel — skipped: covered by do-basal-implants-hurt
 - [~] smoking-after-dental-implants-conventional — skipped: covered by basal-implants-for-smokers
 - [x] alcohol-and-dental-implants — Alcohol before and after surgery
-- [ ] dental-implants-and-gum-disease-before-treatment — Treating gums before implants
+- [~] dental-implants-and-gum-disease-before-treatment — skipped: covered by basal-implants-for-gum-disease-loose-teeth
 - [x] implant-abutment-explained — What an abutment is and the types
-- [ ] gaps-under-fixed-teeth-food-trapping — Why food gets under implant bridges and fixes
-- [ ] dental-implant-maintenance-check-up-schedule — What happens at implant check-ups
+- [~] gaps-under-fixed-teeth-food-trapping — skipped: covered by basal-implant-aftercare-cleaning
+- [~] dental-implant-maintenance-check-up-schedule — skipped: covered by basal-implant-aftercare-cleaning and peri-implantitis post
 - [x] replacing-old-bridge-with-implants — When an old bridge fails
-- [ ] dental-implants-for-thyroid-patients — Thyroid conditions and implants
+- [x] dental-implants-for-thyroid-patients — Thyroid conditions and implants
 - [ ] dental-implants-kidney-liver-conditions — Planning with chronic illness (general, refer to physician)
-- [ ] implant-after-wisdom-tooth-or-molar-extraction — Timing for back tooth implants
-- [ ] what-to-do-night-before-implant-surgery — Practical checklist
+- [~] implant-after-wisdom-tooth-or-molar-extraction — skipped: covered by missing-back-teeth-molar-implants and immediate-vs-delayed post
+- [x] what-to-do-night-before-implant-surgery — Practical checklist
 - [ ] dental-implant-surgery-day-what-happens — The day itself, hour by hour (conventional)
 - [ ] speaking-with-new-implant-teeth — Speech changes and adjustment
 - [ ] temporary-teeth-during-implant-treatment — Options for temporaries
-- [ ] implant-vs-partial-denture-for-few-missing-teeth — Comparison
+- [x] implant-vs-partial-denture-for-few-missing-teeth — Comparison
 - [ ] dental-implants-for-cancer-survivors-radiation — Head and neck radiation and implants (general)
 - [ ] child-or-teenager-missing-tooth — When implants can be placed, what to do meanwhile
 - [ ] congenitally-missing-teeth-implants — Teeth that never grew
@@ -71,3 +71,5 @@ Nothing is merged without ASHISH's go-ahead.
   how-to-choose-implant-dentist-pune
 - 2026-12-12: alcohol-and-dental-implants, implant-abutment-explained,
   replacing-old-bridge-with-implants
+- 2026-12-13: dental-implants-for-thyroid-patients, what-to-do-night-before-implant-surgery,
+  implant-vs-partial-denture-for-few-missing-teeth
