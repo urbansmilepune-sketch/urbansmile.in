@@ -44,17 +44,26 @@ Nothing is merged without ASHISH's go-ahead.
 - [ ] dental-implants-kidney-liver-conditions — Planning with chronic illness (general, refer to physician)
 - [~] implant-after-wisdom-tooth-or-molar-extraction — skipped: covered by missing-back-teeth-molar-implants and immediate-vs-delayed post
 - [x] what-to-do-night-before-implant-surgery — Practical checklist
-- [ ] dental-implant-surgery-day-what-happens — The day itself, hour by hour (conventional)
-- [ ] speaking-with-new-implant-teeth — Speech changes and adjustment
+- [~] dental-implant-surgery-day-what-happens — skipped: covered by dental-implant-procedure-step-by-step and night-before checklist
+- [x] speaking-with-new-implant-teeth — Speech changes and adjustment
 - [ ] temporary-teeth-during-implant-treatment — Options for temporaries
 - [x] implant-vs-partial-denture-for-few-missing-teeth — Comparison
 - [ ] dental-implants-for-cancer-survivors-radiation — Head and neck radiation and implants (general)
-- [ ] child-or-teenager-missing-tooth — When implants can be placed, what to do meanwhile
-- [ ] congenitally-missing-teeth-implants — Teeth that never grew
+- [~] child-or-teenager-missing-tooth — skipped: covered by accident and congenitally-missing posts
+- [x] congenitally-missing-teeth-implants — Teeth that never grew
 - [ ] dental-implant-insurance-and-reimbursement-india — How insurance usually treats implants (general, no promises)
 - [ ] emi-for-dental-implants — Paying in instalments (check current EMI facts with clinic first)
-- [ ] dental-implant-myths — Common myths, answered plainly
+- [x] dental-implant-myths — Common myths, answered plainly
 - [ ] marathi-patients-faq-implants — Top questions asked at the clinic (needs ASHISH's input)
+- [ ] dental-implants-pregnancy-breastfeeding — Timing implants around pregnancy and breastfeeding (general; refer to doctor)
+- [ ] dental-implants-autoimmune-conditions — Rheumatoid arthritis, lupus, Sjogren's and implants (general; refer to physician)
+- [ ] dry-mouth-and-dental-implants — Medicines that dry the mouth, effect on implants and comfort
+- [ ] implant-crown-came-off-what-to-do — Loose or fallen crown or bridge: what to do, what not to do
+- [ ] how-many-visits-for-dental-implants — Visit-by-visit count for single, bridge and full mouth (no invented times)
+- [ ] can-dental-implants-get-cavities — Implants don't decay, but gums can; what that means
+- [ ] pink-gum-on-full-arch-implant-teeth — Why full arch bridges often include pink gum and how it looks
+- [ ] second-opinion-on-implant-treatment-plan — How to get a useful second opinion; what to bring
+- [ ] strong-gag-reflex-and-dental-implants — Scans, impressions and surgery for people who gag easily
 
 ## Done
 
@@ -73,3 +82,5 @@ Nothing is merged without ASHISH's go-ahead.
   replacing-old-bridge-with-implants
 - 2026-12-13: dental-implants-for-thyroid-patients, what-to-do-night-before-implant-surgery,
   implant-vs-partial-denture-for-few-missing-teeth
+- 2026-12-14: speaking-with-new-implant-teeth, congenitally-missing-teeth-implants,
+  dental-implant-myths; added 9 new topics to the queue
