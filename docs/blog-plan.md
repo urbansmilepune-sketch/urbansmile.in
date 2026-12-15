@@ -41,14 +41,14 @@ Nothing is merged without ASHISH's go-ahead.
 - [~] dental-implant-maintenance-check-up-schedule — skipped: covered by basal-implant-aftercare-cleaning and peri-implantitis post
 - [x] replacing-old-bridge-with-implants — When an old bridge fails
 - [x] dental-implants-for-thyroid-patients — Thyroid conditions and implants
-- [ ] dental-implants-kidney-liver-conditions — Planning with chronic illness (general, refer to physician)
+- [x] dental-implants-kidney-liver-conditions — Planning with chronic illness (general, refer to physician)
 - [~] implant-after-wisdom-tooth-or-molar-extraction — skipped: covered by missing-back-teeth-molar-implants and immediate-vs-delayed post
 - [x] what-to-do-night-before-implant-surgery — Practical checklist
 - [~] dental-implant-surgery-day-what-happens — skipped: covered by dental-implant-procedure-step-by-step and night-before checklist
 - [x] speaking-with-new-implant-teeth — Speech changes and adjustment
-- [ ] temporary-teeth-during-implant-treatment — Options for temporaries
+- [x] temporary-teeth-during-implant-treatment — Options for temporaries
 - [x] implant-vs-partial-denture-for-few-missing-teeth — Comparison
-- [ ] dental-implants-for-cancer-survivors-radiation — Head and neck radiation and implants (general)
+- [x] dental-implants-for-cancer-survivors-radiation — Head and neck radiation and implants (general)
 - [~] child-or-teenager-missing-tooth — skipped: covered by accident and congenitally-missing posts
 - [x] congenitally-missing-teeth-implants — Teeth that never grew
 - [ ] dental-implant-insurance-and-reimbursement-india — How insurance usually treats implants (general, no promises)
@@ -84,3 +84,5 @@ Nothing is merged without ASHISH's go-ahead.
   implant-vs-partial-denture-for-few-missing-teeth
 - 2026-12-14: speaking-with-new-implant-teeth, congenitally-missing-teeth-implants,
   dental-implant-myths; added 9 new topics to the queue
+- 2026-12-15: dental-implants-kidney-liver-conditions, temporary-teeth-during-implant-treatment,
+  dental-implants-for-cancer-survivors-radiation
