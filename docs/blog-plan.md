@@ -51,12 +51,12 @@ Nothing is merged without ASHISH's go-ahead.
 - [x] dental-implants-for-cancer-survivors-radiation — Head and neck radiation and implants (general)
 - [~] child-or-teenager-missing-tooth — skipped: covered by accident and congenitally-missing posts
 - [x] congenitally-missing-teeth-implants — Teeth that never grew
-- [ ] dental-implant-insurance-and-reimbursement-india — How insurance usually treats implants (general, no promises)
+- [x] dental-implant-insurance-and-reimbursement-india — How insurance usually treats implants (general, no promises)
 - [ ] emi-for-dental-implants — Paying in instalments (check current EMI facts with clinic first)
 - [x] dental-implant-myths — Common myths, answered plainly
 - [ ] marathi-patients-faq-implants — Top questions asked at the clinic (needs ASHISH's input)
-- [ ] dental-implants-pregnancy-breastfeeding — Timing implants around pregnancy and breastfeeding (general; refer to doctor)
-- [ ] dental-implants-autoimmune-conditions — Rheumatoid arthritis, lupus, Sjogren's and implants (general; refer to physician)
+- [x] dental-implants-pregnancy-breastfeeding — Timing implants around pregnancy and breastfeeding (general; refer to doctor)
+- [x] dental-implants-autoimmune-conditions — Rheumatoid arthritis, lupus, Sjogren's and implants (general; refer to physician)
 - [ ] dry-mouth-and-dental-implants — Medicines that dry the mouth, effect on implants and comfort
 - [ ] implant-crown-came-off-what-to-do — Loose or fallen crown or bridge: what to do, what not to do
 - [ ] how-many-visits-for-dental-implants — Visit-by-visit count for single, bridge and full mouth (no invented times)
@@ -64,6 +64,11 @@ Nothing is merged without ASHISH's go-ahead.
 - [ ] pink-gum-on-full-arch-implant-teeth — Why full arch bridges often include pink gum and how it looks
 - [ ] second-opinion-on-implant-treatment-plan — How to get a useful second opinion; what to bring
 - [ ] strong-gag-reflex-and-dental-implants — Scans, impressions and surgery for people who gag easily
+- [ ] bad-breath-with-implants-or-fixed-teeth — Causes of bad breath around implant teeth and how to fix it
+- [ ] bite-feels-off-after-new-implant-teeth — High spots, jaw tiredness and bite adjustments after new teeth
+- [ ] dental-implants-parkinsons-epilepsy — Planning implants with Parkinson's or epilepsy (general; refer to neurologist)
+- [ ] black-triangle-gap-next-to-implant-crown — Dark gaps between an implant crown and the next tooth: why and what helps
+- [ ] lower-front-teeth-implants-narrow-space — Replacing lower front teeth where space and bone are narrow
 
 ## Done
 
@@ -86,3 +91,5 @@ Nothing is merged without ASHISH's go-ahead.
   dental-implant-myths; added 9 new topics to the queue
 - 2026-12-15: dental-implants-kidney-liver-conditions, temporary-teeth-during-implant-treatment,
   dental-implants-for-cancer-survivors-radiation
+- 2026-12-16: dental-implant-insurance-and-reimbursement-india, dental-implants-pregnancy-breastfeeding,
+  dental-implants-autoimmune-conditions; added 5 new topics to the queue (emi and marathi FAQ still wait for clinic input)
