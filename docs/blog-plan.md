@@ -57,18 +57,23 @@ Nothing is merged without ASHISH's go-ahead.
 - [ ] marathi-patients-faq-implants — Top questions asked at the clinic (needs ASHISH's input)
 - [x] dental-implants-pregnancy-breastfeeding — Timing implants around pregnancy and breastfeeding (general; refer to doctor)
 - [x] dental-implants-autoimmune-conditions — Rheumatoid arthritis, lupus, Sjogren's and implants (general; refer to physician)
-- [ ] dry-mouth-and-dental-implants — Medicines that dry the mouth, effect on implants and comfort
-- [ ] implant-crown-came-off-what-to-do — Loose or fallen crown or bridge: what to do, what not to do
-- [ ] how-many-visits-for-dental-implants — Visit-by-visit count for single, bridge and full mouth (no invented times)
-- [ ] can-dental-implants-get-cavities — Implants don't decay, but gums can; what that means
-- [ ] pink-gum-on-full-arch-implant-teeth — Why full arch bridges often include pink gum and how it looks
-- [ ] second-opinion-on-implant-treatment-plan — How to get a useful second opinion; what to bring
-- [ ] strong-gag-reflex-and-dental-implants — Scans, impressions and surgery for people who gag easily
-- [ ] bad-breath-with-implants-or-fixed-teeth — Causes of bad breath around implant teeth and how to fix it
-- [ ] bite-feels-off-after-new-implant-teeth — High spots, jaw tiredness and bite adjustments after new teeth
+- [x] dry-mouth-and-dental-implants — Medicines that dry the mouth, effect on implants and comfort
+- [x] implant-crown-came-off-what-to-do — Loose or fallen crown or bridge: what to do, what not to do
+- [~] how-many-visits-for-dental-implants — skipped: answered in the dental-implant-procedure-step-by-step FAQ and full-mouth journey post
+- [~] can-dental-implants-get-cavities — skipped: answered in dental-implant-myths and peri-implantitis posts
+- [~] pink-gum-on-full-arch-implant-teeth — skipped: covered by fixed-teeth-on-basal-implants-materials
+- [x] second-opinion-on-implant-treatment-plan — How to get a useful second opinion; what to bring
+- [x] strong-gag-reflex-and-dental-implants — Scans, impressions and surgery for people who gag easily
+- [x] bad-breath-with-implants-or-fixed-teeth — Causes of bad breath around implant teeth and how to fix it
+- [x] bite-feels-off-after-new-implant-teeth — High spots, jaw tiredness and bite adjustments after new teeth
 - [ ] dental-implants-parkinsons-epilepsy — Planning implants with Parkinson's or epilepsy (general; refer to neurologist)
 - [ ] black-triangle-gap-next-to-implant-crown — Dark gaps between an implant crown and the next tooth: why and what helps
 - [ ] lower-front-teeth-implants-narrow-space — Replacing lower front teeth where space and bone are narrow
+- [ ] flying-and-travel-after-implant-surgery — When it is safe to fly, drive or travel home after implant surgery (general)
+- [ ] keeping-your-dental-implant-records — Which records to keep (implant system, X-rays) and why they matter later
+- [ ] braces-before-dental-implants — When teeth need straightening or space opening before an implant
+- [ ] implant-after-infected-tooth-or-abscess — Can an implant go in where a tooth had an abscess or cyst; timing and cleaning the site
+- [ ] implant-on-upper-vs-lower-jaw-differences — Why upper and lower jaw implants differ in bone, healing and planning (check overlap with healing post first)
 
 ## Done
 
@@ -93,3 +98,7 @@ Nothing is merged without ASHISH's go-ahead.
   dental-implants-for-cancer-survivors-radiation
 - 2026-12-16: dental-implant-insurance-and-reimbursement-india, dental-implants-pregnancy-breastfeeding,
   dental-implants-autoimmune-conditions; added 5 new topics to the queue (emi and marathi FAQ still wait for clinic input)
+- 2026-12-17: dry-mouth-and-dental-implants, implant-crown-came-off-what-to-do,
+  second-opinion-on-implant-treatment-plan; skipped 3 overlapping topics, added 2 new topics
+- 2026-12-18: strong-gag-reflex-and-dental-implants, bad-breath-with-implants-or-fixed-teeth,
+  bite-feels-off-after-new-implant-teeth (added to open PR 15); added 3 new topics
