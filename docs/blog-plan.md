@@ -69,14 +69,20 @@ Nothing is merged without ASHISH's go-ahead.
 - [x] dental-implants-parkinsons-epilepsy — Planning implants with Parkinson's or epilepsy (general; refer to neurologist)
 - [x] black-triangle-gap-next-to-implant-crown — Dark gaps between an implant crown and the next tooth: why and what helps
 - [x] lower-front-teeth-implants-narrow-space — Replacing lower front teeth where space and bone are narrow
-- [ ] flying-and-travel-after-implant-surgery — When it is safe to fly, drive or travel home after implant surgery (general)
-- [ ] keeping-your-dental-implant-records — Which records to keep (implant system, X-rays) and why they matter later
-- [ ] braces-before-dental-implants — When teeth need straightening or space opening before an implant
-- [ ] implant-after-infected-tooth-or-abscess — Can an implant go in where a tooth had an abscess or cyst; timing and cleaning the site
-- [ ] implant-on-upper-vs-lower-jaw-differences — Why upper and lower jaw implants differ in bone, healing and planning (check overlap with healing post first)
-- [ ] sleep-apnoea-snoring-and-dental-implants — CPAP masks, mouth breathing and night-time care with implant teeth (general; refer to sleep doctor)
+- [~] flying-and-travel-after-implant-surgery — skipped: covered by mri-airport-scanners, basal-implants-in-pune-from-another-city and night-before posts
+- [x] keeping-your-dental-implant-records — Which records to keep (implant system, X-rays) and why they matter later
+- [x] braces-before-dental-implants — When teeth need straightening or space opening before an implant
+- [~] implant-after-infected-tooth-or-abscess — skipped: covered by immediate-vs-delayed-implant-after-extraction
+- [~] implant-on-upper-vs-lower-jaw-differences — skipped: covered by healing-time post and many upper/lower jaw mentions
+- [x] sleep-apnoea-snoring-and-dental-implants — CPAP masks, mouth breathing and night-time care with implant teeth (general; refer to sleep doctor)
 - [ ] getting-your-mouth-ready-before-implants — Cleaning, fillings and gum treatment that may come before implant surgery
 - [ ] dental-implants-for-people-who-fear-the-dentist — Practical ways to manage dental fear across the implant journey (no sedation claims unless confirmed)
+- [ ] whitening-teeth-with-implant-crowns — Implant crowns don't whiten: order of whitening and crowns, matching later
+- [ ] vitamin-d-calcium-and-implant-healing — What is known about vitamin D, calcium and bone healing (general; no supplement promises)
+- [ ] tooth-extraction-before-implants-what-to-expect — Having a tooth removed before an implant: the day, aftercare, what's next
+- [ ] dental-implants-hepatitis-hiv — Implants with hepatitis B/C or HIV: what matters, confidentiality, planning with your doctor
+- [ ] what-happens-at-implant-check-ups — What is checked at review visits after implants and why they matter
+- [ ] dental-implants-for-musicians-and-speakers — Wind instruments, singing and public speaking with implant teeth
 
 ## Done
 
@@ -107,3 +113,5 @@ Nothing is merged without ASHISH's go-ahead.
   bite-feels-off-after-new-implant-teeth (added to open PR 15); added 3 new topics
 - 2026-12-19: dental-implants-parkinsons-epilepsy, black-triangle-gap-next-to-implant-crown,
   lower-front-teeth-implants-narrow-space; added 3 new topics
+- 2026-12-20: braces-before-dental-implants, keeping-your-dental-implant-records,
+  sleep-apnoea-snoring-and-dental-implants; skipped 3 overlapping topics, added 6 new topics
