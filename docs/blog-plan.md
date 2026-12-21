@@ -75,14 +75,17 @@ Nothing is merged without ASHISH's go-ahead.
 - [~] implant-after-infected-tooth-or-abscess — skipped: covered by immediate-vs-delayed-implant-after-extraction
 - [~] implant-on-upper-vs-lower-jaw-differences — skipped: covered by healing-time post and many upper/lower jaw mentions
 - [x] sleep-apnoea-snoring-and-dental-implants — CPAP masks, mouth breathing and night-time care with implant teeth (general; refer to sleep doctor)
-- [ ] getting-your-mouth-ready-before-implants — Cleaning, fillings and gum treatment that may come before implant surgery
-- [ ] dental-implants-for-people-who-fear-the-dentist — Practical ways to manage dental fear across the implant journey (no sedation claims unless confirmed)
-- [ ] whitening-teeth-with-implant-crowns — Implant crowns don't whiten: order of whitening and crowns, matching later
+- [x] getting-your-mouth-ready-before-implants — Cleaning, fillings and gum treatment that may come before implant surgery
+- [x] dental-implants-for-people-who-fear-the-dentist — Practical ways to manage dental fear across the implant journey (no sedation claims unless confirmed)
+- [x] whitening-teeth-with-implant-crowns — Implant crowns don't whiten: order of whitening and crowns, matching later
 - [ ] vitamin-d-calcium-and-implant-healing — What is known about vitamin D, calcium and bone healing (general; no supplement promises)
 - [ ] tooth-extraction-before-implants-what-to-expect — Having a tooth removed before an implant: the day, aftercare, what's next
 - [ ] dental-implants-hepatitis-hiv — Implants with hepatitis B/C or HIV: what matters, confidentiality, planning with your doctor
 - [ ] what-happens-at-implant-check-ups — What is checked at review visits after implants and why they matter
 - [ ] dental-implants-for-musicians-and-speakers — Wind instruments, singing and public speaking with implant teeth
+- [ ] joint-replacement-heart-valve-and-dental-implants — Knee/hip replacements, heart valves and antibiotic cover (general; refer to surgeon/cardiologist)
+- [ ] do-implant-teeth-feel-hot-and-cold — Sensation in implant teeth vs natural teeth; what sensitivity near an implant means
+- [ ] choosing-toothpaste-mouthwash-for-implants — What to use and avoid for implant teeth (no brand names)
 
 ## Done
 
@@ -115,3 +118,5 @@ Nothing is merged without ASHISH's go-ahead.
   lower-front-teeth-implants-narrow-space; added 3 new topics
 - 2026-12-20: braces-before-dental-implants, keeping-your-dental-implant-records,
   sleep-apnoea-snoring-and-dental-implants; skipped 3 overlapping topics, added 6 new topics
+- 2026-12-21: getting-your-mouth-ready-before-implants, dental-implants-for-people-who-fear-the-dentist,
+  whitening-teeth-with-implant-crowns; added 3 new topics
