@@ -81,15 +81,18 @@ Nothing is merged without ASHISH's go-ahead.
 - [x] vitamin-d-calcium-and-implant-healing — What is known about vitamin D, calcium and bone healing (general; no supplement promises)
 - [x] tooth-extraction-before-implants-what-to-expect — Having a tooth removed before an implant: the day, aftercare, what's next
 - [x] dental-implants-hepatitis-hiv — Implants with hepatitis B/C or HIV: what matters, confidentiality, planning with your doctor
-- [ ] what-happens-at-implant-check-ups — What is checked at review visits after implants and why they matter
-- [ ] dental-implants-for-musicians-and-speakers — Wind instruments, singing and public speaking with implant teeth
-- [ ] joint-replacement-heart-valve-and-dental-implants — Knee/hip replacements, heart valves and antibiotic cover (general; refer to surgeon/cardiologist)
-- [ ] do-implant-teeth-feel-hot-and-cold — Sensation in implant teeth vs natural teeth; what sensitivity near an implant means
+- [~] what-happens-at-implant-check-ups — skipped: covered by basal-implant-aftercare-cleaning (check-ups section) and peri-implantitis post
+- [x] dental-implants-for-musicians-and-speakers — Wind instruments, singing and public speaking with implant teeth
+- [x] joint-replacement-heart-valve-and-dental-implants — Knee/hip replacements, heart valves and antibiotic cover (general; refer to surgeon/cardiologist)
+- [x] do-implant-teeth-feel-hot-and-cold — Sensation in implant teeth vs natural teeth; what sensitivity near an implant means
 - [ ] choosing-toothpaste-mouthwash-for-implants — What to use and avoid for implant teeth (no brand names)
 - [ ] sports-mouthguards-and-dental-implants — Cricket, kabaddi, gym and contact sports with implants; mouthguards and what to do after a knock
 - [ ] anaemia-and-dental-implant-surgery — Low haemoglobin before surgery: why it matters, which report to bring, planning with your doctor
 - [ ] dental-implants-after-a-stroke — Implants after a stroke: blood thinners, hand weakness and cleaning, timing (refer to neurologist)
 - [ ] fasting-and-dental-implant-surgery — Upvas, Ramzan or other fasts around surgery: medicines, eating and timing
+- [ ] acidity-reflux-and-dental-implants — Acidity/GERD: effect on natural teeth vs implant teeth, medicines, comfort after surgery
+- [ ] asthma-inhalers-and-dental-implants — Asthma and inhalers around implant surgery: what to bring, dry mouth, rinsing after inhaler use
+- [ ] helping-an-elderly-parent-look-after-implant-teeth — For sons/daughters: daily cleaning help, food, warning signs, check-up visits
 
 ## Done
 
@@ -125,3 +128,4 @@ Nothing is merged without ASHISH's go-ahead.
 - 2026-12-21: getting-your-mouth-ready-before-implants, dental-implants-for-people-who-fear-the-dentist,
   whitening-teeth-with-implant-crowns; added 3 new topics
 - 2026-12-22: vitamin-d-calcium-and-implant-healing, tooth-extraction-before-implants-what-to-expect, dental-implants-hepatitis-hiv; added 4 topics
+- 2026-12-23: dental-implants-for-musicians-and-speakers, joint-replacement-heart-valve-and-dental-implants, do-implant-teeth-feel-hot-and-cold; skipped what-happens-at-implant-check-ups (overlap), added 3 topics
