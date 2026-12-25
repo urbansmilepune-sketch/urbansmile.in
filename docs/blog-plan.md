@@ -88,14 +88,17 @@ Nothing is merged without ASHISH's go-ahead.
 - [x] choosing-toothpaste-mouthwash-for-implants — What to use and avoid for implant teeth (no brand names)
 - [x] sports-mouthguards-and-dental-implants — Cricket, kabaddi, gym and contact sports with implants; mouthguards and what to do after a knock
 - [x] anaemia-and-dental-implant-surgery — Low haemoglobin before surgery: why it matters, which report to bring, planning with your doctor
-- [ ] dental-implants-after-a-stroke — Implants after a stroke: blood thinners, hand weakness and cleaning, timing (refer to neurologist)
-- [ ] fasting-and-dental-implant-surgery — Upvas, Ramzan or other fasts around surgery: medicines, eating and timing
-- [ ] acidity-reflux-and-dental-implants — Acidity/GERD: effect on natural teeth vs implant teeth, medicines, comfort after surgery
+- [x] dental-implants-after-a-stroke — Implants after a stroke: blood thinners, hand weakness and cleaning, timing (refer to neurologist)
+- [x] fasting-and-dental-implant-surgery — Upvas, Ramzan or other fasts around surgery: medicines, eating and timing
+- [x] acidity-reflux-and-dental-implants — Acidity/GERD: effect on natural teeth vs implant teeth, medicines, comfort after surgery
 - [ ] asthma-inhalers-and-dental-implants — Asthma and inhalers around implant surgery: what to bring, dry mouth, rinsing after inhaler use
 - [ ] helping-an-elderly-parent-look-after-implant-teeth — For sons/daughters: daily cleaning help, food, warning signs, check-up visits
 - [ ] jaw-joint-tmj-pain-and-dental-implants — Jaw joint pain, clicking or limited opening: how it affects implant planning and long appointments
 - [ ] implants-as-you-get-older-planning-ahead — Implants placed at 50 or 60: what changes at 75+ (hands, medicines, care help), how to plan for it
 - [ ] implant-teeth-small-mouth-or-limited-opening — Small mouth or stiff jaw (e.g. after oral submucous fibrosis): what is possible and how visits are adapted
+- [ ] chronic-sinusitis-and-upper-jaw-implants — Sinus problems and allergies: does it matter for upper implants, what CBCT shows, when to see an ENT
+- [ ] antidepressants-anxiety-medicines-and-dental-implants — Depression or anxiety medicines and implants: dry mouth, healing, never stopping medicines (general)
+- [ ] dental-implants-after-bariatric-weight-loss-surgery — After weight-loss surgery: vitamins, small meals, healing and timing (refer to surgeon)
 
 ## Done
 
@@ -133,3 +136,4 @@ Nothing is merged without ASHISH's go-ahead.
 - 2026-12-22: vitamin-d-calcium-and-implant-healing, tooth-extraction-before-implants-what-to-expect, dental-implants-hepatitis-hiv; added 4 topics
 - 2026-12-23: dental-implants-for-musicians-and-speakers, joint-replacement-heart-valve-and-dental-implants, do-implant-teeth-feel-hot-and-cold; skipped what-happens-at-implant-check-ups (overlap), added 3 topics
 - 2026-12-24: choosing-toothpaste-mouthwash-for-implants, sports-mouthguards-and-dental-implants, anaemia-and-dental-implant-surgery; added 3 topics
+- 2026-12-25: dental-implants-after-a-stroke, fasting-and-dental-implant-surgery, acidity-reflux-and-dental-implants; added 3 topics
