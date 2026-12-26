@@ -4,10 +4,11 @@
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
 import Faq from '../../components/Faq.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
 import YouTube from '../../components/YouTube.astro';
 import { SITE } from '../../data/site';
 import { VIDEOS, durationLabel, durationSeconds, type ClinicVideo } from '../../data/videos';
-import { faqSchema, videoSchema } from '../../lib/schema';
+import { faqSchema, videoSchema, medicalPageSchema } from '../../lib/schema';
 import { videoFaqs, TREATMENT_NAMES, LANGUAGE_NAMES } from '../../lib/videoFaqs';
 import { ytThumb } from '../../lib/cloudinary';
 
@@ -16,7 +17,7 @@ export function getStaticPaths() {
 }
 const { video: v } = Astro.props as { video: ClinicVideo };
 const url = `/videos/${v.slug}`;
-const faqs = videoFaqs(v);
+const faqs = [...(v.faqs ?? []), ...videoFaqs(v)];
 const uploaded = new Date(v.uploaded);
 const uploadedLabel = uploaded.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 // Meta description: the summary, cut at a word boundary near 155 characters.
@@ -40,6 +41,7 @@ const schema = [
     chapters: v.chapters?.map((c, i, all) => ({ ...c, end: all[i + 1]?.start ?? durationSeconds(v.duration) })),
   }),
   faqSchema(faqs),
+  medicalPageSchema({ url, name: v.title, description: v.quickAnswer ?? v.summary, about: TREATMENT_NAMES[v.treatment], updated: v.uploaded.slice(0, 10) }),
 ];
 ---
 <Base
@@ -62,6 +64,7 @@ const schema = [
         <p class="small" lang={v.language ?? 'mr'}>YouTube title: {v.youtubeTitle}</p>
       </div>
     </section>
+    {v.quickAnswer && <QuickAnswer text={v.quickAnswer} label="In short" />}
     <section class="section soft">
       <div class="wrap two-col">
         <div class="prose">
@@ -79,7 +82,7 @@ const schema = [
           )}
           {v.transcript && (
             <>
-              <h2>What is said in the video</h2>
+              <h2>{v.patient ? `${v.patient}’s story, in their own words` : 'What is said in the video'}</h2>
               <p class="small">An English write-up of the video, based on the clinic's notes.</p>
               {v.transcript.map((t) => <p>{t}</p>)}
             </>
@@ -90,6 +93,7 @@ const schema = [
           <h2 style="font-size:1.2rem">At a glance</h2>
           <table style="min-width:0">
             <tbody>
+              {v.patient && <tr><td>Patient</td><td>{v.patient}</td></tr>}
               {v.age && <tr><td>Patient's age</td><td>{v.age}</td></tr>}
               {v.from && <tr><td>Travelled from</td><td>{v.from}</td></tr>}
               {v.days && <tr><td>Fixed teeth in</td><td>{v.days} days</td></tr>}

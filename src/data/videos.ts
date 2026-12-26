@@ -14,6 +14,7 @@ export interface ClinicVideo {
   uploaded: string; // YouTube publish time (ISO)
   duration: string; // ISO 8601, e.g. PT8M57S
   language?: 'mr' | 'hi' | 'en'; // leave out when the spoken language isn't known
+  patient?: string; // name, only when the clinic has given it with the patient's consent
   age?: number;
   from?: string; // where the patient travelled from, only when the video says so
   days?: number; // days to fixed teeth, as the video title says
@@ -30,6 +31,10 @@ export interface ClinicVideo {
   transcript?: string[];
   // Key moments, from the clinic's notes: start time in seconds. Shown on the page and given to Google.
   chapters?: { start: number; name: string }[];
+  // A 40–60 word answer shown under the video. Google AI Overviews and chat assistants often quote it.
+  quickAnswer?: string;
+  // Questions answered by this video, shown before the general FAQs and marked up as FAQPage.
+  faqs?: { q: string; a: string }[];
 }
 
 export const VIDEOS: ClinicVideo[] = [
@@ -99,13 +104,14 @@ export const VIDEOS: ClinicVideo[] = [
   },
   {
     id: 'nJVAIJZE7cI',
-    seoTitle: 'Full Mouth Implants at 67 in 4 Days | Urban Smile',
+    seoTitle: 'Full Mouth Implants at 67: Bhagyashree’s Story | Urban Smile',
     slug: 'full-mouth-implants-at-67-in-4-days',
     title: 'A Beautiful Smile Again at 67: Bhagyashree Desai’s Full Mouth Implants',
     youtubeTitle: 'वयाच्या 67 व्या वर्षी पुन्हा सुंदर हास्य! फक्त 4 दिवसांत संपूर्ण दात Full Mouth Dental Implant',
     uploaded: '2026-12-07T12:30:27Z',
     duration: 'PT10M15S',
     language: 'mr',
+    patient: 'Bhagyashree Desai',
     age: 67,
     from: 'Goa',
     days: 4,
@@ -124,6 +130,22 @@ export const VIDEOS: ClinicVideo[] = [
       { start: 285, name: 'The first days after surgery' },
       { start: 343, name: 'Chewing and tasting food again' },
       { start: 512, name: 'Her daughter and granddaughter' },
+    ],
+    quickAnswer:
+      'Bhagyashree Desai, 67, lived with missing teeth and trouble chewing for seven to eight years. She had full mouth dental implants with Dr. Manish Dighade at Urban Smile, Wakad, Pune. She felt some discomfort on the first day, which eased by the second, and by day four she was chewing food and enjoying its taste again.',
+    faqs: [
+      {
+        q: 'Is there pain after full mouth dental implant surgery?',
+        a: 'Bhagyashree Desai, 67, says she felt some discomfort on the first day after surgery, and it had eased by the second day. How much discomfort you feel varies from person to person, and the doctor gives medicines and care instructions for the first days.',
+      },
+      {
+        q: 'How soon can you chew food after full mouth implants?',
+        a: 'In this video Bhagyashree tries chewing food in the first four days after surgery and says she can taste her food again. When you can move to harder foods depends on your own case and the doctor’s advice.',
+      },
+      {
+        q: 'Is 67 too old for full mouth dental implants?',
+        a: 'No. Bhagyashree Desai had full mouth implants at 67 after seven to eight years of missing teeth. Age alone does not rule out implants; your general health and bone are checked before treatment.',
+      },
     ],
   },
   {
@@ -949,28 +971,61 @@ export const VIDEOS: ClinicVideo[] = [
   {
     id: "XO8Ox3Jgrog",
     slug: "latur-58-year-old-full-mouth-implants",
-    title: "From Latur to Pune: A 58-Year-Old's Full Mouth Implants",
-    seoTitle: "Latur to Pune at 58: Implants in 3 Days | Urban Smile",
+    title: "From Latur to Pune: Narsabai Jagtap's Full Mouth Implants at 58",
+    seoTitle: "Latur to Pune: Full Mouth Implants at 58 | Urban Smile",
     youtubeTitle: "लातूर ते पुणे | ५८ वर्षीय रुग्णाचा Full Mouth Dental Implant अनुभव Urban Smile Clinic Pune",
     uploaded: "2026-11-10T12:30:40Z",
     duration: "PT12M53S",
     language: "mr",
+    patient: "Narsabai Jagtap",
     age: 58,
     from: "Latur",
     days: 3,
     treatment: "/dental-implants/full-mouth",
-    summary: "A 58-year-old patient travelled from Latur to Urban Smile, Pune. After an examination, CBCT scan and treatment planning, full mouth dental implants were completed in 3 days.",
-    points: ["Travelling from Latur", "Examination and CBCT planning", "Treatment completed in 3 days"],
+    summary: "Narsabai Jagtap, 58, travelled from Latur to Urban Smile, Pune, for full mouth dental implants. After an examination, CBCT scan and treatment planning, her treatment was completed in 3 days.",
+    points: ["Doubts about teeth in a few days", "Trouble chewing and feeling self-conscious", "Why the family decided to go ahead", "Surgery and the first days at home", "Eating on both sides at the follow-up"],
+    transcript: [
+      "Narsabai Jagtap and her family first doubted that full mouth treatment could be done in a few days, because a relative's dental treatment had taken six months. After watching Urban Smile's YouTube videos, meeting the doctor and talking to past patients, they decided to go ahead.",
+      "Before treatment, missing and loose teeth made chewing hard, which affected her digestion. She felt self-conscious when speaking and at family gatherings.",
+      "Her treatment began on Gudi Padwa. She was nervous at first, but that eased once the procedure started, and she felt only minor discomfort from the injections and drilling. At home she ate soft foods such as juice, ice cream and rice gruel (kanji).",
+      "At the follow-up visit, Narsabai tries eating on both sides, says how much better she feels and that she is looking forward to eating puran poli.",
+    ],
+    chapters: [
+      { start: 0, name: "Doubts: teeth in just a few days?" },
+      { start: 54, name: "Travelling from Latur to Pune" },
+      { start: 85, name: "Trouble chewing and speaking" },
+      { start: 165, name: "Deciding after YouTube videos and past patients" },
+      { start: 287, name: "A relative's treatment took six months" },
+      { start: 425, name: "Eating on both sides at the follow-up" },
+      { start: 474, name: "The surgery and the first days at home" },
+      { start: 739, name: "Feeling better, looking forward to puran poli" },
+    ],
+    quickAnswer: "Narsabai Jagtap, 58, travelled from Latur to Urban Smile in Wakad, Pune, for full mouth dental implants, completed in 3 days. She felt only minor discomfort from the injections and drilling, ate soft foods like juice and rice gruel at first, and by her follow-up was chewing on both sides again.",
+    faqs: [
+      {
+        q: "Can full mouth dental implants really be done in 3 days?",
+        a: "Narsabai Jagtap's family doubted it too, because a relative's treatment had taken six months. With immediate loading implants, her full mouth treatment at Urban Smile was completed in 3 days after an examination, CBCT scan and planning. Whether 3 days is possible for you depends on your bone and health.",
+      },
+      {
+        q: "Does dental implant surgery hurt?",
+        a: "Narsabai says her nervousness eased once the procedure started and she felt only minor discomfort from the injections and drilling. Experiences vary, and the area is numbed before surgery.",
+      },
+      {
+        q: "What should you eat after full mouth dental implants?",
+        a: "In the first days at home Narsabai ate soft foods such as juice, ice cream and rice gruel (kanji). By her follow-up visit she was chewing on both sides. Dr. Manish Dighade gives each patient a diet plan for the first weeks.",
+      },
+    ],
   },
   {
     id: "Jlf0FyV48ZQ",
     slug: "sindhudurg-60-year-old-new-teeth-3-days",
     title: "From Sindhudurg to Pune: Atmaram Varadkar Gets New Teeth in 3 Days at 60",
-    seoTitle: "Sindhudurg to Pune at 60: Implants | Urban Smile",
+    seoTitle: "Sindhudurg to Pune: Full Mouth Implants at 60 | Urban Smile",
     youtubeTitle: "सिंधुदुर्ग ते पुणे! 60 वर्षीय रुग्णांना फक्त 3 दिवसांत नवीन दात",
     uploaded: "2026-12-19T12:40:25Z",
     duration: "PT12M33S",
     language: "mr",
+    patient: "Atmaram Varadkar",
     age: 60,
     from: "Sindhudurg",
     days: 3,
@@ -991,6 +1046,21 @@ export const VIDEOS: ClinicVideo[] = [
       { start: 317, name: "Worries and hopes before surgery" },
       { start: 407, name: "The surgery and new teeth" },
       { start: 526, name: "Three days later: the couple's experience" },
+    ],
+    quickAnswer: "Atmaram Varadkar, 60, travelled from Sindhudurg to Urban Smile in Wakad, Pune, because clinics near his village offered only extractions and bridges, not implants. After 15 to 20 years of losing teeth, he had full mouth dental implants. Three days after treatment began, he was eating more comfortably and said his fear of dentists had eased.",
+    faqs: [
+      {
+        q: "Why did a patient from Sindhudurg travel to Pune for dental implants?",
+        a: "Atmaram Varadkar says the clinics near his village in Sindhudurg district only offered basic extractions and bridges, not implant treatment. He and his wife chose Urban Smile in Wakad, Pune, for full mouth dental implants, and weighed the travel cost as part of the decision.",
+      },
+      {
+        q: "What can you eat 3 days after full mouth dental implants?",
+        a: "In this video, three days after his treatment began, Atmaram says he was moving from liquids to eating more comfortably. What you can eat and when depends on your own case, so Dr. Manish Dighade gives each patient a diet plan for the first weeks.",
+      },
+      {
+        q: "Do all remaining teeth have to be removed for full mouth implants?",
+        a: "Not always. Atmaram worried about losing his remaining natural teeth before surgery. Whether a tooth is kept or removed depends on its condition, which is checked in the examination and CBCT scan before the treatment plan is made.",
+      },
     ],
   },
 ];
