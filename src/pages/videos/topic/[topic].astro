@@ -1,0 +1,54 @@
+---
+// Short patient clips grouped by topic. Each clip loads only when tapped, to keep the page fast.
+import Base from '../../../layouts/Base.astro';
+import Cta from '../../../components/Cta.astro';
+import YouTube from '../../../components/YouTube.astro';
+import { SITE } from '../../../data/site';
+import { TOPICS, CLIPS } from '../../../data/clips';
+import { durationLabel } from '../../../data/videos';
+
+export function getStaticPaths() {
+  return TOPICS.map((t) => ({ params: { topic: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: (typeof TOPICS)[number] };
+const clips = CLIPS.filter((c) => c.topic === t.key).sort((a, b) => b.uploaded.localeCompare(a.uploaded));
+const otherTopics = TOPICS.filter((x) => x.key !== t.key);
+---
+<Base
+  title={`${t.title} | Urban Smile`}
+  description={t.description}
+  crumbs={[{ name: 'Videos', url: '/videos' }, { name: t.title, url: `/videos/topic/${t.slug}` }]}
+>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{t.title}</h1>
+      <p class="lead">{t.intro}</p>
+      <p class="small">{clips.length} short clips, mostly in Marathi. Tap a clip to play it. Related: <a href={t.link.href}>{t.link.label}</a>.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-3">
+        {clips.map((c) => (
+          <figure class="video-card">
+            <YouTube id={c.id} title={c.caption} />
+            <figcaption>
+              <strong>{c.caption}</strong>{c.language === 'hi' && ' (Hindi)'}<br />
+              <span class="small" lang={c.language ?? 'mr'}>{c.youtubeTitle}</span> <span class="small">· {durationLabel(c.duration)}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <h2>More patient videos</h2>
+      <ul class="related">
+        <li><a href="/videos">All patient videos</a></li>
+        {otherTopics.map((x) => <li><a href={`/videos/topic/${x.slug}`}>{x.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+  <Cta />
+</Base>
