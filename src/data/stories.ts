@@ -16,6 +16,11 @@ export interface Story {
   outcome: string;
   quote?: string;
   doctor: string;
+  // Optional video write-up, built from the clinic's notes on the patient video.
+  quickAnswer?: string;
+  transcript?: string[];
+  chapters?: { start: number; name: string }[]; // start in seconds, ascending
+  faqs?: { q: string; a: string }[];
 }
 
 export const STORIES: Story[] = [
@@ -78,12 +83,47 @@ export const STORIES: Story[] = [
   },
   {
     slug: 'full-mouth-dental-implants-65-mr-anil-pandharka-pu',
-    name: 'Anil Pandharka', age: 65, gender: 'Male', city: 'Pune', treatment: 'Basal Implants', days: 3, video: 'wd4ncRCOUKI',
-    headline: 'Fixed Teeth in 3 Days for a 65-Year-Old Pune Patient',
-    problem: 'Several missing teeth, an uncomfortable bite and self-consciousness when smiling.',
-    treatmentDone: 'Full mouth rehabilitation with basal implants, immediate loading, a fixed bridge and bite correction.',
-    outcome: 'Fixed teeth in 3 days, easier chewing and a natural-looking smile.',
+    name: 'Anil Pandharka', age: 65, gender: 'Male', city: 'Pune', treatment: 'Basal Implants', days: 4, video: 'wd4ncRCOUKI',
+    headline: 'Full Mouth Implants at 65: Anil Pandharka and His Family on 4 Days at Urban Smile',
+    problem: 'After a dental bridge was removed, he could not chew properly and needed his food blended. A denture irritated him. His wife and daughter say that after he retired and lost his teeth he lost weight, slept badly and stopped going out.',
+    treatmentDone: 'Full mouth rehabilitation with basal implants, immediate loading, a fixed bridge and bite correction, planned by Dr. Manish Dighade after a detailed consultation and a clear discussion of the budget.',
+    outcome: 'Four days into treatment he reports almost no pain during surgery or recovery, sleeps comfortably and plans to go back to the gym and his social life. His wife says his new smile looks natural and suits his face.',
     doctor: 'Basal implants work very well for older patients with many missing teeth, and immediate loading brings function back quickly.',
+    quickAnswer:
+      'Yes, full mouth implants are possible at 65 with little pain. Anil Pandharka from Pune struggled after a bridge was removed and could not wear a denture comfortably. After full mouth implants with Dr. Manish Dighade at Urban Smile, Wakad, he reports almost no pain four days in, sleeps well and plans to return to the gym.',
+    transcript: [
+      'Anil Pandharka, 65, from Pune, speaks with his wife and daughter about his full mouth dental implants with Dr. Manish Dighade at Urban Smile in Wakad.',
+      'A few months earlier his dental bridge had been removed. After that he could not chew properly and needed his food blended. He tried a denture but found it irritating.',
+      'His wife and daughter say that after he retired and lost his teeth, he lost weight, had trouble sleeping and withdrew from social life.',
+      'The family researched options and compared quotes. They chose Dr. Dighade for his thorough consultations, his transparent discussion of the budget and the hygiene of the clinic.',
+      'Four days into treatment, Anil says he felt almost no pain during surgery or recovery. He sleeps comfortably and plans to go back to the gym and to his social activities.',
+      'His wife says his new smile and face look natural and suit him well.',
+    ],
+    chapters: [
+      { start: 0, name: 'Life after his bridge was removed' },
+      { start: 44, name: 'Why the family chose Dr. Dighade' },
+      { start: 124, name: 'Blended food and an irritating denture' },
+      { start: 166, name: 'Weight loss, poor sleep and staying in after retirement' },
+      { start: 481, name: 'Almost no pain, four days in' },
+      { start: 610, name: 'His wife on his natural new smile' },
+      { start: 687, name: 'Back to the gym and social life' },
+      { start: 767, name: 'His daughter on the change' },
+      { start: 866, name: 'Consultation, budget and hygiene' },
+    ],
+    faqs: [
+      {
+        q: 'Are full mouth implants painful at 65?',
+        a: 'Anil Pandharka, 65, says he felt almost no pain during surgery or recovery, and four days in he was sleeping comfortably. Healing differs from person to person, so follow the aftercare plan you are given.',
+      },
+      {
+        q: 'What can I do if I cannot get used to a denture?',
+        a: 'Anil found his denture irritating and needed blended food after his bridge was removed. Full mouth implants gave him fixed teeth that do not move. A check-up and CBCT scan show whether implants suit you.',
+      },
+      {
+        q: 'Can missing teeth affect weight and sleep?',
+        a: 'Anil’s wife and daughter say he lost weight, slept badly and withdrew from social life after losing his teeth. With fixed teeth he sleeps comfortably and plans to return to the gym.',
+      },
+    ],
   },
   {
     slug: 'basal-implants-62-kalpana-mahadik-pune',

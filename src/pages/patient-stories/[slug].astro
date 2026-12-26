@@ -1,13 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
+import Faq from '../../components/Faq.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import YouTube from '../../components/YouTube.astro';
 import { SITE } from '../../data/site';
 import { STORIES, type Story } from '../../data/stories';
 import { ytThumb } from '../../lib/cloudinary';
-import { videoSchema } from '../../lib/schema';
-import { STORY_VIDEO_META } from '../../data/videos';
+import { faqSchema, videoSchema } from '../../lib/schema';
+import { STORY_VIDEO_META, durationLabel, durationSeconds } from '../../data/videos';
 
 export function getStaticPaths() {
   return STORIES.map((story) => ({ params: { slug: story.slug }, props: { story } }));
@@ -15,9 +17,21 @@ export function getStaticPaths() {
 const { story: s } = Astro.props as { story: Story };
 const more = STORIES.filter((x) => x.slug !== s.slug).slice(0, 3);
 const meta = s.video ? STORY_VIDEO_META[s.video] : undefined;
-const schema = s.video && meta
-  ? [videoSchema({ id: s.video, name: s.headline, description: `${s.name}, ${s.age}, from ${s.city}: ${s.outcome}`, uploaded: meta.uploaded, duration: meta.duration, pageUrl: `/patient-stories/${s.slug}` })]
-  : [];
+const schema = [
+  ...(s.video && meta
+    ? [videoSchema({
+        id: s.video,
+        name: s.headline,
+        description: `${s.name}, ${s.age}, from ${s.city}: ${s.outcome}`,
+        uploaded: meta.uploaded,
+        duration: meta.duration,
+        pageUrl: `/patient-stories/${s.slug}`,
+        transcript: s.transcript?.join(' '),
+        chapters: s.chapters?.map((c, i, all) => ({ ...c, end: all[i + 1]?.start ?? durationSeconds(meta.duration) })),
+      })]
+    : []),
+  ...(s.faqs?.length ? [faqSchema(s.faqs)] : []),
+];
 const treatmentLink = s.treatment === 'Basal Implants' ? '/dental-implants/basal-implants' : s.treatment === 'Upper Arch Implants' ? '/dental-implants/3-day-implants' : '/dental-implants/full-mouth';
 ---
 <Base
@@ -50,6 +64,7 @@ const treatmentLink = s.treatment === 'Basal Implants' ? '/dental-implants/basal
         </div>
       </div>
     </section>
+    {s.quickAnswer && <QuickAnswer text={s.quickAnswer} label="In short" />}
     <section class="section soft">
       <div class="wrap prose">
         <h2>The Problem</h2>
@@ -59,12 +74,30 @@ const treatmentLink = s.treatment === 'Basal Implants' ? '/dental-implants/basal
         <h2>Result</h2>
         <p>{s.outcome}</p>
         {s.quote && <><h2>In {s.name.split(' ')[0]}'s Words</h2><blockquote><p>"{s.quote}"</p></blockquote></>}
+        {s.video && s.chapters && (
+          <>
+            <h2>In this video</h2>
+            <ul>
+              {s.chapters.map((c) => (
+                <li><a href={`https://www.youtube.com/watch?v=${s.video}&t=${c.start}`} rel="noopener">{durationLabel(`PT${Math.floor(c.start / 60)}M${c.start % 60}S`)}</a> {c.name}</li>
+              ))}
+            </ul>
+          </>
+        )}
+        {s.transcript && (
+          <>
+            <h2>{s.name.split(' ')[0]}’s story, in their own words</h2>
+            <p class="small">An English write-up of the video, based on the clinic's notes.</p>
+            {s.transcript.map((t) => <p>{t}</p>)}
+          </>
+        )}
         <h2>Doctor's Note</h2>
         <p>{s.doctor} <em>– {SITE.doctor.name}</em></p>
         <p class="disclaimer">Results vary between patients. Shared with the patient's consent.</p>
       </div>
     </section>
   </article>
+  {s.faqs?.length ? <Faq faqs={s.faqs} /> : null}
   <section class="section">
     <div class="wrap">
       <h2>More Patient Stories</h2>
