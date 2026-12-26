@@ -26,13 +26,50 @@ export interface Story {
 export const STORIES: Story[] = [
   {
     slug: 'teeth-in-3-days-65-sujan-shirodkar-pune',
-    name: 'Sujan Shirodkar', age: 65, gender: 'Male', city: 'Pune', treatment: 'Upper Arch Implants', days: 3, video: 'jwDLv2tTZig',
-    headline: 'Upper Teeth Fixed in 3 Days for a 65-Year-Old Pune Patient',
-    problem: 'Missing teeth in the upper jaw made chewing hard and eating uncomfortable, and he had lost confidence in his smile.',
-    treatmentDone: 'Upper arch dental implants with immediate loading and a fixed bridge. The OPG X-ray shows the implants well spread across the upper arch for long-term support.',
-    outcome: 'Fixed upper teeth in 3 days, comfortable chewing and his confidence back.',
+    name: 'Sujan Shirodkar', age: 67, gender: 'Male', city: 'Pune', treatment: 'Upper Arch Implants', days: 4, video: 'jwDLv2tTZig',
+    headline: 'Implants Instead of a 6-Month Wait: Sujan Shirodkar, 67, Chewing Again in 4 Days',
+    problem: 'His upper teeth deteriorated over two to three months, after earlier trouble on one side of his lower jaw. His family dentist suggested extractions and about six months of waiting before replacement teeth.',
+    treatmentDone: 'Upper arch dental implants with immediate loading and a fixed bridge. Two stuck, angled teeth were removed carefully during surgery. The OPG X-ray shows the implants well spread across the upper arch for long-term support.',
+    outcome: 'Four days later he chews comfortably and is testing harder foods. One piece that felt slightly off was remade straight away to his satisfaction.',
     quote: 'Eating was difficult with missing upper teeth. Now I feel comfortable, and the whole process was quick and smooth.',
     doctor: 'Even a single-arch case can get good function and appearance in a short time when the implants are loaded immediately.',
+    quickAnswer:
+      'You may not need to wait six months for new teeth. Sujan Shirodkar, 67, from Pune, was told to expect a six-month wait after extractions. He chose upper arch implants with immediate loading at Urban Smile, and four days later he was chewing comfortably, with only minor bleeding and a mild headache that passed within hours.',
+    transcript: [
+      'Sujan Waman Shirodkar, 67, and his wife share their four-day dental implant experience with Dr. Manish Dighade at Urban Smile in Pune.',
+      'His upper teeth deteriorated over two to three months. Before that, he had trouble with one side of his lower teeth for about one and a half to two years.',
+      'His family dentist suggested removing the teeth and waiting around six months for replacements. Sujan searched online for a faster option and decided on implants.',
+      'He says the doctor took time to explain the process and skilfully removed two stuck, angled teeth. Afterwards he had only minor bleeding and a mild headache, which eased within a few hours.',
+      'Four days later he can chew comfortably and is trying harder foods. One piece that felt slightly off the day before was remade promptly, and he is happy with the result.',
+      'Sujan and his wife describe a friendly, attentive atmosphere where the doctor listened and answered their concerns. He also appreciated not being pushed to pay everything up front.',
+    ],
+    chapters: [
+      { start: 0, name: 'Why the payment approach stood out' },
+      { start: 36, name: 'Meet Sujan Shirodkar, 67' },
+      { start: 89, name: 'Lower teeth trouble, then the upper teeth' },
+      { start: 250, name: 'Told to wait six months, so he searched online' },
+      { start: 342, name: 'Chewing comfortably on day four' },
+      { start: 397, name: 'Remaking a piece that felt off' },
+      { start: 416, name: 'Removing two stuck, angled teeth' },
+      { start: 474, name: 'Minor bleeding and a mild headache' },
+      { start: 586, name: 'Trying harder foods' },
+      { start: 621, name: 'A friendly, attentive team' },
+      { start: 656, name: 'Paying comfortably' },
+    ],
+    faqs: [
+      {
+        q: 'Do I have to wait six months after extraction for new teeth?',
+        a: 'Not always. Sujan Shirodkar’s family dentist suggested a six-month wait. With immediate loading at Urban Smile he was chewing comfortably on his new upper teeth four days later. Whether immediate loading suits you depends on your bone and health.',
+      },
+      {
+        q: 'Can difficult or angled teeth be removed during implant surgery?',
+        a: 'Yes. Sujan had two stuck, angled teeth that were removed during his implant surgery. Afterwards he had only minor bleeding and a mild headache that eased within hours.',
+      },
+      {
+        q: 'What if my new teeth do not feel right?',
+        a: 'Tell us. One piece of Sujan’s new teeth felt slightly off, and it was remade promptly until he was happy with the fit.',
+      },
+    ],
   },
   {
     slug: 'full-mouth-dental-implants-70-deepak-nagwekar-mumb',
