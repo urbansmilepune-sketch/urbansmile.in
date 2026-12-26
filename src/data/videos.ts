@@ -88,19 +88,53 @@ export const VIDEOS: ClinicVideo[] = [
   },
   {
     id: 'HCXoyefF4U4',
-    seoTitle: 'Solapur Patient: Fixed Teeth in 3 Days | Urban Smile',
+    seoTitle: 'Solapur to Pune: Fixed Teeth in 3 Days | Urban Smile',
     slug: 'solapur-patient-full-mouth-implants-3-days',
-    title: 'Solapur Patient Gets Permanent Fixed Teeth in 3 Days',
+    title: 'From Solapur to Pune: Ramchandra Ghodke Gets Fixed Teeth in 3 Days',
     youtubeTitle: 'फक्त ३ दिवसांत नवे कायमचे दात | सोलापूरच्या रुग्णाची यशोगाथा | Full Mouth Dental Implant',
     uploaded: '2026-08-05T13:12:59Z',
     duration: 'PT10M25S',
     language: 'mr',
-    from: 'Solapur',
+    patient: 'Ramchandra Ghodke',
+    from: 'Bairawadi, Solapur district',
     days: 3,
     treatment: '/dental-implants/full-mouth',
     summary:
-      'A patient from Solapur talks, in Marathi, about getting permanent fixed teeth with full mouth dental implants in 3 days at Urban Smile, Wakad. Treatment was planned after a consultation and CBCT scan.',
-    points: ['Missing teeth and loose dentures', 'Consultation and CBCT scan before treatment', 'Fixed teeth with immediate loading in 3 days'],
+      'Ramchandra Nagnath Ghodke, from Bairawadi in Solapur district, lost his teeth over several years and lived on soft food. He found Urban Smile on YouTube and came to Pune with his son Sarthak for full mouth dental implants, with fixed teeth on the third day.',
+    points: ['Losing teeth over several years', 'Soft food and poor digestion', 'Not wanting to speak or laugh', 'Found the clinic on YouTube', 'Fixed teeth on day 3', 'His son Sarthak on the change'],
+    transcript: [
+      'Ramchandra Nagnath Ghodke comes from Bairawadi in Solapur district. He travelled to Urban Smile in Pune with his son Sarthak. Over several years he had lost his teeth, and chewing had become difficult.',
+      'He had to eat soft or mashed food, his digestion suffered, and he became irritable. He also stopped wanting to talk or laugh in front of other people.',
+      'He searched on YouTube, watched the clinic’s patient videos, and decided to come to Pune for treatment.',
+      'By the third day he had his new fixed teeth. He says the surgery and recovery went smoothly with very little discomfort. He and Sarthak are happy that he can eat comfortably again and look forward to upcoming family celebrations.',
+    ],
+    chapters: [
+      { start: 0, name: 'Meet Ramchandra Ghodke and his son Sarthak' },
+      { start: 70, name: 'Losing teeth over several years' },
+      { start: 209, name: 'Finding the clinic on YouTube' },
+      { start: 290, name: 'Eating comfortably again' },
+      { start: 334, name: 'Not wanting to speak or laugh' },
+      { start: 375, name: 'His son on the change' },
+      { start: 420, name: 'Fixed teeth on day 3' },
+      { start: 481, name: 'Looking ahead to family celebrations' },
+      { start: 557, name: 'Why they came to Pune' },
+    ],
+    quickAnswer:
+      'Yes, patients from Solapur district can get full mouth implants in Pune in a single visit. Ramchandra Ghodke, from Bairawadi, lost his teeth over several years and lived on soft food. He found Urban Smile on YouTube and got fixed teeth on the third day with very little discomfort.',
+    faqs: [
+      {
+        q: 'Can patients from Solapur get full mouth implants in Pune?',
+        a: 'Yes. Ramchandra Ghodke came from Bairawadi in Solapur district with his son and got fixed teeth on full mouth implants in 3 days at Urban Smile, Wakad. Call before you travel so your CBCT scan and treatment can be planned.',
+      },
+      {
+        q: 'Can missing teeth cause digestion problems?',
+        a: 'They can. Ramchandra had to eat soft or mashed food and says his digestion suffered. With fixed teeth he can chew properly again, which helps digestion.',
+      },
+      {
+        q: 'How much discomfort is there after full mouth implant surgery?',
+        a: 'Ramchandra says his surgery and recovery went smoothly with very little discomfort, and he had his fixed teeth by the third day. Healing varies, so follow the aftercare plan the clinic gives you.',
+      },
+    ],
   },
   {
     id: 'nJVAIJZE7cI',
