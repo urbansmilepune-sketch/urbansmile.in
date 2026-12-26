@@ -183,19 +183,51 @@ export const VIDEOS: ClinicVideo[] = [
   },
   {
     id: 'XMLYuP0xYXE',
-    seoTitle: '60-Year-Old Patient and Wife on 3-Day Implants | Urban Smile',
+    seoTitle: 'Implants Again After Earlier Ones Failed, at 60 | Urban Smile',
     slug: 'full-mouth-implants-60-year-old-and-wife',
-    title: 'New Teeth in 3 Days: A 60-Year-Old Patient and His Wife Share Their Experience',
+    title: 'New Teeth in 3 Days After Earlier Implants Failed: Pradeep Kulkarni, 60, From Saswad',
     youtubeTitle: '3 दिवसांत नवीन दात! Full Mouth Dental Implants',
     uploaded: '2026-10-21T12:30:12Z',
     duration: 'PT14M2S',
     language: 'mr',
+    patient: 'Pradeep Kulkarni',
     age: 60,
+    from: 'Saswad',
     days: 3,
     treatment: '/dental-implants/full-mouth',
     summary:
-      'A 60-year-old patient and his wife talk, in Marathi, about his full mouth dental implant treatment at Urban Smile, Wakad, where he got new fixed teeth in 3 days.',
-    points: ['Trouble eating with missing teeth', 'What full mouth dental implants are', 'The check-ups and planning before treatment', 'Chewing with the new teeth'],
+      'Pradeep Manohar Kulkarni, 60, from Saswad, had implants elsewhere that came out after about a year and a half. He and his wife talk about why he tried again, and his full mouth dental implants at Urban Smile, Wakad, with new fixed teeth in 3 days.',
+    points: ['Earlier implants that came out after 18 months', 'Why he decided to try again', 'Life without teeth', 'Pain and fever after surgery', 'Chewing cashews with the new teeth'],
+    transcript: [
+      'Pradeep Kulkarni explains that implants he had earlier lasted about a year and a half before they came out, leaving him without teeth. After that he was hesitant to try again, until relatives told him about their good results.',
+      'His wife describes how his appearance and health changed while he had no teeth, and Pradeep says chewing and enjoying many foods had become limited.',
+      'They talk honestly about the days after surgery, including temporary pain and fever. Then Pradeep tests his new teeth by chewing cashews and talks about looking forward to upcoming family celebrations.',
+    ],
+    chapters: [
+      { start: 57, name: 'Meet Pradeep and his wife, from Saswad' },
+      { start: 73, name: 'How missing teeth affected his health' },
+      { start: 102, name: 'Earlier implants came out after 18 months' },
+      { start: 232, name: 'Foods he could not enjoy' },
+      { start: 299, name: 'Pain and fever after surgery' },
+      { start: 454, name: 'Chewing cashews with the new teeth' },
+      { start: 746, name: 'Looking forward to family celebrations' },
+    ],
+    quickAnswer:
+      'Yes, implants can often be redone after earlier ones fail. Pradeep Kulkarni, 60, from Saswad, lost implants placed elsewhere after about 18 months. He had full mouth dental implants at Urban Smile, Wakad, got fixed teeth in 3 days, had temporary pain and fever after surgery, and was soon chewing cashews.',
+    faqs: [
+      {
+        q: 'Can you get dental implants again if earlier implants failed?',
+        a: 'Often, yes. Pradeep Kulkarni’s earlier implants came out after about a year and a half. He later had full mouth implants at Urban Smile with fixed teeth in 3 days. Whether implants can be redone depends on your bone, which is checked with a CBCT scan.',
+      },
+      {
+        q: 'Is fever normal after full mouth implant surgery?',
+        a: 'Pradeep had temporary pain and fever in the days after surgery, which passed. Mild, short-lived symptoms can happen after surgery, but you should call the clinic about any fever so the doctor can check it.',
+      },
+      {
+        q: 'Can you eat hard foods like cashews with implant teeth?',
+        a: 'In this video Pradeep chews cashews with his new fixed teeth. When you can eat harder foods depends on your own healing, so follow the diet plan Dr. Manish Dighade gives you.',
+      },
+    ],
   },
   {
     id: 'IcQBKPXBmFI',
