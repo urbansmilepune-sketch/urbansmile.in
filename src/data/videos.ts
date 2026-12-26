@@ -841,18 +841,47 @@ export const VIDEOS: ClinicVideo[] = [
   {
     id: "elcqFQvXEzA",
     slug: "satara-45-year-old-dental-implant-3-days",
-    title: "From Satara to Pune at 45: Dental Implants in 3 Days",
-    seoTitle: "Satara to Pune at 45: Implants in 3 Days | Urban Smile",
+    title: "From Satara to Pune at 45: Nitin Shinde's Upper Jaw Implants in 3 Days",
+    seoTitle: "Satara to Pune at 45: Upper Jaw Implants | Urban Smile",
     youtubeTitle: "साताऱ्याहून पुण्याला प्रवास ४५ व्या वर्षी फक्त ३ दिवसांत Dental Implant",
     uploaded: "2025-08-27T06:29:05Z",
     duration: "PT2M6S",
     language: "mr",
+    patient: "Nitin Shinde",
     age: 45,
     from: "Satara",
     days: 3,
     treatment: "/dental-implants",
-    summary: "A 45-year-old patient travelled from Satara to Urban Smile, Wakad, and got new teeth with dental implants in 3 days.",
-    points: ["Travelling from Satara", "Dental implants in 3 days", "Smile transformation"],
+    summary: "Nitin Shinde, 45, travelled from Satara to Urban Smile, Wakad, for upper jaw dental implants. He had lower jaw implants done about four years earlier and chose the clinic after watching its videos. After treatment he can taste his food again and is building up his chewing.",
+    points: ["Travelling from Satara", "Lower jaw implants four years earlier", "Now treating the upper jaw", "Chose the clinic after watching its videos", "Tasting food again"],
+    transcript: [
+      "Nitin Shinde, 45, travelled from Satara to Urban Smile Dental Clinic in Wakad, Pune, for dental implant treatment.",
+      "About four years earlier he had implants placed in his lower jaw. After problems with that earlier treatment, he now needed treatment for his upper jaw.",
+      "He chose Urban Smile after watching the clinic's videos, saying he liked the way the doctor communicates and explains things.",
+      "After treatment he is shown eating. He says he can taste his food and is gradually practising chewing with his new teeth.",
+    ],
+    chapters: [
+      { start: 0, name: "Travelling from Satara" },
+      { start: 14, name: "Lower jaw implants four years earlier" },
+      { start: 66, name: "Why he chose Urban Smile" },
+      { start: 97, name: "Tasting food with new teeth" },
+    ],
+    quickAnswer:
+      "Yes, you can come back for the other jaw years after your first implants. Nitin Shinde, 45, from Satara, had lower jaw implants about four years earlier and then needed his upper jaw treated. He chose Urban Smile, Wakad, after watching the doctor explain treatment in videos, and after his new teeth he could taste his food again.",
+    faqs: [
+      {
+        q: "Can I get upper jaw implants if I already have lower jaw implants?",
+        a: "Yes. Nitin Shinde had lower jaw implants about four years earlier and came to Urban Smile for his upper jaw. The doctor checks your existing implants and bite before planning the new ones.",
+      },
+      {
+        q: "Will I be able to taste food with implant teeth?",
+        a: "Nitin says he could taste his food after his new teeth were fitted. Fixed implant teeth leave the palate uncovered, unlike a full upper denture.",
+      },
+      {
+        q: "How soon can I chew normally after implants?",
+        a: "Chewing comes back step by step. Nitin was gradually practising chewing after treatment. Your dentist will tell you which foods suit the first weeks.",
+      },
+    ],
   },
   {
     id: "ZNrFbPvYsgU",
