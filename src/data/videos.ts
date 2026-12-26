@@ -40,19 +40,59 @@ export interface ClinicVideo {
 export const VIDEOS: ClinicVideo[] = [
   {
     id: 'mahz4prxLlk',
-    seoTitle: 'New Teeth in 3 Days at 59: Patient Video | Urban Smile',
+    seoTitle: 'Liquids Only to New Teeth in 3 Days at 59 | Urban Smile',
     slug: 'new-teeth-in-3-days-59-year-old-patient',
-    title: 'Could Not Eat, New Teeth in 3 Days: A 59-Year-Old Patient’s Story',
+    title: 'From Blended Chapatis to Biting a Biscuit: Vilas, 59, Gets New Teeth in 3 Days',
     youtubeTitle: 'खाणं होत नव्हतं ३ दिवसांत नवे दात! ५9 वर्षांच्या रुग्णाची कमाल कहाणी',
     uploaded: '2025-10-11T06:48:34Z',
     duration: 'PT8M57S',
     language: 'mr',
+    patient: 'Vilas',
     age: 59,
+    from: 'Susgaon',
     days: 3,
     treatment: '/dental-implants/3-day-implants',
     summary:
-      'A 59-year-old patient who could no longer eat properly talks, in Marathi, about getting new fixed teeth on dental implants in 3 days at Urban Smile, Wakad.',
-    points: ['Why eating had become difficult', 'Getting fixed teeth on implants in 3 days', 'Life after the new teeth'],
+      'Vilas, 59, from Susgaon, had loose teeth for a year and lost his molars, so he lived mostly on liquids and blended chapatis and lost 2 to 2.5 kg. At Urban Smile, Wakad, he got fixed teeth on dental implants in 3 days and heard the crunch of a biscuit again.',
+    points: ['Loose teeth for a year, molars lost', 'Living on liquids and losing weight', 'Chapatis blended in a mixer', 'Visiting the clinic before deciding', 'Biting a biscuit at the trial fitting', 'A painless surgery', 'A year and a half of trouble solved in 3 days'],
+    transcript: [
+      'Vilas, 59, from Susgaon, shares his experience of full mouth dental implants in three days at Urban Smile in Wakad, Pune, with his wife Saraswati and their son.',
+      'His teeth had been loose for about a year, and his molars fell out in May and June. He was left mostly on liquids and lost 2 to 2.5 kg over a few months. He also found it hard to pronounce words clearly.',
+      'Saraswati says she had to blend his chapatis in a mixer because he could no longer chew regular food.',
+      'Vilas watched the clinic’s YouTube videos and patient experiences, then visited the clinic himself to make sure the procedure was safe before going ahead.',
+      'At the trial fitting, before the teeth were fixed in place, he bit into a biscuit and heard the crunch, something he had not experienced in a year and a half. He describes the surgery as painless, with only a normal feeling once the anaesthesia wore off.',
+      'Vilas and his son are relieved that a year and a half of struggle was solved in three days, and Vilas says the clinic felt welcoming, like home.',
+    ],
+    chapters: [
+      { start: 0, name: 'Introduction' },
+      { start: 18, name: 'Loose teeth and lost molars' },
+      { start: 54, name: 'Living on liquids, losing weight' },
+      { start: 72, name: 'Trouble speaking clearly' },
+      { start: 95, name: 'Chapatis blended in a mixer' },
+      { start: 132, name: 'Watching patient videos' },
+      { start: 182, name: 'Visiting the clinic before deciding' },
+      { start: 265, name: 'Biting a biscuit at the trial fitting' },
+      { start: 340, name: 'His wife and son' },
+      { start: 390, name: 'A painless surgery' },
+      { start: 467, name: 'A year and a half solved in three days' },
+      { start: 517, name: 'A clinic that felt like home' },
+    ],
+    quickAnswer:
+      'Yes, you can go from a liquid diet to chewing again in days. Vilas, 59, from Susgaon, lost his molars, lived on liquids and blended chapatis, and lost 2 to 2.5 kg. At Urban Smile, Wakad, he got fixed teeth on implants in 3 days, said the surgery was painless, and bit into a biscuit at his trial fitting.',
+    faqs: [
+      {
+        q: 'Is dental implant surgery painful?',
+        a: 'Vilas, 59, describes his surgery as painless, with only a normal feeling once the anaesthesia wore off. Experiences vary, so ask the doctor how pain is managed in your case.',
+      },
+      {
+        q: 'What is a trial fitting before implant teeth are fixed?',
+        a: 'Before the final teeth are fixed in place, they are tried in to check bite and comfort. At his trial fitting Vilas bit into a biscuit and heard the crunch for the first time in a year and a half.',
+      },
+      {
+        q: 'Can I visit the clinic before deciding on implants?',
+        a: 'Yes. After watching patient videos, Vilas visited Urban Smile in Wakad to make sure the procedure was safe before he went ahead. Book a consultation to meet the doctor and see the clinic.',
+      },
+    ],
   },
   {
     id: 'FE3o753KZ6E',
