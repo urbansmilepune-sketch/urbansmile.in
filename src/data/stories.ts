@@ -45,12 +45,45 @@ export const STORIES: Story[] = [
   },
   {
     slug: 'full-mouth-dental-implants-55-anita-shelar-pune',
-    name: 'Anita Shelar', age: 55, gender: 'Female', city: 'Pune', treatment: 'Full Mouth Implants', days: 3, video: '25H61KQwceM',
-    headline: 'Fixed Teeth in 3 Days for Pune Patient Anita Shelar',
-    problem: 'Several missing teeth, trouble chewing and low confidence when smiling.',
+    name: 'Anita Shelar', age: 56, gender: 'Female', city: 'Kothrud, Pune', treatment: 'Full Mouth Implants', days: 3, video: '25H61KQwceM',
+    headline: 'Fixed Teeth in 3 Days After 16 Years Without Back Teeth: Anita Shelar, Kothrud',
+    problem: 'She had no back molars for 15 to 16 years. Childhood cavities went untreated because she was afraid of extractions, so she chewed carefully and avoided social gatherings and photos.',
     treatmentDone: 'Full mouth dental implants with immediate loading, bite correction and smile restoration.',
-    outcome: 'Fixed teeth in 3 days. She eats comfortably and smiles confidently again.',
+    outcome: 'Fixed teeth in 3 days, on her son’s birthday during Dussehra. She eats foods like biscuits with confidence and smiles freely again.',
     doctor: 'Immediate loading lets patients get back to normal life quickly, without a long waiting period.',
+    quickAnswer:
+      'Yes, you can get fixed teeth in 3 days even after years without back teeth. Anita Shelar, 56, from Kothrud, Pune, lived without back molars for 15 to 16 years. She had dental implants at Urban Smile and received her new teeth on day three, on her son’s birthday during Dussehra.',
+    transcript: [
+      'Anita Shelar, 56, from Kothrud in Pune, shares her three-day dental implant treatment at Urban Smile, which began on 30 September 2025.',
+      'She had been without back molars for 15 to 16 years. Cavities in childhood went untreated because she was afraid of extractions. She had to chew carefully and avoided social gatherings and photos.',
+      'After watching the clinic’s videos and talking it over with her son, she decided to go ahead with implants.',
+      'On the first night after surgery she had more bleeding than she expected, which worried her family. It stopped once she used ice.',
+      'She received her new teeth on her son’s birthday, during Dussehra. Now she eats foods like biscuits with confidence and smiles again.',
+    ],
+    chapters: [
+      { start: 0, name: 'Introduction' },
+      { start: 36, name: '15 to 16 years without back teeth' },
+      { start: 120, name: 'Avoiding gatherings and photos' },
+      { start: 170, name: 'Deciding with her son after watching the videos' },
+      { start: 260, name: 'Bleeding on the first night, and how ice helped' },
+      { start: 280, name: 'The three days of treatment' },
+      { start: 482, name: 'Eating biscuits and smiling again' },
+      { start: 582, name: 'New teeth on her son’s birthday at Dussehra' },
+    ],
+    faqs: [
+      {
+        q: 'Can I get implants after many years without back teeth?',
+        a: 'Often, yes. Anita Shelar lived without back molars for 15 to 16 years and still got fixed teeth on implants in 3 days. A CBCT scan shows how much bone is available before your plan is made.',
+      },
+      {
+        q: 'Is bleeding normal after dental implant surgery?',
+        a: 'Some bleeding on the first night is common. Anita had more than she expected, and it stopped with ice. If bleeding is heavy or does not settle, call the clinic straight away.',
+      },
+      {
+        q: 'I am scared of dental treatment. Can I still get implants?',
+        a: 'Anita avoided extractions for years out of fear. After watching patient videos and talking with her son, she went ahead and had her new teeth in 3 days. Tell us about your fears at the consultation so we can explain each step.',
+      },
+    ],
   },
   {
     slug: 'full-mouth-implant-deepak-gokhale-thane',
