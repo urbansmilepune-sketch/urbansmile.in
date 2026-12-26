@@ -1,0 +1,108 @@
+---
+// One watch page per clinic YouTube video. The video is the main content, so Google can index it
+// as a video result for this page. Facts come from src/data/videos.ts.
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import Faq from '../../components/Faq.astro';
+import YouTube from '../../components/YouTube.astro';
+import { SITE } from '../../data/site';
+import { VIDEOS, durationLabel, type ClinicVideo } from '../../data/videos';
+import { faqSchema, videoSchema } from '../../lib/schema';
+import { videoFaqs, TREATMENT_NAMES } from '../../lib/videoFaqs';
+import { ytThumb } from '../../lib/cloudinary';
+
+export function getStaticPaths() {
+  return VIDEOS.map((video) => ({ params: { slug: video.slug }, props: { video } }));
+}
+const { video: v } = Astro.props as { video: ClinicVideo };
+const url = `/videos/${v.slug}`;
+const faqs = videoFaqs(v);
+const uploaded = new Date(v.uploaded);
+const uploadedLabel = uploaded.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const first = v.summary.split('. ')[0].replace(/\.$/, '').replace(', in Marathi,', '').replace(' They talk about it in Marathi', '');
+const description = first.length > 150 ? `${first.slice(0, 147).replace(/\s+\S*$/, '')}…` : `${first}.`;
+const more = VIDEOS.filter((x) => x.slug !== v.slug).slice(0, 3);
+const schema = [
+  videoSchema({
+    id: v.id,
+    name: v.title,
+    description: v.summary,
+    uploaded: v.uploaded,
+    duration: v.duration,
+    language: v.language,
+    pageUrl: url,
+    transcript: v.transcript?.join(' '),
+  }),
+  faqSchema(faqs),
+];
+---
+<Base
+  title={v.seoTitle}
+  description={description}
+  crumbs={[{ name: 'Videos', url: '/videos' }, { name: v.title, url }]}
+  ogType="video.other"
+  image={ytThumb(v.id)}
+  schema={schema}
+>
+  <article>
+    <section class="section">
+      <div class="wrap watch">
+        <h1>{v.title}</h1>
+        <YouTube id={v.id} title={v.title} embed />
+        <p class="small meta">
+          {durationLabel(v.duration)} · In Marathi · Published {uploadedLabel} ·
+          <a href={`https://www.youtube.com/watch?v=${v.id}`} rel="noopener">Watch on YouTube</a>
+        </p>
+        <p class="small" lang={v.language}>YouTube title: {v.youtubeTitle}</p>
+      </div>
+    </section>
+    <section class="section soft">
+      <div class="wrap two-col">
+        <div class="prose">
+          <h2>About this video</h2>
+          <p>{v.summary}</p>
+          <h2>In this video</h2>
+          <ul>{v.points.map((p) => <li>{p}</li>)}</ul>
+          {v.transcript && (
+            <>
+              <h2>What is said in the video</h2>
+              {v.transcript.map((t) => <p>{t}</p>)}
+            </>
+          )}
+          <p class="disclaimer">Results vary between patients. Your treatment plan depends on your own check-up and CBCT scan.</p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1.2rem">At a glance</h2>
+          <table style="min-width:0">
+            <tbody>
+              {v.age && <tr><td>Patient's age</td><td>{v.age}</td></tr>}
+              {v.from && <tr><td>Travelled from</td><td>{v.from}</td></tr>}
+              {v.days && <tr><td>Fixed teeth in</td><td>{v.days} days</td></tr>}
+              <tr><td>Treatment</td><td><a href={v.treatment}>{TREATMENT_NAMES[v.treatment]}</a></td></tr>
+              <tr><td>Dentist</td><td><a href="/about">{SITE.doctor.name}</a></td></tr>
+              <tr><td>Clinic</td><td>Wakad, Pune</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:1rem"><a class="btn btn-primary" href="/book">Book a consultation</a></p>
+        </div>
+      </div>
+    </section>
+  </article>
+  <Faq faqs={faqs} />
+  <section class="section">
+    <div class="wrap">
+      <h2>More patient videos</h2>
+      <div class="grid grid-3">
+        {more.map((x) => (
+          <a class="card story-card" href={`/videos/${x.slug}`}>
+            <img src={ytThumb(x.id)} alt="" loading="lazy" width="480" height="270" />
+            <h3>{x.title}</h3>
+            <p class="meta">{durationLabel(x.duration)} · Marathi</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:1rem"><a href="/videos">All videos</a> · <a href="/patient-stories">Patient stories</a> · <a href={v.treatment}>{TREATMENT_NAMES[v.treatment]}</a></p>
+    </div>
+  </section>
+  <Cta heading="Want Fixed Teeth Like This?" />
+</Base>

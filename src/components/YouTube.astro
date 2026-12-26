@@ -1,13 +1,27 @@
 ---
 // Shows the video thumbnail and only loads YouTube when tapped. Keeps pages fast.
+// embed: load the real player instead. Use it on a page whose main content is the video
+// (a watch page), because Google only indexes a video it can see embedded on the page.
 import { ytThumb } from '../lib/cloudinary';
-interface Props { id: string; title: string }
-const { id, title } = Astro.props;
+interface Props { id: string; title: string; embed?: boolean }
+const { id, title, embed = false } = Astro.props;
 ---
+{embed ? (
+<div class="yt">
+  <iframe
+    src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
+    title={title}
+    loading="lazy"
+    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+</div>
+) : (
 <button class="yt" type="button" data-yt={id} aria-label={`Play video: ${title}`}>
   <img src={ytThumb(id)} alt={title} loading="lazy" width="480" height="360" />
   <span class="play"></span>
 </button>
+)}
 <script>
   document.querySelectorAll<HTMLButtonElement>('button.yt').forEach((b) => {
     b.addEventListener('click', () => {
