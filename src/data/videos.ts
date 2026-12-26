@@ -28,6 +28,8 @@ export interface ClinicVideo {
   summary: string; // 2–3 sentences, only what the title and description say
   points: string[]; // what the video covers, from its description
   transcript?: string[];
+  // Key moments, from the clinic's notes: start time in seconds. Shown on the page and given to Google.
+  chapters?: { start: number; name: string }[];
 }
 
 export const VIDEOS: ClinicVideo[] = [
@@ -950,7 +952,7 @@ export const VIDEOS: ClinicVideo[] = [
   {
     id: "Jlf0FyV48ZQ",
     slug: "sindhudurg-60-year-old-new-teeth-3-days",
-    title: "From Sindhudurg to Pune: New Teeth in 3 Days at 60",
+    title: "From Sindhudurg to Pune: Atmaram Varadkar Gets New Teeth in 3 Days at 60",
     seoTitle: "Sindhudurg to Pune at 60: Implants | Urban Smile",
     youtubeTitle: "सिंधुदुर्ग ते पुणे! 60 वर्षीय रुग्णांना फक्त 3 दिवसांत नवीन दात",
     uploaded: "2026-12-19T12:40:25Z",
@@ -960,8 +962,23 @@ export const VIDEOS: ClinicVideo[] = [
     from: "Sindhudurg",
     days: 3,
     treatment: "/dental-implants/full-mouth",
-    summary: "A 60-year-old patient travelled from Sindhudurg to Urban Smile, Pune, for full mouth dental implants and got new teeth in 3 days.",
-    points: ["What dental problems they had", "Why they chose Pune", "New teeth in 3 days"],
+    summary: "Atmaram Shantaram Varadkar, 60, and his wife Ashwini travelled from Sindhudurg to Urban Smile, Pune, after years of losing teeth. He had full mouth dental implants and was speaking about his new teeth 3 days after treatment began.",
+    points: ["15 to 20 years of tooth loss and decay", "Why they came to Pune from Sindhudurg", "His worries and hopes before surgery", "The surgery and the new teeth", "How the couple felt 3 days later"],
+    transcript: [
+      "Atmaram Varadkar explains that over 15 to 20 years he lost several back teeth, his remaining molars decayed, one front tooth was missing and another was loose. He and his wife Ashwini put off treatment for eight or nine years before deciding on implants.",
+      "They say the clinics near their village in Sindhudurg district offer only basic extractions and bridges, not implant treatment, so they chose to travel to Pune. Travel costs were part of that decision too.",
+      "Before surgery, Atmaram worried about having his remaining natural teeth removed and whether implants would feel right. He hoped to chew more easily, eat better and feel more confident.",
+      "The video then shows the surgery and the new teeth being fitted, and Atmaram looking at his teeth in a mirror.",
+      "Speaking three days after treatment started, Atmaram and Ashwini say Dr. Manish Dighade was calm, skilled and easy to talk to, and that their fear of dental visits eased. Atmaram says he is moving from liquids to eating more comfortably.",
+    ],
+    chapters: [
+      { start: 17, name: "Years of tooth loss and decay" },
+      { start: 154, name: "Waiting eight or nine years" },
+      { start: 173, name: "Why they came to Pune" },
+      { start: 317, name: "Worries and hopes before surgery" },
+      { start: 407, name: "The surgery and new teeth" },
+      { start: 526, name: "Three days later: the couple's experience" },
+    ],
   },
 ];
 

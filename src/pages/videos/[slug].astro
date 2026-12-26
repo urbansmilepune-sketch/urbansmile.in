@@ -6,7 +6,7 @@ import Cta from '../../components/Cta.astro';
 import Faq from '../../components/Faq.astro';
 import YouTube from '../../components/YouTube.astro';
 import { SITE } from '../../data/site';
-import { VIDEOS, durationLabel, type ClinicVideo } from '../../data/videos';
+import { VIDEOS, durationLabel, durationSeconds, type ClinicVideo } from '../../data/videos';
 import { faqSchema, videoSchema } from '../../lib/schema';
 import { videoFaqs, TREATMENT_NAMES, LANGUAGE_NAMES } from '../../lib/videoFaqs';
 import { ytThumb } from '../../lib/cloudinary';
@@ -37,6 +37,7 @@ const schema = [
     language: v.language,
     pageUrl: url,
     transcript: v.transcript?.join(' '),
+    chapters: v.chapters?.map((c, i, all) => ({ ...c, end: all[i + 1]?.start ?? durationSeconds(v.duration) })),
   }),
   faqSchema(faqs),
 ];
@@ -67,10 +68,19 @@ const schema = [
           <h2>About this video</h2>
           <p>{v.summary}</p>
           <h2>In this video</h2>
-          <ul>{v.points.map((p) => <li>{p}</li>)}</ul>
+          {v.chapters ? (
+            <ul>
+              {v.chapters.map((c) => (
+                <li><a href={`https://www.youtube.com/watch?v=${v.id}&t=${c.start}`} rel="noopener">{durationLabel(`PT${Math.floor(c.start / 60)}M${c.start % 60}S`)}</a> {c.name}</li>
+              ))}
+            </ul>
+          ) : (
+            <ul>{v.points.map((p) => <li>{p}</li>)}</ul>
+          )}
           {v.transcript && (
             <>
               <h2>What is said in the video</h2>
+              <p class="small">An English write-up of the video, based on the clinic's notes.</p>
               {v.transcript.map((t) => <p>{t}</p>)}
             </>
           )}
