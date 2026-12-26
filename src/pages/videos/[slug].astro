@@ -6,6 +6,7 @@ import Cta from '../../components/Cta.astro';
 import Faq from '../../components/Faq.astro';
 import QuickAnswer from '../../components/QuickAnswer.astro';
 import YouTube from '../../components/YouTube.astro';
+import LocalCare from '../../components/LocalCare.astro';
 import { SITE } from '../../data/site';
 import { VIDEOS, durationLabel, durationSeconds, type ClinicVideo } from '../../data/videos';
 import { faqSchema, videoSchema, medicalPageSchema } from '../../lib/schema';
@@ -107,6 +108,13 @@ const schema = [
       </div>
     </section>
   </article>
+  <LocalCare
+    patient={v.patient}
+    from={v.from}
+    implants={v.treatment.startsWith('/dental-implants')}
+    treatmentUrl={v.treatment}
+    treatmentName={TREATMENT_NAMES[v.treatment]}
+  />
   <Faq faqs={faqs} />
   <section class="section">
     <div class="wrap">

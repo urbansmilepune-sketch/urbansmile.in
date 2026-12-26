@@ -53,11 +53,21 @@ export function videoFaqs(v: ClinicVideo): { q: string; a: string }[] {
       a: `The video is in ${LANGUAGE_NAMES[v.language]}. This page gives a short English summary of what it covers.`,
     });
   }
-  faqs.push({
-    q: 'Where is the clinic and how do I book?',
-    a: `${SITE.name} is at ${SITE.address.full}. It is open ${SITE.hours.label}. Book online at ${SITE.url}/book or call ${SITE.phone}.`,
-  });
+  faqs.push(localFaq(v.treatment.startsWith('/dental-implants')));
   return faqs;
+}
+
+// Local question for people searching for a dentist or implants "near me" in Pune or PCMC.
+export function localFaq(implants = true): { q: string; a: string } {
+  return implants
+    ? {
+        q: 'Where can I get dental implants near me in Pune or Pimpri-Chinchwad?',
+        a: `${SITE.name} is at ${SITE.address.full}. Wakad is in Pimpri-Chinchwad, about 5 minutes from Hinjewadi, 8 from Pimple Saudagar and 10 from Baner. Consultation, CBCT scan, implant surgery and fixed teeth are all done here by ${SITE.doctor.name}. Book at ${SITE.url}/book or call ${SITE.phone}.`,
+      }
+    : {
+        q: 'Where is the clinic and how do I book?',
+        a: `${SITE.name} is at ${SITE.address.full}, close to Hinjewadi, Pimple Saudagar, Baner and the rest of Pimpri-Chinchwad. It is open ${SITE.hours.label}. Book online at ${SITE.url}/book or call ${SITE.phone}.`,
+      };
 }
 
 export const TREATMENT_NAMES: Record<string, string> = {

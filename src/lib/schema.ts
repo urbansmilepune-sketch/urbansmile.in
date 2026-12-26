@@ -172,6 +172,19 @@ export function videoSchema(v: { id: string; name: string; description: string; 
         }
       : {}),
     publisher: { '@id': `${SITE.url}/#clinic` },
+    contentLocation: {
+      '@type': 'Place',
+      name: `${SITE.name}, Wakad, Pune`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: SITE.address.line1,
+        addressLocality: SITE.address.locality,
+        addressRegion: SITE.address.region,
+        postalCode: SITE.address.postalCode,
+        addressCountry: SITE.address.country,
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+    },
     mainEntityOfPage: `${SITE.url}${v.pageUrl}`,
   };
 }

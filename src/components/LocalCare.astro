@@ -1,0 +1,41 @@
+---
+// "Near you" block for video and patient story pages. It tells people searching for
+// dental implants near them in Pune or Pimpri-Chinchwad where the clinic is and how far
+// it is from nearby areas, using the same area pages and travel times as the rest of the site.
+import { SITE } from '../data/site';
+import { AREAS } from '../data/areas';
+
+interface Props {
+  patient?: string; // first name or full name of the patient in the video
+  from?: string; // where the patient travelled from, if not Pune
+  implants?: boolean; // false for root canal or braces videos
+  treatmentUrl: string;
+  treatmentName: string;
+}
+const { patient, from, implants = true, treatmentUrl, treatmentName } = Astro.props;
+const what = implants ? 'dental implants' : 'a dentist';
+const nearby = AREAS.filter((a) => a.slug !== 'dentist-in-wakad-pune');
+const outOfTown = from && !/pune|pimpri|chinchwad|wakad|hinjewadi|baner|ravet|pimple/i.test(from);
+---
+<section class="section">
+  <div class="wrap prose">
+    <h2>Looking for {what} near you in Pune or Pimpri-Chinchwad?</h2>
+    <p>
+      {patient ? `${patient} was treated` : 'The patient in this video was treated'} at {SITE.name} in Wakad, Pune, by {implants ? 'implant dentist ' : ''}{SITE.doctor.name}.
+      Wakad is part of Pimpri-Chinchwad (PCMC), so if you are searching for “{what} near me” anywhere in west Pune or PCMC, the clinic is usually a short drive away.
+      The consultation, {implants ? 'CBCT scan, implant surgery and fixed teeth' : 'check-up and treatment'} all happen at this one clinic on Bhumkar Chowk Road.
+    </p>
+    {outOfTown && (
+      <p>{patient ?? 'This patient'} travelled from {from} for treatment. Many of our patients travel from other towns and cities, because fixed teeth on implants can usually be completed in a few days.</p>
+    )}
+    <ul>
+      <li><a href="/dentist-in-wakad-pune">Dentist and dental implants in Wakad</a>: the clinic is here, above Starbucks in W Bizz, with free parking.</li>
+      {nearby.map((a) => (
+        <li><a href={`/${a.slug}`}>{implants ? 'Dental implants' : 'Dentist'} near {a.name}</a>{a.minutes ? `: about ${a.minutes} minutes away.` : a.slug === 'dentist-in-pimpri-chinchwad' ? ': Wakad is in PCMC, usually 15 to 20 minutes from Chinchwad and Pimpri.' : '.'}</li>
+      ))}
+    </ul>
+    <p>
+      Read more about <a href={treatmentUrl}>{treatmentName.toLowerCase()}</a>{implants && treatmentUrl !== '/dental-implants' ? <>, or about <a href="/dental-implants">dental implants in Pune</a></> : null}, or <a href="/book">book a consultation</a>. You can also call <a href={SITE.phoneHref}>{SITE.phone}</a>.
+    </p>
+  </div>
+</section>
