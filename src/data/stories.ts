@@ -120,16 +120,16 @@ export const STORIES: Story[] = [
   },
   {
     slug: 'full-mouth-dental-implants-65-mr-anil-pandharka-pu',
-    name: 'Anil Pandharka', age: 65, gender: 'Male', city: 'Pune', treatment: 'Basal Implants', days: 4, video: 'wd4ncRCOUKI',
-    headline: 'Full Mouth Implants at 65: Anil Pandharka and His Family on 4 Days at Urban Smile',
+    name: 'Anil Pandharkar', age: 65, gender: 'Male', city: 'Pune', treatment: 'Basal Implants', days: 4, video: 'wd4ncRCOUKI',
+    headline: 'Full Mouth Implants at 65: Anil Pandharkar and His Family on 4 Days at Urban Smile',
     problem: 'After a dental bridge was removed, he could not chew properly and needed his food blended. A denture irritated him. His wife and daughter say that after he retired and lost his teeth he lost weight, slept badly and stopped going out.',
     treatmentDone: 'Full mouth rehabilitation with basal implants, immediate loading, a fixed bridge and bite correction, planned by Dr. Manish Dighade after a detailed consultation and a clear discussion of the budget.',
     outcome: 'Four days into treatment he reports almost no pain during surgery or recovery, sleeps comfortably and plans to go back to the gym and his social life. His wife says his new smile looks natural and suits his face.',
     doctor: 'Basal implants work very well for older patients with many missing teeth, and immediate loading brings function back quickly.',
     quickAnswer:
-      'Yes, full mouth implants are possible at 65 with little pain. Anil Pandharka from Pune struggled after a bridge was removed and could not wear a denture comfortably. After full mouth implants with Dr. Manish Dighade at Urban Smile, Wakad, he reports almost no pain four days in, sleeps well and plans to return to the gym.',
+      'Yes, full mouth implants are possible at 65 with little pain. Anil Pandharkar from Pune struggled after a bridge was removed and could not wear a denture comfortably. After full mouth implants with Dr. Manish Dighade at Urban Smile, Wakad, he reports almost no pain four days in, sleeps well and plans to return to the gym.',
     transcript: [
-      'Anil Pandharka, 65, from Pune, speaks with his wife and daughter about his full mouth dental implants with Dr. Manish Dighade at Urban Smile in Wakad.',
+      'Anil Pandharkar, 65, from Pune, speaks with his wife and daughter about his full mouth dental implants with Dr. Manish Dighade at Urban Smile in Wakad.',
       'A few months earlier his dental bridge had been removed. After that he could not chew properly and needed his food blended. He tried a denture but found it irritating.',
       'His wife and daughter say that after he retired and lost his teeth, he lost weight, had trouble sleeping and withdrew from social life.',
       'The family researched options and compared quotes. They chose Dr. Dighade for his thorough consultations, his transparent discussion of the budget and the hygiene of the clinic.',
@@ -150,7 +150,7 @@ export const STORIES: Story[] = [
     faqs: [
       {
         q: 'Are full mouth implants painful at 65?',
-        a: 'Anil Pandharka, 65, says he felt almost no pain during surgery or recovery, and four days in he was sleeping comfortably. Healing differs from person to person, so follow the aftercare plan you are given.',
+        a: 'Anil Pandharkar, 65, says he felt almost no pain during surgery or recovery, and four days in he was sleeping comfortably. Healing differs from person to person, so follow the aftercare plan you are given.',
       },
       {
         q: 'What can I do if I cannot get used to a denture?',
