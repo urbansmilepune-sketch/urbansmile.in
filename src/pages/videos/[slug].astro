@@ -8,7 +8,7 @@ import YouTube from '../../components/YouTube.astro';
 import { SITE } from '../../data/site';
 import { VIDEOS, durationLabel, type ClinicVideo } from '../../data/videos';
 import { faqSchema, videoSchema } from '../../lib/schema';
-import { videoFaqs, TREATMENT_NAMES } from '../../lib/videoFaqs';
+import { videoFaqs, TREATMENT_NAMES, LANGUAGE_NAMES } from '../../lib/videoFaqs';
 import { ytThumb } from '../../lib/cloudinary';
 
 export function getStaticPaths() {
@@ -19,9 +19,14 @@ const url = `/videos/${v.slug}`;
 const faqs = videoFaqs(v);
 const uploaded = new Date(v.uploaded);
 const uploadedLabel = uploaded.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-const first = v.summary.split('. ')[0].replace(/\.$/, '').replace(', in Marathi,', '').replace(' They talk about it in Marathi', '');
-const description = first.length > 150 ? `${first.slice(0, 147).replace(/\s+\S*$/, '')}…` : `${first}.`;
-const more = VIDEOS.filter((x) => x.slug !== v.slug).slice(0, 3);
+// Meta description: the summary, cut at a word boundary near 155 characters.
+const clean = v.summary.replace(', in Marathi,', '').replace(' They talk about it in Marathi.', '').replace(' The video is in Hindi.', '');
+const description = clean.length <= 158 ? clean : `${clean.slice(0, 154).replace(/[\s,:;]+\S*$/, '')}…`;
+// Related videos: same treatment first, starting after this one so each page links to different ones.
+const others = VIDEOS.filter((x) => x.slug !== v.slug);
+const start = Math.max(0, others.findIndex((x) => x.slug > v.slug));
+const rotated = [...others.slice(start), ...others.slice(0, start)];
+const more = [...rotated.filter((x) => x.treatment === v.treatment), ...rotated.filter((x) => x.treatment !== v.treatment)].slice(0, 6);
 const schema = [
   videoSchema({
     id: v.id,
@@ -50,10 +55,10 @@ const schema = [
         <h1>{v.title}</h1>
         <YouTube id={v.id} title={v.title} embed />
         <p class="small meta">
-          {durationLabel(v.duration)} · In Marathi · Published {uploadedLabel} ·
+          {durationLabel(v.duration)} · {v.language && `In ${LANGUAGE_NAMES[v.language]} · `}Published {uploadedLabel} ·
           <a href={`https://www.youtube.com/watch?v=${v.id}`} rel="noopener">Watch on YouTube</a>
         </p>
-        <p class="small" lang={v.language}>YouTube title: {v.youtubeTitle}</p>
+        <p class="small" lang={v.language ?? 'mr'}>YouTube title: {v.youtubeTitle}</p>
       </div>
     </section>
     <section class="section soft">
@@ -69,7 +74,7 @@ const schema = [
               {v.transcript.map((t) => <p>{t}</p>)}
             </>
           )}
-          <p class="disclaimer">Results vary between patients. Your treatment plan depends on your own check-up and CBCT scan.</p>
+          <p class="disclaimer">Results vary between patients. Your treatment plan depends on your own check-up{v.treatment.startsWith('/dental-implants') ? ' and CBCT scan' : ''}.</p>
         </div>
         <div class="card">
           <h2 style="font-size:1.2rem">At a glance</h2>
@@ -97,12 +102,12 @@ const schema = [
           <a class="card story-card" href={`/videos/${x.slug}`}>
             <img src={ytThumb(x.id)} alt="" loading="lazy" width="480" height="270" />
             <h3>{x.title}</h3>
-            <p class="meta">{durationLabel(x.duration)} · Marathi</p>
+            <p class="meta">{durationLabel(x.duration)}{x.language && ` · ${LANGUAGE_NAMES[x.language]}`}</p>
           </a>
         ))}
       </div>
       <p style="margin-top:1rem"><a href="/videos">All videos</a> · <a href="/patient-stories">Patient stories</a> · <a href={v.treatment}>{TREATMENT_NAMES[v.treatment]}</a></p>
     </div>
   </section>
-  <Cta heading="Want Fixed Teeth Like This?" />
+  <Cta heading={v.treatment.startsWith('/dental-implants') ? 'Want Fixed Teeth Like This?' : 'Book Your Check-Up'} />
 </Base>
