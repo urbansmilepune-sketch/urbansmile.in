@@ -231,19 +231,50 @@ export const VIDEOS: ClinicVideo[] = [
   },
   {
     id: 'IcQBKPXBmFI',
-    seoTitle: '65-Year-Old Woman Eats Again After 3-Day Implants | Urban Smile',
+    seoTitle: 'Panvel to Pune: Implants in 3 Days at 65 | Urban Smile',
     slug: '65-year-old-woman-eats-again-after-3-day-implants',
-    title: 'Teeth Fixed in 3 Days: A 65-Year-Old Woman Enjoys Her Food Again',
+    title: 'From Panvel to Pune: A 65-Year-Old Woman Eats Again After 3-Day Implants',
     youtubeTitle: '६५ वर्षीय महिलेला ३ दिवसांत बसवले दात आणि सुरू केला जेवणाचा आनंद! | Dental Implants Pune',
     uploaded: '2026-08-11T12:43:47Z',
     duration: 'PT7M6S',
     language: 'mr',
     age: 65,
+    from: 'Panvel / Uran',
     days: 3,
     treatment: '/dental-implants/3-day-implants',
     summary:
-      'A 65-year-old woman who found eating hard because of missing teeth got her teeth on dental implants in 3 days at Urban Smile, Wakad. The video shows her before treatment, eating after treatment and her smile before and after.',
-    points: ['Before treatment', 'The dental implant treatment', 'Teeth placed in 3 days', 'Eating again after treatment', 'Smile before and after'],
+      'A 65-year-old woman from the Panvel and Uran area struggled with missing teeth for nearly two years. With her husband, she travelled to Urban Smile in Wakad, Pune, got her teeth on dental implants in 3 days, and can now taste and chew her food again.',
+    points: ['Two years of missing teeth', 'Chewing and tasting food again', 'No pain during surgery', 'Travelling from Panvel and staying in Pune', 'Her husband on the change', 'Foods and functions she looks forward to'],
+    transcript: [
+      'A 65-year-old woman and her husband travelled from the Panvel and Uran area to Urban Smile in Pune. For nearly two years she had struggled with missing teeth and could not eat nuts, roasted chana or a full meal.',
+      'In the video she chews with her new teeth and notices her taste and saliva coming back after those two years. She says she had no pain or trouble during the surgery, or while staying at a hotel in Pune after the journey.',
+      'Her husband says her difficulty eating had weighed on him for two years. They found the clinic through one of its videos, and he praises the care, the quality of treatment and the value they received.',
+      'She used to avoid photos, weddings and functions because she felt self-conscious. Now she looks forward to going out freely and eating bhakri, chapati, shira, chicken, mutton and fish. The couple thank the doctor and staff for their attentive care.',
+    ],
+    chapters: [
+      { start: 0, name: 'Chewing and tasting food again' },
+      { start: 76, name: 'No pain during surgery, and the stay in Pune' },
+      { start: 138, name: 'Her husband on two difficult years' },
+      { start: 206, name: 'Avoiding photos, weddings and functions' },
+      { start: 260, name: 'Foods she looks forward to' },
+      { start: 316, name: 'Thanks to the doctor and staff' },
+    ],
+    quickAnswer:
+      'Yes, patients from the Panvel and Uran area can get fixed teeth in 3 days in Pune. A 65-year-old woman who had missing teeth for nearly two years travelled with her husband to Urban Smile, Wakad. She felt no pain during surgery and, with her new teeth, could chew and taste food again.',
+    faqs: [
+      {
+        q: 'Can patients from Panvel or Navi Mumbai come to Pune for dental implants?',
+        a: 'Yes. This 65-year-old patient travelled with her husband from the Panvel and Uran area to Urban Smile in Wakad, Pune, stayed at a hotel, and got her teeth on implants in 3 days. Call the clinic before you travel so your treatment can be planned around your stay.',
+      },
+      {
+        q: 'Does food taste better after getting implant teeth?',
+        a: 'She says her taste and saliva came back once she could chew properly again, after nearly two years of missing teeth. Chewing well also lets you eat foods like nuts, bhakri and meat that are hard without teeth.',
+      },
+      {
+        q: 'Is dental implant surgery painful at 65?',
+        a: 'She says she had no pain or trouble during the surgery. Most patients manage with the medicines prescribed afterwards, but everyone heals differently, so follow the aftercare plan the clinic gives you.',
+      },
+    ],
   },
   {
     id: 'Nu8_fn0nRYg',
