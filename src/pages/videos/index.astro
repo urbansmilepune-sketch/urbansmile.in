@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { SITE, STATS } from '../../data/site';
+import { VIDEOS, STORY_VIDEO_META, durationLabel } from '../../data/videos';
+import { STORIES } from '../../data/stories';
+import { ytThumb } from '../../lib/cloudinary';
+
+const videos = [...VIDEOS].sort((a, b) => b.uploaded.localeCompare(a.uploaded));
+const storyVideos = STORIES.filter((s) => s.video && STORY_VIDEO_META[s.video]);
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: [
+    ...videos.map((v) => `${SITE.url}/videos/${v.slug}`),
+    ...storyVideos.map((s) => `${SITE.url}/patient-stories/${s.slug}`),
+  ].map((url, i) => ({ '@type': 'ListItem', position: i + 1, url })),
+};
+---
+<Base
+  title="Patient Videos: Dental Implants in Pune | Urban Smile"
+  description={`Watch real patients of ${SITE.doctor.name} talk about full mouth dental implants and fixed teeth in 3 to 5 days, in Marathi, with English summaries.`}
+  crumbs={[{ name: 'Videos', url: '/videos' }]}
+  schema={[itemList]}
+>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Patient Videos</h1>
+      <p class="lead">Real patients of {SITE.doctor.name} talking about their dental implant treatment at our Wakad clinic. The videos are in Marathi; each page has an English summary. See {STATS.videos} more on <a href={SITE.social.youtube} rel="noopener">our YouTube channel</a>.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-3">
+        {videos.map((v) => (
+          <a class="card story-card" href={`/videos/${v.slug}`}>
+            <img src={ytThumb(v.id)} alt="" loading="lazy" width="480" height="270" />
+            <h3>{v.title}</h3>
+            <p class="meta">{durationLabel(v.duration)} · Marathi</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <h2>Patient stories with video</h2>
+      <div class="grid grid-3">
+        {storyVideos.map((s) => (
+          <a class="card story-card" href={`/patient-stories/${s.slug}`}>
+            <img src={ytThumb(s.video!)} alt="" loading="lazy" width="480" height="270" />
+            <h3>{s.headline}</h3>
+            <p class="meta">{durationLabel(STORY_VIDEO_META[s.video!].duration)} · Marathi</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta heading="Want a Similar Result?" />
+</Base>

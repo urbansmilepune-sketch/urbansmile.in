@@ -6,12 +6,18 @@ import YouTube from '../../components/YouTube.astro';
 import { SITE } from '../../data/site';
 import { STORIES, type Story } from '../../data/stories';
 import { ytThumb } from '../../lib/cloudinary';
+import { videoSchema } from '../../lib/schema';
+import { STORY_VIDEO_META } from '../../data/videos';
 
 export function getStaticPaths() {
   return STORIES.map((story) => ({ params: { slug: story.slug }, props: { story } }));
 }
 const { story: s } = Astro.props as { story: Story };
 const more = STORIES.filter((x) => x.slug !== s.slug).slice(0, 3);
+const meta = s.video ? STORY_VIDEO_META[s.video] : undefined;
+const schema = s.video && meta
+  ? [videoSchema({ id: s.video, name: s.headline, description: `${s.name}, ${s.age}, from ${s.city}: ${s.outcome}`, uploaded: meta.uploaded, duration: meta.duration, pageUrl: `/patient-stories/${s.slug}` })]
+  : [];
 const treatmentLink = s.treatment === 'Basal Implants' ? '/dental-implants/basal-implants' : s.treatment === 'Upper Arch Implants' ? '/dental-implants/3-day-implants' : '/dental-implants/full-mouth';
 ---
 <Base
@@ -20,6 +26,7 @@ const treatmentLink = s.treatment === 'Basal Implants' ? '/dental-implants/basal
   crumbs={[{ name: 'Patient Stories', url: '/patient-stories' }, { name: s.name, url: `/patient-stories/${s.slug}` }]}
   ogType="article"
   image={s.video ? ytThumb(s.video) : undefined}
+  schema={schema}
 >
   <article>
     <section class="section">
@@ -27,7 +34,7 @@ const treatmentLink = s.treatment === 'Basal Implants' ? '/dental-implants/basal
         <div>
           <span class="tag">{s.treatment}</span>
           <h1>{s.headline}</h1>
-          {s.video && <YouTube id={s.video} title={`${s.name}'s story`} />}
+          {s.video && <YouTube id={s.video} title={`${s.name}'s story`} embed />}
         </div>
         <div class="card">
           <h2 style="font-size:1.2rem">Patient Snapshot</h2>

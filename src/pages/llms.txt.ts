@@ -40,6 +40,7 @@ export const GET: APIRoute = async () => {
     `- [Teeth in 3 days](${u('/dental-implants/3-day-implants')}): immediate loading implants, how the 3-day process works`,
     `- [Single tooth implant](${u('/dental-implants/single-tooth')}): replacing one missing tooth`,
     `- [Patient stories](${u('/patient-stories')}): real implant cases with videos`,
+    `- [Patient videos](${u('/videos')}): patient videos in Marathi with English summaries and FAQs`,
     `- [About ${SITE.doctor.name}](${u('/about')})`,
     '',
     '## Guides',
