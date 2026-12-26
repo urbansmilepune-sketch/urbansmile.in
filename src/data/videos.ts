@@ -247,19 +247,54 @@ export const VIDEOS: ClinicVideo[] = [
   },
   {
     id: 'Nu8_fn0nRYg',
-    seoTitle: 'Gulbarga to Pune: Full Mouth Implants in 3 Days | Urban Smile',
+    seoTitle: 'Gulbarga to Pune: Full Mouth Implants at 64 | Urban Smile',
     slug: 'gulbarga-to-pune-full-mouth-implants-3-days',
-    title: 'A Mother Travels From Gulbarga to Pune for Full Mouth Implants in 3 Days',
+    title: 'From Gulbarga to Pune: Jayashree Mugale, 64, Gets Full Mouth Implants in 3 Days',
     youtubeTitle: 'गुलबर्गाहून पुण्यात आली आई | फक्त 3 दिवसांत मिळाले नवीन दात! | Full Mouth Dental Implants',
     uploaded: '2026-09-14T11:41:20Z',
     duration: 'PT14M34S',
     language: 'mr',
+    patient: 'Jayashree Mugale',
+    age: 64,
     from: 'Gulbarga (Kalaburagi)',
     days: 3,
     treatment: '/dental-implants/full-mouth',
     summary:
-      'After years of dental problems, a mother travelled with her son from Gulbarga (Kalaburagi) in Karnataka to Urban Smile in Wakad, Pune, and got full mouth dental implants with fixed teeth in 3 days. They talk about it in Marathi.',
-    points: ['Years of trouble with her teeth', 'Travelling from Gulbarga with her son', 'Full mouth implants with fixed teeth in 3 days'],
+      'Jayashree Mugale, 64, travelled with her son from near Gulbarga (Kalaburagi), Karnataka, to Urban Smile in Wakad, Pune. After years of missing and decaying teeth, she got full mouth dental implants with fixed teeth in 3 days and chewed cashews at the clinic.',
+    points: ['Years of missing and decaying teeth', 'Poor digestion and sleep', 'Travelling from Gulbarga with her son', 'Why the family chose Urban Smile', 'Eating cashews with the new teeth', 'Mild discomfort and how it was managed'],
+    transcript: [
+      'Jayashree Mugale, 64, came to Pune with her son from near Gulbarga (Kalaburagi) in Karnataka. For years she had missing and decaying teeth. Chewing was difficult, and she describes poor digestion, trouble sleeping and feeling irritable, especially after a serious health problem the year before.',
+      'Her son says she was fearful and hesitant at first. Elsewhere they had been told treatment would take three to four months. Watching the video of a patient from Kolhapur, and the care they saw at the clinic, gave them the confidence to go ahead.',
+      'Before surgery she is reassured that the clinic feels like home, that she can take a break at any time, and that she will be eating comfortably within days.',
+      'With her new fixed teeth she eats cashews at the clinic and talks about chewing and tasting food properly again, and how the slight discomfort at first fades as she eats.',
+      'She describes mild discomfort while the upper implants were placed, and some irritation at night from the edges of the new teeth, which painkillers and a soothing gel relieved. Her son and daughter-in-law say they are relieved to see her eat, and look forward to her getting back to her routine and her vegetarian meals.',
+    ],
+    chapters: [
+      { start: 19, name: 'Meet Jayashree Mugale, 64, and her son' },
+      { start: 54, name: 'Years of missing and decaying teeth' },
+      { start: 135, name: 'Fear and hesitation before treatment' },
+      { start: 231, name: 'Why the family chose Urban Smile' },
+      { start: 262, name: 'Reassurance before surgery' },
+      { start: 396, name: 'Eating cashews with the new teeth' },
+      { start: 600, name: 'What the surgery felt like' },
+      { start: 715, name: 'The Kolhapur patient video that helped them decide' },
+    ],
+    quickAnswer:
+      'Yes, out-of-town patients can get full mouth implants in a single trip to Pune. Jayashree Mugale, 64, travelled with her son from near Gulbarga, Karnataka, to Urban Smile, Wakad. She had full mouth dental implants with fixed teeth in 3 days, felt only mild discomfort, and was chewing cashews at the clinic.',
+    faqs: [
+      {
+        q: 'Can patients from Karnataka come to Pune for full mouth implants?',
+        a: 'Yes. Jayashree Mugale travelled with her son from near Gulbarga (Kalaburagi), Karnataka, to Urban Smile in Wakad, Pune, and got fixed teeth on implants in 3 days. Call the clinic before you travel so your CBCT scan and treatment can be planned around your stay.',
+      },
+      {
+        q: 'Does full mouth implant treatment take months?',
+        a: 'Not always. Jayashree’s family had been told elsewhere it would take three to four months; at Urban Smile she got fixed teeth on her implants in 3 days. Whether same-week teeth suit you depends on your bone and health, which the doctor checks first.',
+      },
+      {
+        q: 'Is it normal for new implant teeth to feel uncomfortable at first?',
+        a: 'Jayashree felt slight discomfort at first and some irritation at night from the edges of the new teeth. Painkillers and a soothing gel helped, and the feeling faded as she ate. Tell the clinic about any sore spot so the teeth can be adjusted.',
+      },
+    ],
   },
   {
     id: "XUVC4lBiyV8",
