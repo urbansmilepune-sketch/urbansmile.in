@@ -146,7 +146,7 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
 }
 
 // VideoObject for a clinic YouTube video. Put it on the page where the video is the main content.
-export function videoSchema(v: { id: string; name: string; description: string; uploaded: string; duration?: string; language?: string; pageUrl: string; transcript?: string }) {
+export function videoSchema(v: { id: string; name: string; description: string; uploaded: string; duration?: string; language?: string; pageUrl: string; transcript?: string; chapters?: { start: number; end: number; name: string }[] }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
@@ -160,6 +160,17 @@ export function videoSchema(v: { id: string; name: string; description: string; 
     contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
     inLanguage: v.language ?? 'mr',
     ...(v.transcript ? { transcript: v.transcript } : {}),
+    ...(v.chapters?.length
+      ? {
+          hasPart: v.chapters.map((c) => ({
+            '@type': 'Clip',
+            name: c.name,
+            startOffset: c.start,
+            endOffset: c.end,
+            url: `https://www.youtube.com/watch?v=${v.id}&t=${c.start}`,
+          })),
+        }
+      : {}),
     publisher: { '@id': `${SITE.url}/#clinic` },
     mainEntityOfPage: `${SITE.url}${v.pageUrl}`,
   };
