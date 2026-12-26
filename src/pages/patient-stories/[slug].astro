@@ -5,6 +5,8 @@ import Faq from '../../components/Faq.astro';
 import QuickAnswer from '../../components/QuickAnswer.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import YouTube from '../../components/YouTube.astro';
+import LocalCare from '../../components/LocalCare.astro';
+import { localFaq } from '../../lib/videoFaqs';
 import { SITE } from '../../data/site';
 import { STORIES, type Story } from '../../data/stories';
 import { ytThumb } from '../../lib/cloudinary';
@@ -15,6 +17,7 @@ export function getStaticPaths() {
   return STORIES.map((story) => ({ params: { slug: story.slug }, props: { story } }));
 }
 const { story: s } = Astro.props as { story: Story };
+const faqs = [...(s.faqs ?? []), localFaq(true)];
 const more = STORIES.filter((x) => x.slug !== s.slug).slice(0, 3);
 const meta = s.video ? STORY_VIDEO_META[s.video] : undefined;
 const schema = [
@@ -30,13 +33,13 @@ const schema = [
         chapters: s.chapters?.map((c, i, all) => ({ ...c, end: all[i + 1]?.start ?? durationSeconds(meta.duration) })),
       })]
     : []),
-  ...(s.faqs?.length ? [faqSchema(s.faqs)] : []),
+  faqSchema(faqs),
 ];
 const treatmentLink = s.treatment === 'Basal Implants' ? '/dental-implants/basal-implants' : s.treatment === 'Upper Arch Implants' ? '/dental-implants/3-day-implants' : '/dental-implants/full-mouth';
 ---
 <Base
   title={s.headline.length > 58 ? s.headline : `${s.headline} | Urban Smile`}
-  description={`${s.name}, ${s.age}, from ${s.city} got fixed teeth in ${s.days} days with ${s.treatment.toLowerCase()} at Urban Smile, Pune. Watch the patient video and read the case.`}
+  description={`${s.name}, ${s.age}, from ${s.city} got fixed teeth in ${s.days} days with ${s.treatment.toLowerCase()} at Urban Smile, Wakad, Pune. Watch the patient video and read the case.`}
   crumbs={[{ name: 'Patient Stories', url: '/patient-stories' }, { name: s.name, url: `/patient-stories/${s.slug}` }]}
   ogType="article"
   image={s.video ? ytThumb(s.video) : undefined}
@@ -97,7 +100,8 @@ const treatmentLink = s.treatment === 'Basal Implants' ? '/dental-implants/basal
       </div>
     </section>
   </article>
-  {s.faqs?.length ? <Faq faqs={s.faqs} /> : null}
+  <LocalCare patient={s.name.split(' ')[0]} from={s.city} treatmentUrl={treatmentLink} treatmentName={s.treatment} />
+  <Faq faqs={faqs} />
   <section class="section">
     <div class="wrap">
       <h2>More Patient Stories</h2>
