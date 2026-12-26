@@ -32,20 +32,6 @@ const itemList = {
       <p class="lead">Real patients of {SITE.doctor.name} talking about their dental implant treatment at our Wakad clinic. Most videos are in Marathi; each page has an English summary. See {STATS.videos} more on <a href={SITE.social.youtube} rel="noopener">our YouTube channel</a>.</p>
     </div>
   </section>
-  <section class="section soft">
-    <div class="wrap">
-      <h2>Short clips by topic</h2>
-      <p>{CLIPS.length} short clips of patients answering one question each, grouped by topic.</p>
-      <div class="grid grid-2">
-        {TOPICS.map((t) => (
-          <a class="card" href={`/videos/topic/${t.slug}`}>
-            <h3>{t.title}</h3>
-            <p class="meta">{CLIPS.filter((c) => c.topic === t.key).length} clips</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
   <section class="section">
     <div class="wrap">
       <h2>Patient videos</h2>
@@ -55,6 +41,20 @@ const itemList = {
             <img src={ytThumb(v.id)} alt="" loading="lazy" width="480" height="270" />
             <h3>{v.title}</h3>
             <p class="meta">{durationLabel(v.duration)}{v.language && ` · ${LANGUAGE_NAMES[v.language]}`}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="wrap">
+      <h2>Short clips by topic</h2>
+      <p>{CLIPS.length} short clips of patients answering one question each, grouped by topic.</p>
+      <div class="grid grid-2">
+        {TOPICS.map((t) => (
+          <a class="card" href={`/videos/topic/${t.slug}`}>
+            <h3>{t.title}</h3>
+            <p class="meta">{CLIPS.filter((c) => c.topic === t.key).length} clips</p>
           </a>
         ))}
       </div>
