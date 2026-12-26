@@ -290,11 +290,11 @@ export const STORIES: Story[] = [
     quickAnswer:
       'Yes, you can travel to Pune for full mouth implants and go home with fixed teeth in days. Ravindra Rajput, 60, a former principal from Latur, had doubts after hearing scary stories about the surgery. After four days at Urban Smile his confidence was back, he could drink cold water again and he was eating more comfortably.',
     transcript: [
-      'Ravindra Singh Rajput, 60, from Latur, talks with Dr. Manish Dighade at Urban Smile in Pune together with his wife and their son Ashutosh, after completing his dental implant treatment in four days.',
+      'Ravindra Singh Rajput, 60, from Latur, talks with Dr. Manish Dighade at Urban Smile in Pune together with his wife, Kalavati Rajput, and their son Ashutosh, after completing his dental implant treatment in four days.',
       'Ravindra admits he had doubts at first. He had heard frightening stories about major implant surgery, but watching the clinic’s patient videos online gave him the trust to travel from Latur to Pune.',
       'Before treatment, missing teeth and pain affected his eating, his sleep, his digestion and his confidence. Ashutosh adds that tooth pain and swelling had troubled both of his parents for a long time.',
       'Four days later, Ravindra says his confidence has returned. He can drink cold water again and eat far more comfortably.',
-      'His wife says that in a new city they felt welcomed like family rather than like strangers.',
+      'Kalavati says that in a new city they felt welcomed like family rather than like strangers.',
       'Asked, as a former principal and teacher, what the clinic could improve, Ravindra says the treatment and care felt complete, and he wishes the clinic continued growth.',
     ],
     chapters: [
