@@ -94,14 +94,18 @@ Nothing is merged without ASHISH's go-ahead.
 - [x] asthma-inhalers-and-dental-implants — Asthma and inhalers around implant surgery: what to bring, dry mouth, rinsing after inhaler use
 - [x] helping-an-elderly-parent-look-after-implant-teeth — For sons/daughters: daily cleaning help, food, warning signs, check-up visits
 - [x] jaw-joint-tmj-pain-and-dental-implants — Jaw joint pain, clicking or limited opening: how it affects implant planning and long appointments
-- [ ] implants-as-you-get-older-planning-ahead — Implants placed at 50 or 60: what changes at 75+ (hands, medicines, care help), how to plan for it
-- [ ] implant-teeth-small-mouth-or-limited-opening — Small mouth or stiff jaw (e.g. after oral submucous fibrosis): what is possible and how visits are adapted
-- [ ] chronic-sinusitis-and-upper-jaw-implants — Sinus problems and allergies: does it matter for upper implants, what CBCT shows, when to see an ENT
-- [ ] antidepressants-anxiety-medicines-and-dental-implants — Depression or anxiety medicines and implants: dry mouth, healing, never stopping medicines (general)
+- [~] implants-as-you-get-older-planning-ahead — skipped: covered by dental-implants-for-seniors and helping-an-elderly-parent-look-after-implant-teeth
+- [x] implant-teeth-small-mouth-or-limited-opening — Small mouth or stiff jaw (e.g. after oral submucous fibrosis): what is possible and how visits are adapted
+- [x] chronic-sinusitis-and-upper-jaw-implants — Sinus problems and allergies: does it matter for upper implants, what CBCT shows, when to see an ENT
+- [x] antidepressants-anxiety-medicines-and-dental-implants — Depression or anxiety medicines and implants: dry mouth, healing, never stopping medicines (general)
 - [ ] dental-implants-after-bariatric-weight-loss-surgery — After weight-loss surgery: vitamins, small meals, healing and timing (refer to surgeon)
 - [ ] bp-medicines-swollen-gums-and-implants — BP and other medicines that make gums swell (e.g. amlodipine): effect around implants, cleaning, talking to your doctor
 - [ ] cold-fever-or-cough-before-implant-surgery — Feeling unwell before surgery day: when to postpone, what to tell the clinic, covid/flu-type illness
 - [ ] what-to-ask-your-physician-before-implants — Questions to take to your family doctor or specialist, and what information the implant dentist needs from them
+- [ ] pacemakers-heart-devices-and-dental-implants — Pacemakers/ICDs and dental equipment, blood thinners, planning with the cardiologist (general)
+- [ ] cholesterol-statins-and-dental-implants — Cholesterol medicines and implant healing: what is known, never stop them (general)
+- [ ] tuberculosis-treatment-and-dental-implants — During or after TB treatment: timing, medicine interactions, infection control (refer to chest physician)
+- [ ] thalassaemia-sickle-cell-and-dental-implants — Thalassaemia major and sickle cell disease: bone, infection, blood counts, planning with haematologist
 
 ## Done
 
@@ -141,3 +145,4 @@ Nothing is merged without ASHISH's go-ahead.
 - 2026-12-24: choosing-toothpaste-mouthwash-for-implants, sports-mouthguards-and-dental-implants, anaemia-and-dental-implant-surgery; added 3 topics
 - 2026-12-25: dental-implants-after-a-stroke, fasting-and-dental-implant-surgery, acidity-reflux-and-dental-implants; added 3 topics
 - 2026-12-26: asthma-inhalers-and-dental-implants, helping-an-elderly-parent-look-after-implant-teeth, jaw-joint-tmj-pain-and-dental-implants; added 3 topics
+- 2026-12-27: implant-teeth-small-mouth-or-limited-opening, chronic-sinusitis-and-upper-jaw-implants, antidepressants-anxiety-medicines-and-dental-implants; skipped implants-as-you-get-older-planning-ahead (overlap), added 4 topics
