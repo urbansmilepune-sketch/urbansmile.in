@@ -98,14 +98,17 @@ Nothing is merged without ASHISH's go-ahead.
 - [x] implant-teeth-small-mouth-or-limited-opening — Small mouth or stiff jaw (e.g. after oral submucous fibrosis): what is possible and how visits are adapted
 - [x] chronic-sinusitis-and-upper-jaw-implants — Sinus problems and allergies: does it matter for upper implants, what CBCT shows, when to see an ENT
 - [x] antidepressants-anxiety-medicines-and-dental-implants — Depression or anxiety medicines and implants: dry mouth, healing, never stopping medicines (general)
-- [ ] dental-implants-after-bariatric-weight-loss-surgery — After weight-loss surgery: vitamins, small meals, healing and timing (refer to surgeon)
-- [ ] bp-medicines-swollen-gums-and-implants — BP and other medicines that make gums swell (e.g. amlodipine): effect around implants, cleaning, talking to your doctor
-- [ ] cold-fever-or-cough-before-implant-surgery — Feeling unwell before surgery day: when to postpone, what to tell the clinic, covid/flu-type illness
+- [x] dental-implants-after-bariatric-weight-loss-surgery — After weight-loss surgery: vitamins, small meals, healing and timing (refer to surgeon)
+- [x] bp-medicines-swollen-gums-and-implants — BP and other medicines that make gums swell (e.g. amlodipine): effect around implants, cleaning, talking to your doctor
+- [x] cold-fever-or-cough-before-implant-surgery — Feeling unwell before surgery day: when to postpone, what to tell the clinic, covid/flu-type illness
 - [ ] what-to-ask-your-physician-before-implants — Questions to take to your family doctor or specialist, and what information the implant dentist needs from them
 - [ ] pacemakers-heart-devices-and-dental-implants — Pacemakers/ICDs and dental equipment, blood thinners, planning with the cardiologist (general)
 - [ ] cholesterol-statins-and-dental-implants — Cholesterol medicines and implant healing: what is known, never stop them (general)
 - [ ] tuberculosis-treatment-and-dental-implants — During or after TB treatment: timing, medicine interactions, infection control (refer to chest physician)
 - [ ] thalassaemia-sickle-cell-and-dental-implants — Thalassaemia major and sickle cell disease: bone, infection, blood counts, planning with haematologist
+- [ ] oral-lichen-planus-mouth-ulcers-and-implants — Lichen planus and frequent mouth ulcers: sore gums, cleaning, check-ups, planning with a specialist (general)
+- [ ] bleeding-disorders-haemophilia-low-platelets-and-implants — Haemophilia, von Willebrand disease, low platelets (ITP): reports needed, planning with haematologist
+- [ ] migraine-headaches-and-long-dental-appointments — Migraine and implant visits: triggers, medicines to mention, breaks, aftercare
 
 ## Done
 
@@ -146,3 +149,4 @@ Nothing is merged without ASHISH's go-ahead.
 - 2026-12-25: dental-implants-after-a-stroke, fasting-and-dental-implant-surgery, acidity-reflux-and-dental-implants; added 3 topics
 - 2026-12-26: asthma-inhalers-and-dental-implants, helping-an-elderly-parent-look-after-implant-teeth, jaw-joint-tmj-pain-and-dental-implants; added 3 topics
 - 2026-12-27: implant-teeth-small-mouth-or-limited-opening, chronic-sinusitis-and-upper-jaw-implants, antidepressants-anxiety-medicines-and-dental-implants; skipped implants-as-you-get-older-planning-ahead (overlap), added 4 topics
+- 2026-12-28: dental-implants-after-bariatric-weight-loss-surgery, bp-medicines-swollen-gums-and-implants, cold-fever-or-cough-before-implant-surgery; added 3 topics
