@@ -101,14 +101,17 @@ Nothing is merged without ASHISH's go-ahead.
 - [x] dental-implants-after-bariatric-weight-loss-surgery — After weight-loss surgery: vitamins, small meals, healing and timing (refer to surgeon)
 - [x] bp-medicines-swollen-gums-and-implants — BP and other medicines that make gums swell (e.g. amlodipine): effect around implants, cleaning, talking to your doctor
 - [x] cold-fever-or-cough-before-implant-surgery — Feeling unwell before surgery day: when to postpone, what to tell the clinic, covid/flu-type illness
-- [ ] what-to-ask-your-physician-before-implants — Questions to take to your family doctor or specialist, and what information the implant dentist needs from them
-- [ ] pacemakers-heart-devices-and-dental-implants — Pacemakers/ICDs and dental equipment, blood thinners, planning with the cardiologist (general)
-- [ ] cholesterol-statins-and-dental-implants — Cholesterol medicines and implant healing: what is known, never stop them (general)
+- [x] what-to-ask-your-physician-before-implants — Questions to take to your family doctor or specialist, and what information the implant dentist needs from them
+- [x] pacemakers-heart-devices-and-dental-implants — Pacemakers/ICDs and dental equipment, blood thinners, planning with the cardiologist (general)
+- [x] cholesterol-statins-and-dental-implants — Cholesterol medicines and implant healing: what is known, never stop them (general)
 - [ ] tuberculosis-treatment-and-dental-implants — During or after TB treatment: timing, medicine interactions, infection control (refer to chest physician)
 - [ ] thalassaemia-sickle-cell-and-dental-implants — Thalassaemia major and sickle cell disease: bone, infection, blood counts, planning with haematologist
 - [ ] oral-lichen-planus-mouth-ulcers-and-implants — Lichen planus and frequent mouth ulcers: sore gums, cleaning, check-ups, planning with a specialist (general)
 - [ ] bleeding-disorders-haemophilia-low-platelets-and-implants — Haemophilia, von Willebrand disease, low platelets (ITP): reports needed, planning with haematologist
 - [ ] migraine-headaches-and-long-dental-appointments — Migraine and implant visits: triggers, medicines to mention, breaks, aftercare
+- [ ] gout-uric-acid-medicines-and-dental-implants — Gout and uric acid medicines: painkillers, kidney function, flare-ups around surgery (general)
+- [ ] cleft-lip-palate-adults-and-dental-implants — Adults born with cleft lip or palate: missing teeth in the cleft area, bone, planning with the cleft team (general)
+- [ ] medicine-allergies-local-anaesthetic-penicillin-and-implant-surgery — Allergies to penicillin, painkillers or local anaesthetic: what to tell us, how alternatives are chosen
 
 ## Done
 
@@ -150,3 +153,4 @@ Nothing is merged without ASHISH's go-ahead.
 - 2026-12-26: asthma-inhalers-and-dental-implants, helping-an-elderly-parent-look-after-implant-teeth, jaw-joint-tmj-pain-and-dental-implants; added 3 topics
 - 2026-12-27: implant-teeth-small-mouth-or-limited-opening, chronic-sinusitis-and-upper-jaw-implants, antidepressants-anxiety-medicines-and-dental-implants; skipped implants-as-you-get-older-planning-ahead (overlap), added 4 topics
 - 2026-12-28: dental-implants-after-bariatric-weight-loss-surgery, bp-medicines-swollen-gums-and-implants, cold-fever-or-cough-before-implant-surgery; added 3 topics
+- 2026-12-29: what-to-ask-your-physician-before-implants, pacemakers-heart-devices-and-dental-implants, cholesterol-statins-and-dental-implants; added 3 topics
