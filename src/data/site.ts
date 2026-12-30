@@ -39,7 +39,7 @@ export const STATS = {
   implants: '3,000+',
   patients: '5,000+',
   googleRating: '4.9',
-  googleReviews: '100+',
+  googleReviews: '190+', // 197 on Google Business Profile, 30 Dec 2026
   videos: '100+', // patient video testimonials on YouTube
   successRate: '98%',
 };
