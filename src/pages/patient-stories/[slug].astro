@@ -47,12 +47,21 @@ const treatmentLink = s.treatment === 'Basal Implants' ? '/dental-implants/basal
 >
   <article>
     <section class="section">
-      <div class="wrap two-col">
-        <div>
-          <span class="tag">{s.treatment}</span>
-          <h1>{s.headline}</h1>
-          {s.video && <YouTube id={s.video} title={`${s.name}'s story`} embed />}
-        </div>
+      <div class="wrap watch">
+        <span class="tag">{s.treatment}</span>
+        <h1>{s.headline}</h1>
+        {s.video && <YouTube id={s.video} title={s.headline} embed />}
+        {s.video && meta && (
+          <p class="small meta">
+            {durationLabel(meta.duration)} · Published {new Date(meta.uploaded).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} ·
+            <a href={`https://www.youtube.com/watch?v=${s.video}`} rel="noopener">Watch on YouTube</a>
+          </p>
+        )}
+      </div>
+    </section>
+    {s.quickAnswer && <QuickAnswer text={s.quickAnswer} label="In short" />}
+    <section class="section">
+      <div class="wrap">
         <div class="card">
           <h2 style="font-size:1.2rem">Patient Snapshot</h2>
           <table style="min-width:0">
@@ -62,12 +71,12 @@ const treatmentLink = s.treatment === 'Basal Implants' ? '/dental-implants/basal
               <tr><td>From</td><td>{s.city}</td></tr>
               <tr><td>Treatment</td><td><a href={treatmentLink}>{s.treatment}</a></td></tr>
               <tr><td>Fixed teeth in</td><td>{s.days} days</td></tr>
+              <tr><td>Clinic</td><td>{SITE.name}, Wakad, Pune</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
-    {s.quickAnswer && <QuickAnswer text={s.quickAnswer} label="In short" />}
     <section class="section soft">
       <div class="wrap prose">
         <h2>The Problem</h2>
