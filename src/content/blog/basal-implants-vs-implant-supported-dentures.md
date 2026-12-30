@@ -1,6 +1,6 @@
 ---
-title: "Basal Implants vs Implant-Supported (Snap-On) Dentures"
-description: "Fixed teeth on basal implants compared with removable snap-on dentures on implants: comfort, chewing, cleaning, number of implants, cost and who each suits."
+title: "Implant-Supported Dentures vs Basal Implants: Cost & Comfort"
+description: "Snap-on implant dentures or fixed teeth on basal implants? Cost, comfort, chewing, cleaning and number of implants compared, and who each option suits."
 date: 2026-12-08
 summary: "An implant-supported denture (overdenture) snaps onto two to four implants and still comes out for cleaning. Fixed teeth on basal implants use more implants and stay in permanently, so they feel more like natural teeth. Overdentures cost less and are easier to clean; fixed bridges are more comfortable for chewing and do not cover the palate. Your bone, budget and hands decide which suits better."
 treatment: "/dental-implants/full-mouth"

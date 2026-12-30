@@ -1,6 +1,6 @@
 ---
-title: "What Is an Implant Abutment? The Part Between Implant and Crown"
-description: "A plain explanation of the dental implant abutment: what it does, stock vs custom abutments, titanium vs zirconia, multi-unit abutments for full arch bridges, and why it matters."
+title: "What Is an Implant Abutment? Abutment vs Crown Explained"
+description: "The abutment is the connector between the implant screw and the crown. Stock vs custom, titanium vs zirconia, and multi-unit abutments, explained simply."
 date: 2026-12-12
 summary: "The abutment is the connector between the implant in the bone and the crown you see. It passes through the gum and holds the crown or bridge at the right height and angle. Abutments can be ready-made or custom-designed, and made of titanium or tooth-coloured zirconia. Full arch bridges often use angled multi-unit abutments so the bridge can be screwed on and taken off for maintenance."
 treatment: "/dental-implants"

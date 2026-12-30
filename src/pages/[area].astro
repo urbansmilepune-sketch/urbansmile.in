@@ -42,7 +42,7 @@ const local = STORIES.filter((s) => s.city === 'Pune').slice(0, 3);
         <p><strong>Hours:</strong> {SITE.hours.label}</p>
         <a class="btn btn-outline btn-sm" href={SITE.mapsUrl} rel="noopener">Get directions</a>
       </div>
-      <iframe class="map" src={SITE.mapsEmbed} title="Urban Smile Dental Clinic map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe class="map" src={SITE.mapsEmbed} title={`${SITE.name} map`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </section>
 

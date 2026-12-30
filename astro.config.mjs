@@ -39,5 +39,18 @@ export default defineConfig({
     },
     '/book-appointment': { status: 301, destination: '/book' },
     '/appointment': { status: 301, destination: '/book' },
+    // Old URLs from the previous site that Google still crawls (Search Console 404 report, Dec 2026).
+    '/best-dental-clinic-in-wakad': { status: 301, destination: '/dentist-in-wakad-pune' },
+    '/about-doctor': { status: 301, destination: '/about' },
+    '/dental-implants/cost': { status: 301, destination: '/dental-implants' },
+    '/senior-patient-implants': { status: 301, destination: '/blog/dental-implants-for-seniors' },
+    '/blogs-2': { status: 301, destination: '/blog' },
+    '/root-canal-treatment-in-hinjewadi': { status: 301, destination: '/root-canal' },
+    '/blog/best-dentist-near-pune-pcmc-hinjewadi': { status: 301, destination: '/dentist-in-hinjewadi-pune' },
+    '/patient-stories/female-patient-dental-implants': { status: 301, destination: '/patient-stories' },
+    '/patient-stories/full-mouth-dental-implants-pune': { status: 301, destination: '/dental-implants/full-mouth' },
+    '/patient-stories/no-teeth-dental-implants': { status: 301, destination: '/dental-implants/full-mouth' },
+    '/patient-stories/teeth-in-3-days-pune': { status: 301, destination: '/dental-implants/3-day-implants' },
+    '/patient-stories/senior-patient-dental-implants': { status: 301, destination: '/blog/dental-implants-for-seniors' },
   },
 });
