@@ -106,8 +106,8 @@ export const POST: APIRoute = async ({ request }) => {
   if (email && env('RESEND_FROM')) {
     await sendEmail(
       email,
-      'We received your request | Urban Smile Dental Clinic',
-      `<p>Hi ${esc(name)},</p><p>Thank you for contacting Urban Smile Dental Clinic. We will call you on ${esc(phone)} within 2 hours during clinic hours (Mon–Sat, 10 AM – 8 PM) to confirm your visit.</p><p>Need us sooner? Call or WhatsApp +91 9272 097 210.</p><p>Urban Smile Dental Clinic<br>Shop No 105, W Bizz, near Bhumkar Chowk, above Starbucks, Wakad, Pune 411033</p>`,
+      'We received your request | Urban Smile',
+      `<p>Hi ${esc(name)},</p><p>Thank you for contacting Urban Smile Orthodontics And Dental Implant Centre. We will call you on ${esc(phone)} within 2 hours during clinic hours (Mon–Sat, 10 AM – 9 PM) to confirm your visit.</p><p>Need us sooner? Call or WhatsApp +91 9272 097 210.</p><p>Urban Smile Orthodontics And Dental Implant Centre<br>Shop No 105, W Bizz, near Bhumkar Chowk, above Starbucks, Wakad, Pune 411033</p>`,
     ).catch(() => {});
   }
 

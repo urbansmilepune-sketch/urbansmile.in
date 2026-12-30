@@ -8,6 +8,7 @@ export function dentistSchema() {
     '@type': 'Dentist',
     '@id': `${SITE.url}/#clinic`,
     name: SITE.name,
+    alternateName: SITE.alternateNames,
     url: SITE.url,
     telephone: '+919272097210',
     email: SITE.email,
@@ -91,6 +92,7 @@ export function websiteSchema() {
     '@id': `${SITE.url}/#website`,
     url: SITE.url,
     name: SITE.name,
+    alternateName: SITE.alternateNames,
     inLanguage: 'en-IN',
     publisher: { '@id': `${SITE.url}/#clinic` },
   };
