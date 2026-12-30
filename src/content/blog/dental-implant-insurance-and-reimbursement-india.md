@@ -1,6 +1,6 @@
 ---
 title: "Does Health Insurance Cover Dental Implants in India?"
-description: "How Indian health insurance usually treats dental implants, when an accident claim may apply, what OPD and employer plans can cover, and which papers to collect for a claim."
+description: "Usually no. Most Indian health and mediclaim policies exclude dental implants. The exceptions (accident, OPD add-ons, employer plans) and the papers you need to claim."
 date: 2026-12-16
 summary: "Most regular health insurance policies in India do not pay for dental implants, because dental treatment without hospital admission is usually excluded. Exceptions are possible: treatment needed after an accident, OPD or dental add-ons, and some employer group policies. The only way to know is to read your own policy wording or ask your insurer before treatment. Keep your estimate, bills, reports and X-rays for any claim."
 treatment: "/dental-implants"

@@ -1,6 +1,6 @@
 ---
 title: "Temporary Teeth During Implant Treatment: Your Options"
-description: "Will you have a gap while your implant heals? The temporary tooth options explained: removable plates, clear retainers, bonded teeth, temporary crowns on implants and fixed temporary teeth for full mouth cases."
+description: "Will you have a gap while your implant heals? No. Temporary tooth options compared: removable plate, bonded tooth, temporary crown and fixed temporary teeth."
 date: 2026-12-15
 summary: "You usually don't have to live with a gap while an implant heals. Depending on the case, a temporary tooth can be a small removable plate, a clear retainer with a tooth in it, a tooth bonded to the neighbours, or a temporary crown on the implant itself. For full mouth treatment, fixed temporary teeth are attached in the first days and replaced by final teeth after healing."
 treatment: "/dental-implants"

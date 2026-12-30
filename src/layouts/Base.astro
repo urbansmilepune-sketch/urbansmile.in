@@ -18,7 +18,16 @@ interface Props {
 }
 
 const { title, description, crumbs, schema = [], noindex = false, ogType = 'website', image } = Astro.props;
-const fullTitle = title.includes(SITE.shortName) ? title : `${title} | ${SITE.name}`;
+// Google shows about 60 characters of a title. Add the brand only where it still fits, so the
+// words people search for are never the part that gets cut off.
+const withBrand = (brand: string) => `${title} | ${brand}`;
+const fullTitle = title.includes(SITE.shortName)
+  ? title
+  : withBrand(SITE.name).length <= 60
+    ? withBrand(SITE.name)
+    : withBrand(SITE.shortName).length <= 60
+      ? withBrand(SITE.shortName)
+      : title;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = SITE.url + (path === '/' ? '' : path);
 const ogImage = image ?? `${SITE.url}/og.png`;
