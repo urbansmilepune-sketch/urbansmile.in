@@ -113,14 +113,17 @@ Nothing is merged without ASHISH's go-ahead.
 - [x] cleft-lip-palate-adults-and-dental-implants — Adults born with cleft lip or palate: missing teeth in the cleft area, bone, planning with the cleft team (general)
 - [x] medicine-allergies-local-anaesthetic-penicillin-and-implant-surgery — Allergies to penicillin, painkillers or local anaesthetic: what to tell us, how alternatives are chosen
 - [x] chronic-pain-long-term-painkillers-and-dental-implants — Daily painkillers (tramadol, gabapentin, regular NSAIDs) for back or nerve pain: kidneys, pain control after surgery (general)
-- [ ] isotretinoin-acne-medicine-and-dental-implants — Young adults on isotretinoin: dry lips and mouth, healing, timing of surgery (refer to dermatologist)
-- [ ] birth-control-pills-and-dental-implant-surgery — Hormonal contraceptives around extraction and implant surgery: dry socket, medicines that interact (general)
-- [ ] copd-breathing-problems-and-implant-surgery — COPD, chronic bronchitis or home oxygen: lying back, breathlessness, inhalers, timing (refer to chest physician)
+- [x] isotretinoin-acne-medicine-and-dental-implants — Young adults on isotretinoin: dry lips and mouth, healing, timing of surgery (refer to dermatologist)
+- [x] birth-control-pills-and-dental-implant-surgery — Hormonal contraceptives around extraction and implant surgery: dry socket, medicines that interact (general)
+- [x] copd-breathing-problems-and-implant-surgery — COPD, chronic bronchitis or home oxygen: lying back, breathlessness, inhalers, timing (refer to chest physician)
 - [ ] hearing-loss-poor-eyesight-and-implant-visits — Hard of hearing or low vision: hearing aids during treatment, written instructions, bringing a family member, aftercare you can follow
 - [ ] recent-hospital-stay-or-surgery-before-implants — How long to wait after other surgery, a hospital stay or a serious illness before planned implant surgery (general)
 - [ ] higher-body-weight-and-dental-implant-surgery — Higher body weight: chair comfort, sleep apnoea and breathing, diabetes and BP checks, healing (respectful, general)
 - [ ] multiple-sclerosis-and-dental-implants — MS: fatigue, hand weakness and cleaning, steroid and disease-modifying medicines, timing around relapses (refer to neurologist)
 - [ ] myasthenia-gravis-and-dental-implant-surgery — Myasthenia gravis: short morning visits, medicines and antibiotics that can worsen weakness, planning with the neurologist
+- [ ] heart-failure-and-dental-implants — Heart failure: breathlessness lying back, water tablets and kidneys, timing when stable (refer to cardiologist)
+- [ ] g6pd-deficiency-and-dental-implant-medicines — G6PD deficiency: medicines to avoid, safe painkillers and antibiotics, what to tell us (general)
+- [ ] lithium-bipolar-medicines-and-implant-surgery — Lithium and other mood stabilisers: painkiller and antibiotic interactions, dry mouth, never stopping medicines (general)
 
 ## Done
 
@@ -166,3 +169,4 @@ Nothing is merged without ASHISH's go-ahead.
 - 2026-12-30: tuberculosis-treatment-and-dental-implants, thalassaemia-sickle-cell-and-dental-implants, oral-lichen-planus-mouth-ulcers-and-implants; added 3 topics
 - 2026-12-31: bleeding-disorders-haemophilia-low-platelets-and-implants, migraine-headaches-and-long-dental-appointments, gout-uric-acid-medicines-and-dental-implants; added 3 topics
 - 2027-01-01: cleft-lip-palate-adults-and-dental-implants, medicine-allergies-local-anaesthetic-penicillin-and-implant-surgery, chronic-pain-long-term-painkillers-and-dental-implants; added 3 topics
+- 2027-01-02: isotretinoin-acne-medicine-and-dental-implants, birth-control-pills-and-dental-implant-surgery, copd-breathing-problems-and-implant-surgery; added 3 topics
